@@ -1,0 +1,20 @@
+{
+  "name": "omni-icons",
+  "version": "1.0.0",
+  "description": "Parametric, animated icons for the web and Apple platforms, from one source.",
+  "type": "module",
+  "main": "./web/omni-icons.js",
+  "types": "./web/omni-icons.d.ts",
+  "exports": {
+    ".": { "types": "./web/omni-icons.d.ts", "default": "./web/omni-icons.js" },
+    "./react": { "types": "./web/react.d.ts", "default": "./web/react.js" },
+    "./engine": "./web/engine.js",
+    "./icons.json": "./Sources/OmniIcons/Resources/omni-icons.json",
+    "./svg/*": "./svg/*"
+  },
+  "files": ["web", "svg", "Sources/OmniIcons/Resources/omni-icons.json", "AGENTS.md"],
+  "sideEffects": ["./web/omni-icons.js"],
+  "peerDependencies": { "react": ">=18" },
+  "peerDependenciesMeta": { "react": { "optional": true } },
+  "repository": { "type": "git", "url": "git+https://github.com/skapitonov/omni-icons.git" }
+}

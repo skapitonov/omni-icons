@@ -1,0 +1,231 @@
+# motion | Animation & 3D
+
+@keyframe Keyframe | animation diamond timeline
+: The diamond is set on the timeline and the track reacts.
+track line M2.75 12 H6
+track2 line M18 12 H21.25
+key body+accent N 12 12 6.25 4 0 1.4
+> key rot!@12,12 0:0 260:90:b
+> key s@12,12 0:1 130:0.82:s 300:1.06:o 460:1:s
+> track x 0:0 200:0 300:-0.8:o 480:0:s
+> track2 x 0:0 200:0 300:0.8:o 480:0:s
+
+@keyframe-add Add Keyframe | animation insert timeline
+: A key drops onto the track, then the plus confirms it.
+key body N 9.5 13.5 6 4 0 1.3
+pv line+accent M18.75 3.25 V9.25
+ph line+accent M15.75 6.25 H21.75
+> key y 0:-3 260:0.4:i 400:0:s
+> key o 0:0 80:1:l
+> pv,ph s@18.75,6.25 0:0 240:0 460:1:b
+
+@timeline Timeline | tracks sequence editor animation
+: The playhead runs across the tracks and the clips stay put.
+t1 body R 8.25 8.75 8 4 1.5
+t2 body R 12.5 16 8.75 4 1.5
+ruler line M7.5 4.5 H21.25
+head line+halo+accent M4.25 5 V21
+cap dot+accent O 4.25 4.25 1.9
+> head,cap x 0:0 620:14:io 760:14 1080:0:io
+
+@easing Easing | curve animation bezier speed graph
+: The dot travels the curve: slow, fast, slow.
+axis line M3.5 3.5 V20.5~2 H20.5
+curve line M5.5 17.5 C13 17.5 11 5.5 19 5.5
+dot dot+accent O 5.5 17.5 1.7
+> dot x 0:0 180:2.6:l 360:6.6:l 540:10.6:l 720:13.5:o 860:13.5 1120:0:io
+> dot y 0:0 180:-0.9:l 360:-6:l 540:-11.1:l 720:-12:o 860:-12 1120:0:io
+
+@ease-in Ease In | curve acceleration animation
+: It starts slowly and leaves at speed.
+box line M3.5 3.5 V20.5~2 H20.5
+curve line+accent M6 17.75 C13.5 17.75 17.5 14 18.5 4.5
+> curve trim 0:0 640:1:i
+
+@ease-out Ease Out | curve deceleration animation
+: It arrives at speed and settles.
+box line M3.5 3.5 V20.5~2 H20.5
+curve line+accent M6 17.75 C7 8.5 11 4.75 18.5 4.75
+> curve trim 0:0 640:1:o
+
+@onion-skin Onion Skin | frames ghost animation previous next
+: Past frames fade in behind the current one.
+g2 line+thin G 8.5 12 5.25 200 340
+g1 line G 11.5 12 5.25 195 345
+now body+accent O 15.75 12 5.25
+> now x 0:0 140:-6.5:io 520:0:o
+> g1 o 0:0 260:0 460:1:l
+> g2 o 0:0 380:0 600:1:l
+
+@motion-path Motion Path | trajectory follow curve animation
+: The object leaves its start and follows the drawn route.
+start line O 4.75 18.75 1.75
+path line+thin M6.75 18.75 H11 C17 18.75 7 6 13.5 6
+obj body+accent R 15 3.25 5.5 5.5 1.4
+> path trim 0:0 120:0 560:1:io
+> obj x 0:-10.5 120:-10.5 560:0:io
+> obj y 0:12.75 120:12.75 560:0:io
+> obj s@17.75,6 0:0.4 120:0.4 560:1.1:o 720:1:s
+> obj o 0:0 120:0 240:1:l
+
+@bounce Bounce | ball physics animation squash stretch
+: Squash on contact, stretch in the air, each bounce lower.
+floor line M3 20.75 H21
+ball body+accent O 12 14.75 3.75
+> ball y 0:0 200:-9:o 400:0:i 470:0 600:-4:o 730:0:i 780:0 860:-1.2:o 940:0:i
+> ball sy@12,18.5 0:1 60:0.8:s 160:1.12:s 380:1.1 440:0.74:o 540:1.05:s 730:1.04 770:0.86:o 940:1:s
+> ball sx@12,18.5 0:1 60:1.14:s 160:0.94:s 380:0.95 440:1.18:o 540:0.98:s 730:0.98 770:1.08:o 940:1:s
+
+@spring Spring | physics elastic animation coil
+: The coil compresses under the load and rings out.
+top line+accent M6 3.5 H18
+coil line+accent M12 3.5 L17 6.25~1 L7 9.5~1 L17 12.75~1 L7 16~1 L12 19
+base line M5 20.75 H19
+> top,coil sy@12,20.75 0:1 160:0.66:io 300:1.12:s 430:0.9:s 550:1.05:s 660:0.98:s 780:1:s
+
+@stopwatch Stopwatch | timer duration speed lap
+: The crown is pressed and the hand makes one lap.
+crown line+accent M9.75 2.5 H14.25
+neck line M12 2.5 V5
+face body O 12 13.25 8
+hand detail+accent M12 13.25 V9
+side line M18.3 6.2 L19.6 4.9
+> crown y 0:0 80:1:o 220:0:s
+> hand rot!@12,13.25 0:0 120:0 920:360:s
+
+@loop Loop | infinity cycle repeat boomerang
+: One continuous line, drawn without lifting.
+inf line+accent M12 12 C10 9 8.4 7.25 6.25 7.25 C3.9 7.25 2.5 9.4 2.5 12 C2.5 14.6 3.9 16.75 6.25 16.75 C8.4 16.75 10 15 12 12 C14 9 15.6 7.25 17.75 7.25 C20.1 7.25 21.5 9.4 21.5 12 C21.5 14.6 20.1 16.75 17.75 16.75 C15.6 16.75 14 15 12 12 Z
+> inf trim 0:0 860:1:io
+
+@frames Frame by Frame | sequence cel sprite flipbook
+: The frames flip past until the last one lands on top.
+b2 line M9 3 H18~3 C19.7 3 21 4.3 21 6 V15
+b1 body R 3 6 15 15 3.25
+play glyph+accent M8.6 10.4~0.8 L13.4 13.5~0.8 L8.6 16.6~0.8 Z
+> play x 0:0 120:0.9:h 240:-0.9:h 360:0.6:h 480:0:h 620:0
+> b1 y 0:0 120:0.5:h 240:-0.5:h 360:0.3:h 480:0:h 620:0
+> b2 trim 0:0 480:1:o
+
+@tween Tween | interpolate inbetween morph transition
+: The square becomes the circle through the steps between.
+a body R 2.75 2.75 8 8 1.6
+b body+accent O 17.25 17.25 4
+s1 dot O 12.2 9.8 1
+s2 dot O 9.8 12.2 1
+s3 dot+accent O 12.2 12.2 1
+s4 dot O 14.4 11 0.8
+s5 dot O 11 14.4 0.8
+> b s@17.25,17.25 0:1 120:0:s 360:0 640:1:b
+> s1,s2,s3 s@8,8 0:1 120:0.3:s 320:1:o
+> s4,s5 s@8,8 0:1 120:0.3:s 200:0.3 420:1:o
+> a s@6.75,6.75 0:1 120:0.88:s 320:1:b
+
+@transition Transition | wipe crossfade cut video
+: One clip slides over the other at the cut.
+l body M10.5 5 H3~2.5 V19~2.5 H10.5~0.8 L7 12~0.8 Z
+r body+accent M13.5 5~0.8 H21~2.5 V19~2.5 H13.5~0.8 L17 12~0.8 Z
+> l x 0:0 260:1.4:io 420:1.4 700:0:io
+> r x 0:0 260:-1.4:io 420:-1.4 700:0:io
+
+@morph Morph | shape change transform
+: The outline relaxes from square to circle and back.
+sq body O 12 12 8.75
+in detail+accent R 8 8 8 8 1
+> in rot!@12,12 0:0 520:90:io
+> in s@12,12 0:1 260:0.72:s 520:1:s
+> sq s@12,12 0:1 260:1.05:s 520:1:s
+
+@cube Cube | 3d box model object geometry
+: The top face is lifted and set back.
+bodyc body M12 2.75~1.4 L20 7.25~1.4 V16.75~1.4 L12 21.25~1.4 L4 16.75~1.4 V7.25~1.4 Z
+y1 detail+accent M4.3 7.4 L12 11.75~0.6 L19.7 7.4
+y2 detail+accent M12 11.75 V21
+> y1 y 0:0 240:2:io 440:2 720:0:b
+> y2 sy@12,21 0:1 240:0.78:io 440:0.78 720:1:b
+
+@sphere Sphere | 3d ball geometry globe
+: The equator rolls over the surface.
+ball body O 12 12 9.25
+eq detail+accent M2.75 12 C2.75 14.4 6.9 16.25 12 16.25 C17.1 16.25 21.25 14.4 21.25 12
+eq2 detail+thin M2.75 12 C2.75 9.6 6.9 7.75 12 7.75 C17.1 7.75 21.25 9.6 21.25 12
+> eq sy@12,12 0:1 460:-1:io 920:1:io
+> eq2 sy@12,12 0:1 460:-1:io 920:1:io
+
+@rotate-3d Rotate 3D | orbit turn object axis
+: The object turns about its axis as the arrow comes round.
+box body N 12 9.25 6.75 6 0 1.2
+y1 detail M6.4 6.2 L12 9.4~0.5 L17.6 6.2
+y2 detail M12 9.4 V15.8
+ring line+accent M2.75 15 C3.9 18.5 7.6 20.75 12 20.75 C16.1 20.75 19.5 18.8 20.9 15.8
+tip line+accent M17.4 16.4 L21.1 15.4~0.6 L22 19.1
+> box,y1 sx@12,9 0:1 260:0.35:io 520:1:io
+> y2 x 0:0 259:-2:io 260:2:h 520:0:io
+> ring trim 0:0 560:1:p
+> tip o 0:0 440:0 540:1:l
+
+@bone Rig | bone skeleton armature character
+: The joint bends and the limb follows it.
+u body+accent M8.2 11.4~0.6 C7 12.4 5 12 4.4 10.4 C3 10.6 2.2 9 3 7.8 C3.8 6.6 5.6 6.8 6 7.6 C5.4 6 6.4 4 8.2 4.2 C10 4.4 10.4 6.4 9.6 7.8 L16.2 14.4~0.6 C17.6 13.6 19.6 14 19.8 15.8 C20 17.6 18 18.6 16.4 18 C17.2 18.4 17.4 20.2 16.2 21 C15 21.8 13.4 21 13.6 19.6 C12 19 11.6 17 12.6 15.8 Z
+> u rot@6.4,8 0:0 220:-13:io 480:9:io 740:0:s
+
+@particles Particles | emitter vfx simulation effects
+: They leave the emitter and spread, fastest first.
+src body O 6.5 17.5 3.25
+p1 dot+accent O 12.5 13 1.3
+p2 dot+accent O 11 7.5 1
+p3 dot+accent O 17 14.75 1
+p4 dot+accent O 16.5 8 1.5
+p5 dot+accent O 20.25 4 1
+p6 dot+accent O 20.5 11 0.8
+> p1,p2,p3 s@6.5,17.5 0:0.2 480:1:o
+> p4,p6 s@6.5,17.5 0:0.2 100:0.2 580:1:o
+> p5 s@6.5,17.5 0:0.2 160:0.2 680:1:o
+> p1,p2,p3 o 0:0 100:1:l
+> p4,p6 o 0:0 100:0 220:1:l
+> p5 o 0:0 160:0 280:1:l
+
+@render Render | export process output frame
+: The tiles are finished one after another.
+frame body R 2.75 2.75 18.5 18.5 3.5
+a glyph+accent R 6.5 6.5 4.75 4.75 1
+b glyph+accent R 12.75 6.5 4.75 4.75 1
+c glyph+accent R 6.5 12.75 4.75 4.75 1
+d detail R 12.9 12.9 4.4 4.4 1
+> a o 0:0 60:0 180:1:l
+> b o 0:0 220:0 340:1:l
+> c o 0:0 380:0 500:1:l
+> d o 0:1 500:0.2:l 760:1:l
+
+@speed Speed | fast motion velocity playback rate
+: The lines stream past and the shape leans into it.
+sh body+accent M10.5 5.5~1.6 L20.5 12~1.6 L10.5 18.5~1.6 Z
+l1 line M3 8 H7
+l2 line M2.75 12 H7
+l3 line M3 16 H7
+> sh x 0:0 160:-1:s 340:1.4:o 640:0:s
+> l1 trim0 0:0 200:0.96:i 201:0:h
+> l1 trim 0:1 201:0:h 460:1:o
+> l2 trim0 0:0 120:0.96:i 121:0:h
+> l2 trim 0:1 121:0:h 400:1:o
+> l3 trim0 0:0 260:0.96:i 261:0:h
+> l3 trim 0:1 261:0:h 540:1:o
+
+@graph-editor Graph Editor | curves animation values
+: A key is dragged up and its curve re-forms.
+frame body R 2.75 3.5 18.5 17 3.25
+c detail+accent M6 16 C10 16 9 8 12.5 8 C15.5 8 15 13 18 13
+k1 pip+accent O 6 16 1.3
+k2 pip+accent O 12.5 8 1.3
+k3 pip+accent O 18 13 1.3
+> c sy@12,16 0:1 260:0.6:io 420:0.6 700:1:b
+> k2 y 0:0 260:3.2:io 420:3.2 700:0:b
+> k3 y 0:0 260:1.2:io 420:1.2 700:0:b
+
+@lottie-file Motion File | animation json export lottie
+: The curve on the page plays from corner to corner.
+page body M5 5.5~3 V2.75~3 H14~1 L19 7.75~1 V21.25~3 H5~3 Z
+fold detail M14 2.75 V7.75~1.4 H19
+curve detail+accent M8.25 17.25 C12.5 17.25 11 11.5 15.5 11.5
+> curve trim 0:0 560:1:io
+> fold s@19,7.75 0:1 180:0.75:s 420:1:s

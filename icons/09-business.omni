@@ -1,0 +1,404 @@
+# business | Business & Enterprise
+
+@briefcase Briefcase | work job business portfolio
+: The clasp clicks open and the case breathes out.
+grip line M8.5 7 V6~2.75 V3.5~2.75 H15.5~2.75 V7
+box body R 2.75 7 18.5 13.5 3.25
+seam detail M2.75 12.75 C8.5 15 15.5 15 21.25 12.75
+clasp pip+accent O 12 14.4 1.3
+> clasp y 0:0 120:-0.9:o 300:0:b
+> clasp s@12,14.4 0:1 120:1.4:o 300:1:s
+> grip y 0:0 120:0 260:-0.9:o 480:0:s
+
+@office Office | building company headquarters enterprise
+: The lights come on floor by floor.
+b body R 4.75 2.75 14.5 18.5 2.75
+door detail M10 21.25 V17.25~0.8 H14~0.8 V21.25
+w1 pip+accent O 9 7 1.05
+w2 pip+accent O 15 7 1.05
+w3 pip+accent O 9 12 1.05
+w4 pip+accent O 15 12 1.05
+> w3 o 0:1 80:0.12:l 200:0.12 230:1:h
+> w4 o 0:1 80:0.12:l 340:0.12 370:1:h
+> w2 o 0:1 80:0.12:l 480:0.12 510:1:h
+> w1 o 0:1 80:0.12:l 640:0.12 670:1:h 800:1
+
+@chart-bar Bar Chart | analytics statistics report data
+: Each bar grows from the axis to its value.
+axis line M3 20.75 H21
+a body R 3.6 13 3.8 7.75 1.2
+b body R 10.1 9 3.8 11.75 1.2
+c body+accent R 16.6 4 3.8 16.75 1.2
+> a sy@5.5,20.75 0:0 340:1:b
+> b sy@12,20.75 0:0 110:0 470:1:b
+> c sy@18.5,20.75 0:0 220:0 620:1:b
+
+@chart-line Line Chart | analytics trend report data
+: The trend is plotted and its last point marked.
+axis line M3.5 3.5 V20.5~2 H20.5
+ln line+accent M7 15.5 L11 10.5~0.8 L14.5 13.25~0.8 L19.5 6.5
+dot dot+accent O 19.5 6.5 1.5
+> ln trim 0:0 480:1:io
+> dot s@19.5,6.5 0:0 420:0 640:1:b
+
+@chart-pie Pie Chart | analytics share segment data
+: One slice is pulled out to be looked at.
+pie body M10.75 4 A8.6 1 0 20 13.25 H10.75~1.5 Z
+slice body+accent M14.25 2.75~0.8 C18 3 21 6 21.25 9.75 H14.25~1.5 Z
+> slice x 0:0 220:1:o 460:1 680:0:io
+> slice y 0:0 220:-1:o 460:-1 680:0:io
+
+@trending-up Growth | trend increase profit up arrow
+: The line climbs, dips, and breaks higher.
+ln line+accent M2.75 17 L8.75 11~0.8 L12.75 15~0.8 L21 6.75
+tip line+accent M15 6.5 H21.25~0.8 V12.75
+> ln trim 0:0 420:1:io
+> tip x 0:-1.5 360:-1.5 560:0:b
+> tip y 0:1.5 360:1.5 560:0:b
+> tip o 0:0 360:0 430:1:l
+
+@presentation Presentation | slides pitch meeting keynote
+: The screen is pulled down and the chart appears on it.
+bar line M2.75 4 H21.25
+board body M4.5 4 V16~2.5 H19.5~2.5 V4 Z
+legs line M8 21 L12 16.5 L16 21
+g detail+accent M8.25 12 L11 9.25~0.5 L13 11.25~0.5 L15.75 8.25
+> board sy@12,4 0:1 60:0.12:h 320:1:b
+> g trim 0:0 300:0 620:1:p
+
+@user User | person account profile avatar
+: A small nod.
+head body+accent O 12 7.75 4.5
+b body M4 20.5 C4 17 7.4 15 12 15 C16.6 15 20 17 20 20.5 C20 21 19.7 21.25 19.2 21.25 H4.8 C4.3 21.25 4 21 4 20.5 Z
+> head y 0:0 160:1.1:s 320:-0.2:s 460:0.6:s 620:0:s
+
+@users Team | people group members company
+: The colleague steps out from behind.
+b2 line+accent M17.4 15.2 C19.8 15.8 21.5 17.4 21.5 20.25
+h2 line+accent M15.5 4 C17.5 4.2 19 5.8 19 7.75 C19 9.7 17.5 11.3 15.5 11.5
+head body O 9.25 7.75 4
+b body M2.5 20.25 C2.5 17 5.25 15 9.25 15 C13.25 15 16 17 16 20.25 C16 20.75 15.7 21 15.25 21 H3.25 C2.8 21 2.5 20.75 2.5 20.25 Z
+> h2,b2 x 0:-4 380:0:o
+> h2,b2 o 0:0 60:0 240:1:l
+
+@user-follow Add User / Added | invite member follow team
+: The plus unfolds into a tick.
+= user-add user-added
+head body O 9.5 7.75 4.25
+b body M2.5 20.25 C2.5 17 5.4 15 9.5 15 C13.6 15 16.5 17 16.5 20.25 C16.5 20.75 16.2 21 15.75 21 H3.25 C2.8 21 2.5 20.75 2.5 20.25 Z
+v line+accent M19 6 V9 V12 || M16.25 9.5 L18.25 11.5~0.5 L22 7
+h line+accent M16 9 H22 || M16.25 9.5 L18.25 11.5
+> v,h d 0-320:io
+
+@org-chart Org Chart | hierarchy structure company tree
+: The lines of reporting are drawn from the top.
+top body+accent R 8.75 2.75 6.5 5 1.6
+a body R 2.5 16.75 4.5 4.5 1.4
+b body R 9.75 16.75 4.5 4.5 1.4
+c body R 17 16.75 4.5 4.5 1.4
+s line+accent M12 7.75 V16.75
+l line+accent M12 12 H4.75~1.8 V16.75
+r line+accent M12 12 H19.25~1.8 V16.75
+> s trim 0:0 260:1:io
+> l,r trim 0:0 140:0 440:1:io
+> a s@4.75,19 0:1 400:1 480:1.12:o 640:1:s
+> b s@12,18.75 0:1 240:1 340:1.12:o 500:1:s
+> c s@19.25,19 0:1 460:1 540:1.12:o 700:1:s
+
+@contract Contract | agreement signature sign legal document
+: The name is signed on the line.
+page body M4.75 5.5~3 V2.75~3 H13.75~1 L19.25 8.25~1 V21.25~3 H4.75~3 Z
+fold detail M13.75 2.75 V8.25~1.4 H19.25
+t detail M8.25 11 H12
+sig detail+accent M8 17.5 C9.2 14.6 10.4 14.4 10.4 16 C10.4 17.8 11.6 17.6 12.4 16.6 C13.2 15.6 13.6 17.6 15.75 17
+> sig trim 0:0 340:0.6:p 430:0.6 700:1:p
+
+@invoice Invoice | bill payment finance document
+: The items are listed and the total is underlined.
+page body M4.75 5.5~2.75 V2.75~2.75 H19.25~2.75 V21.25~0.6 L16.8 19.6~0.6 L14.4 21.25~0.6 L12 19.6~0.6 L9.6 21.25~0.6 L7.2 19.6~0.6 L4.75 21.25~0.6 Z
+l1 detail M8.5 7.25 H15.5
+l2 detail M8.5 10.75 H13
+tot detail+accent M12.5 15 H15.5
+> l1 trim 0:0 180:1:o
+> l2 trim 0:0 120:0 300:1:o
+> tot trim 0:0 300:0 460:1:o
+> tot y 0:0 460:0 540:0.8:o 700:0:s
+
+@receipt Receipt | purchase paper print payment
+: The paper feeds out of the printer in short steps.
+slot line M2.75 5 H21.25
+paper body+accent+clip:2,5,20,18 M5.75 5~0 H18.25~0 V20.75~0.6 L16.2 19.2~0.6 L14.1 20.75~0.6 L12 19.2~0.6 L9.9 20.75~0.6 L7.8 19.2~0.6 L5.75 20.75~0.6 Z
+l1 detail+accent+clip:2,5,20,18 M9 9.5 H15
+l2 detail+accent+clip:2,5,20,18 M9 13.5 H13
+> paper,l1,l2 y 0:0 1:-15:h 140:-11:o 220:-11 340:-7:o 420:-7 540:-3:o 620:-3 760:0:o
+
+@calendar Calendar | date schedule month event
+: The page is torn off and today comes up.
+box body R 3 4.5 18 16.5 3.5
+r1 line M8 2.75 V6.25
+r2 line M16 2.75 V6.25
+top detail M3 9.75 H21
+day glyph+accent R 13 13 4.5 4.5 1.2
+> day y 0:0 160:-1:s 300:3.5:i 301:-3:h 520:0:b
+> day o 0:1 180:1 280:0:l 320:0 420:1:l
+
+@clock Clock | time hour schedule history
+: The minute hand makes its round and the hour hand moves up.
+face body O 12 12 9.25
+m detail+accent M12 12 V6.75
+h detail M12 12 L15.5 14
+> m rot!@12,12 0:0 900:360:s
+> h rot@12,12 0:0 900:30:s 1100:0:io
+
+@inbox Inbox | tray received messages mail
+: A message drops in and the tray gives.
+tray body M6.6 4.5~1.6 H17.4~1.6 L21.25 13.5~0.8 V20~3 H2.75~3 V13.5~0.8 Z
+lip detail M2.75 13.5 H8 L9.6 16.4~0.8 H14.4~0.8 L16 13.5 H21.25
+msg detail+accent M9.5 8.75 H14.5
+> msg y 0:-3 260:2.2:i 440:0:o
+> msg o 0:0 100:1:l
+> tray,lip y 0:0 250:0 340:0.8:o 540:0:s
+
+@mail-state Mail / Open Mail | email envelope read message
+: The flap lifts and the letter shows.
+= mail mail-open
+env body M2.75 5~0 H21.25~0 V19.5~3 H2.75~3 Z || M2.75 10~0 H21.25~0 V20.75~3 H2.75~3 Z
+flap line+accent M2.75 5 L12 12.75~1.6 L21.25 5 || M2.75 10 L12 3~1.6 L21.25 10
+fold detail M2.75 5 L12 12.75~1.6 L21.25 5 || M2.75 10 L12 16~1.6 L21.25 10
+> env,flap,fold d 0-360:io
+
+@folder-state Folder / Open Folder | directory files open
+: The front swings down and you can see inside.
+= folder folder-open
+back body M2.75 18.5 V4.5~2.75 H9~1.2 L11.25 7~1.2 H21.25~2.75 V19.5~2.75 H2.75~2.75 Z || M2.75 18.5 V4.5~2.75 H9~1.2 L11.25 7~1.2 H18.75~2.75 V19.5~2.75 H2.75~2.75 Z
+front body+halo+accent M2.75 10.5~0 H21.25~0 V19.5~2.75 H2.75~2.75 Z || M6 11~1.6 H22.25~1.6 L19.5 19.5~2 H3~1.6 Z
+> back,front d 0-340:io
+
+@document Document | file page paper text
+: The corner is turned to check the next page.
+page body M4.75 5.5~3 V2.75~3 H13.75~1 L19.25 8.25~1 V21.25~3 H4.75~3 Z
+fold detail+accent M13.75 2.75 V8.25~1.4 H19.25
+l1 detail M8.5 13 H15.5
+l2 detail M8.5 16.75 H13
+> fold s@16.5,5.5 0:1 200:1.35:io 380:1.35 620:1:b
+> l1 trim 0:1 200:1 201:0:h 460:1:o
+> l2 trim 0:1 300:1 301:0:h 560:1:o
+
+@archive Archive | box storage store old
+: The lid comes off, the files go in, the lid goes on.
+box body M4.25 8.5 H19.75 V20.5~3 H4.25~3 Z
+lid body+accent R 2.75 3.5 18.5 5 1.6
+slot detail M9.75 12.5 H14.25
+> lid y 0:0 200:-1.8:o 420:-1.8 560:0.4:i 680:0:s
+> lid rot@21,8 0:0 200:5:o 420:5 560:0:i
+> slot y 0:0 200:-2.6:o 420:0:i 600:0
+
+@printer Printer | print paper office
+: The page comes out line by line.
+top line M7 8 V3.25~1.2 H17~1.2 V8
+bodyp body R 2.75 8 18.5 9.5 3
+led pip O 17.75 11.5 0.9
+paper body+halo+accent R 7 14 10 7.25 1.4
+> paper sy@12,14 0:1 40:0.12:h 160:0.4:o 260:0.4 400:0.7:o 500:0.7 660:1:o
+> paper o 0:1 660:1
+> led o 0:1 80:0.1:h 160:1:h 260:0.1:h 340:1:h 440:0.1:h 520:1:h 660:1
+
+@bank Bank | finance institution government museum
+: The columns rise and the roof is set on them.
+roof body+accent M12 2.75~1 L21 8~1 V9.75~0.8 H3~0.8 V8~1 Z
+c1 line M6.5 13 V17
+c2 line M12 13 V17
+c3 line M17.5 13 V17
+base line M3.5 20.75 H20.5
+> c1 sy@6.5,17 0:0 220:1:o
+> c2 sy@12,17 0:0 90:0 310:1:o
+> c3 sy@17.5,17 0:0 180:0 400:1:o
+> roof y 0:0 90:-1.6:o 360:-1.6 520:0:i
+
+@wallet Wallet | money pay cards finance
+: A card slides up out of the fold.
+card line+accent M5.75 7 V4.75~1.8 V3~1.8 H17~1.8 V7
+box body R 2.75 7 18.5 13.5 3.25
+pocket detail M21.25 11 H17 C15.4 11 14.25 12.2 14.25 13.75 C14.25 15.3 15.4 16.5 17 16.5 H21.25
+dot pip+accent O 17.25 13.75 1
+> card y 0:0 220:-1.5:o 460:-1.5 680:0:io
+> dot s@17.25,13.75 0:1 160:1 260:1.4:o 460:1:s
+
+@credit-card Credit Card | payment pay visa bank
+: The card is swiped along its stripe.
+card body R 2.5 5 19 14 3.25
+stripe detail+accent M2.5 9.75 H21.5
+num detail M6.5 14.75 H10
+> card,num x 0:0 200:-1.6:s 420:1.6:io 640:0:s
+> stripe x 0:0 200:-1.6:s 420:1.6:io 640:0:s
+> stripe trim 0:1 200:0:h 460:1:io
+
+@coins Coins | money currency finance savings
+: One more coin drops on the stack.
+top body+accent E 12 6.5 7.5 3
+s1 line M4.5 6.5 V11.75 C4.5 13.4 7.9 14.75 12 14.75 C16.1 14.75 19.5 13.4 19.5 11.75 V6.5
+s2 line M4.5 11.75 V17 C4.5 18.7 7.9 20 12 20 C16.1 20 19.5 18.7 19.5 17 V11.75
+> top y 0:0 180:-2.6:o 360:0:i 440:-0.5:o 520:0:i
+> s1 y 0:0 350:0 420:0.4:o 560:0:s
+
+@banknote Cash | money bill dollar payment
+: The note is counted past the thumb.
+note body R 2.5 5.5 19 13 2.75
+seal detail+accent O 12 12 2.75
+a pip O 6 9 0.9
+b pip O 18 15 0.9
+> note,a,b,seal x 0:0 140:-1:s 300:0.9:o 420:-0.6:s 560:0:s
+> seal sx@12,12 0:1 160:0.3:i 340:1.1:o 520:1:s
+
+@safe Safe | vault security deposit protect
+: The dial is worked: right, left, open.
+box body R 2.75 3 18.5 16.5 3.25
+f1 line M6.5 19.5 V21.5
+f2 line M17.5 19.5 V21.5
+dial detail O 11 11.25 3.75
+h detail+accent M11 9.25 V11.25
+hinge detail M17.75 8.5 V14
+> h rot@11,11.25 0:0 280:140:io 340:140 620:-70:io 680:-70 900:0:io
+
+@target Target | goal objective aim focus
+: The arrow lands in the centre and the rings answer.
+r1 body O 11 13 8.25
+r2 detail O 11 13 3.75
+sh line+halo+accent M11 13 L20.75 3.25
+f line+accent M17.25 6.75 L17.75 3.5 M17.25 6.75 L20.5 6.25
+> sh,f x 0:4 200:-0.4:i 320:0:s
+> sh,f y 0:-4 200:0.4:i 320:0:s
+> sh,f o 0:0 80:1:l
+> r2 s@11,13 0:1 190:1 290:1.16:o 520:1:s
+> r1 s@11,13 0:1 240:1 350:1.05:o 600:1:s
+
+@kanban Kanban | board project tasks agile
+: A card moves on to the next column.
+c1 body R 2.75 3.5 4.5 17 1.6
+c2 body R 9.75 3.5 4.5 11 1.6
+c3 body+accent R 16.75 3.5 4.5 7 1.6
+> c1 sy@5,3.5 0:1 320:0.76:io 560:0.76 820:1:io
+> c3 sy@19,3.5 0:1 120:1 440:1.7:io 560:1.7 820:1:io
+> c2 sy@12,3.5 0:1 60:1 220:1.12:s 440:1:s
+
+@checklist Checklist | tasks todo list complete
+: Two items are ticked off in order.
+t1 line+accent M3 6.5 L4.9 8.4~0.4 L8.5 4.4
+t2 line+accent M3 16 L4.9 17.9~0.4 L8.5 13.9
+l1 line M12.5 6.5 H21
+l2 line M12.5 16 H21
+> t1 trim 0:0 240:1:p
+> l1 trim 0:1 180:1 300:0.8:s 460:1:s
+> t2 trim 0:0 300:0 540:1:p
+> l2 trim 0:1 480:1 600:0.8:s 760:1:s
+
+@stamp Approval Stamp | approve authorize sign off official
+: The stamp comes down and leaves its line.
+h body+accent M9.5 5.4 C9.5 3.8 10.6 2.75 12 2.75 C13.4 2.75 14.5 3.8 14.5 5.4 C14.5 7.2 13.5 8.4 13.75 11.5 H18 C19.8 11.5 20.75 12.6 20.75 14.2 V16.75~1 H3.25~1 V14.2 C3.25 12.6 4.2 11.5 6 11.5 H10.25 C10.5 8.4 9.5 7.2 9.5 5.4 Z
+ln line M4.5 20.75 H19.5
+> h y 0:0 180:-1.5:s 300:1.6:i 420:1.6 620:0:s
+> ln sx@12,20.75 0:1 60:0:l 300:0 440:1:o
+
+@id-badge ID Badge | identity employee card access
+: The badge flips to its other side and back.
+card body+accent R 4.5 5.5 15 15.75 3.25
+clip line M12 2.75 V7.5
+p detail+accent O 12 12 2.25
+n detail+accent M8.75 17.75 H15.25
+> card,p,n sx@12,12 0:1 200:0.08:i 400:1:o 460:1
+
+@gauge Gauge | kpi performance dashboard speed meter
+: The needle climbs to the red and drops back.
+arc line M5.2 18.5 C3.7 16.9 2.75 14.8 2.75 12.5 A9.25 0 1 21.25 12.5 C21.25 14.8 20.3 16.9 18.8 18.5
+hub dot O 12 14 1.7
+n line+accent M12 14 L7.75 9.75
+> n rot@12,14 0:0 360:105:io 440:96:s 520:105:s 860:0:io
+
+@globe Globe | world web international language
+: The meridians roll round the sphere.
+g body O 12 12 9.25
+eq detail M2.75 12 H21.25
+m detail+accent M12 2.75 C6.9 7.3 6.9 16.7 12 21.25 C17.1 16.7 17.1 7.3 12 2.75 Z
+> m sx@12,12 0:1 240:0.02:i 480:1:o
+> m x 0:0 240:0 480:0
+
+@shield-check Security | protect verified safe trust
+: The shield is raised, then the tick is written on it.
+s body M12 2.75~1.2 L19.75 5.6~1.6 V11.5 C19.75 16.2 16.6 19.6 12 21.4 C7.4 19.6 4.25 16.2 4.25 11.5 V5.6~1.6 Z
+t detail+accent M8.5 11.75 L11 14.25~0.6 L15.75 9
+> s y 0:0 180:-1.2:o 360:0:s
+> t trim 0:0 220:0 520:1:p
+
+@key Key | access password unlock security
+: The key goes in and turns.
+ring body O 7.5 16.5 4.75
+hole pip O 6.6 17.4 1.1
+sh line+accent M11 13 L20.5 3.5
+b1 line+accent M17 7 L20 10
+b2 line+accent M14 10 L16 12
+> ring,hole,sh,b1,b2 x 0:0 180:1.2:o 520:1.2 720:0:s
+> ring,hole,sh,b1,b2 y 0:0 180:-1.2:o 520:-1.2 720:0:s
+> b1,b2 trim 0:1 200:1 330:0.1:io 480:1:io 720:1
+
+@lock Lock / Unlock | security password private open
+: The shackle springs up and swings clear.
+= lock-closed lock-open
+sh line+accent M7.5 10.5 V7.5 C7.5 4.9 9.4 3 12 3 C14.6 3 16.5 4.9 16.5 7.5 V10.5 || M7.5 10.5 V6.5 C7.5 3.9 9.4 2 12 2 C14.2 2 15.8 3.3 16.3 5.2 V5.2
+b body+halo R 4 10.5 16 10.75 3.25
+k pip O 12 15.75 1.5
+> sh d 0-340:b
+> k y 0|0.01 0-200
+
+@headset Support | headset customer service help desk
+: The mic boom swings round to speak.
+band line M4 13.5 V12 A8 0 1 20 12 V13.5
+l body R 2.75 13 4 6 1.7
+r body R 17.25 13 4 6 1.7
+boom line+accent M19.25 19 C19.25 20.5 18 21.5 16 21.5 H13
+> boom trim 0:0 420:1:p
+> l x 0:0 400:0 480:-0.5:o 640:0:s
+> r x 0:0 400:0 480:0.5:o 640:0:s
+
+@scales Legal | law justice balance compliance
+: The pans weigh one side, then the other, then agree.
+post line M12 3 V20.75
+base line M8 20.75 H16
+beam line+accent M4.5 6.5 H19.5
+p1 body+accent M4.5 6.5~0 L7.4 13.5~0.6 C7.4 15.1 6.1 16.25 4.5 16.25 C2.9 16.25 1.6 15.1 1.6 13.5 Z
+p2 body+accent M19.5 6.5~0 L22.4 13.5~0.6 C22.4 15.1 21.1 16.25 19.5 16.25 C17.9 16.25 16.6 15.1 16.6 13.5 Z
+> beam rot@12,6.5 0:0 220:-9:s 480:7:s 700:-3:s 880:0:s
+> p1 y 0:0 220:1.2:s 480:-0.9:s 700:0.4:s 880:0:s
+> p2 y 0:0 220:-1.2:s 480:0.9:s 700:-0.4:s 880:0:s
+
+@delivery Delivery | truck shipping logistics supply
+: The truck pulls away and its load leans back.
+box body+accent R 2 5 12 11.5 2
+cab body M14 9 H18.2~1.4 L22 13~1.2 V16.5~1.6 H14 Z
+w1 body+halo O 6.75 17.5 2.1
+w2 body+halo O 17.5 17.5 2.1
+> box,cab,w1,w2 x 0:0 160:-0.8:s 440:1.4:o 760:0:io
+> box rot@8,16.5 0:0 160:1.5:s 320:-3:o 560:1:s 720:0:s
+
+@package Package | box parcel shipping product
+: The flaps open and close over the contents.
+box body M12 2.75~1.4 L20.25 7.4~1.4 V16.6~1.4 L12 21.25~1.4 L3.75 16.6~1.4 V7.4~1.4 Z
+y detail M4.1 7.5 L12 12~0.5 L19.9 7.5
+s detail M12 12 V21
+tape detail+accent M7.9 5.1 L16 9.7 V13
+> tape trim0 0:0 220:0.96:io 420:0.96 700:0:p
+> box sy@12,21 0:1 220:1.03:o 420:1.03 560:0.97:i 720:1:s
+
+@discount Discount | percent sale offer rate
+: The two halves of the percent sign swap places.
+s body O 12 12 9.25
+l detail M8.5 15.5 L15.5 8.5
+a pip+accent O 8.9 9 1.35
+b pip+accent O 15.1 15 1.35
+> a,b rot!@12,12 0:0 480:180:io
+
+@integration Integration | partnership plugin puzzle connect merge
+: The two pieces slide home and hold.
+l body M2.75 6.5~2.25 H10 V9.75 A2.25 1 0 10 14.25 V17.5 H2.75~2.25 Z
+r body+accent M21.25 6.5~2.25 H13.5 V10.6 A1.75 1 0 13.5 13.4 V17.5 H21.25~2.25 Z
+> l x 0:0 160:-0.8:s 360:1:i 560:1 780:0:io
+> r x 0:0 160:0.8:s 360:-1:i 560:-1 780:0:io

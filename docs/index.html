@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Omni Icons</title>
+<style>
+  :root { --ink:#17171c; --soft:#6c6c78; --line:#e4e4ea; --bg:#fbfbfc; --card:#fff; --hit:#eef0f6; color-scheme: light dark; }
+  @media (prefers-color-scheme: dark) { :root { --ink:#f1f1f4; --soft:#9a9aa6; --line:#2b2b33; --bg:#131317; --card:#1b1b20; --hit:#26262e; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 14px/1.45 ui-sans-serif, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: var(--bg); }
+  .app { display: grid; grid-template-columns: 1fr 272px; min-height: 100vh; }
+  main { padding: 28px 32px 80px; min-width: 0; }
+  h1 { font-size: 22px; margin: 0 0 2px; letter-spacing: -.01em; }
+  h2 { font-size: 13px; font-weight: 600; margin: 32px 0 10px; }
+  p { margin: 0; color: var(--soft); max-width: 60ch; }
+  input[type=search] { width: 100%; margin-top: 18px; padding: 10px 14px; font: inherit; color: inherit; background: var(--card); border: 1px solid var(--line); border-radius: 10px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 4px; }
+  .grid button { all: unset; cursor: pointer; padding: 18px 4px 10px; border-radius: 12px; text-align: center; min-width: 0; }
+  .grid button:hover { background: var(--hit); }
+  :focus-visible { outline: 2px solid #4d6bfe; outline-offset: 1px; }
+  .grid small { display: block; margin-top: 12px; font-size: 11px; color: var(--soft); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  aside { border-left: 1px solid var(--line); padding: 28px 20px; position: sticky; top: 0; height: 100vh; overflow: auto; }
+  label { display: grid; grid-template-columns: 1fr auto; gap: 4px 8px; margin-bottom: 14px; }
+  label input[type=range] { grid-column: 1/-1; width: 100%; }
+  output { color: var(--soft); font-variant-numeric: tabular-nums; }
+  select, aside button { font: inherit; }
+  #toast { position: fixed; bottom: 24px; left: 50%; translate: -50% 0; background: var(--ink); color: var(--bg); padding: 8px 14px; border-radius: 99px; opacity: 0; transition: opacity .2s; pointer-events: none; }
+  #toast.on { opacity: 1; }
+  @media (max-width: 760px) { .app { grid-template-columns: 1fr; } aside { position: static; height: auto; border: 0; border-top: 1px solid var(--line); order: -1; } main { padding: 20px 16px 60px; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <main>
+    <h1>Omni Icons</h1>
+    <p>Point at an icon to see it move. Click to copy its SVG with the current settings; stateful icons also change state.</p>
+    <input type="search" id="q" placeholder="Search icons" aria-label="Search icons">
+    <div id="out"></div>
+  </main>
+  <aside id="panel" aria-label="Appearance"></aside>
+</div>
+<div id="toast" role="status"></div>
+<script type="module">
+import { icons, categories, search, configure, toSVG, defaults } from "../web/omni-icons.js";
+const cfg = { size: 28 }, $ = (id) => document.getElementById(id);
+const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
+
+const panel = $("panel");
+const variant = el("select", { onchange: () => set("variant", variant.value) }, ...["outline", "duotone", "solid"].map((v) => el("option", { textContent: v })));
+panel.append(el("label", {}, "Variant", variant));
+for (const [k, name, min, max, step] of [["size", "Size", 16, 64, 1], ["stroke", "Stroke", .5, 3, .05], ["roundness", "Roundness", 0, 2, .05], ["smoothing", "Corner smoothing", 0, 1, .05], ["balance", "Corner symmetry", -1, 1, .05], ["speed", "Speed", .25, 2, .05], ["intensity", "Intensity", 0, 2, .05]]) {
+  const v = cfg[k] ?? defaults[k], o = el("output", { textContent: v }), i = el("input", { type: "range", min, max, step, value: v });
+  i.oninput = () => { o.textContent = +i.value; set(k, +i.value); };
+  panel.append(el("label", {}, name, o, i));
+}
+const accent = el("input", { type: "color", value: "#ff5a36", oninput: () => { on.checked = true; set("accent", accent.value); } });
+const on = el("input", { type: "checkbox", onchange: () => set("accent", on.checked ? accent.value : null) });
+panel.append(el("label", {}, el("span", {}, on, " Accent on the moving part"), accent));
+
+function set(k, v) { cfg[k] = v; configure(cfg); }
+let timer;
+function toast(text) { $("toast").textContent = text; $("toast").classList.add("on"); clearTimeout(timer); timer = setTimeout(() => $("toast").classList.remove("on"), 1400); }
+
+function render() {
+  const found = search($("q").value);
+  $("out").replaceChildren(...categories.flatMap((c) => {
+    const list = found.filter((i) => i.cat === c.id);
+    if (!list.length) return [];
+    return [el("h2", { textContent: `${c.title} (${list.length})` }), el("div", { className: "grid" }, ...list.map((i) => {
+      const icon = document.createElement("omni-icon"); icon.setAttribute("name", i.id);
+      const b = el("button", { title: i.about, ariaLabel: i.title }, icon, el("small", { textContent: i.id }));
+      b.onclick = async () => {
+        if (i.states) icon.play();
+        const name = icon.state ?? i.id;
+        try { await navigator.clipboard.writeText(toSVG(name, cfg)); toast(`Copied ${name}`); } catch { toast("The browser blocked the clipboard"); }
+      };
+      return b;
+    }))];
+  }));
+  if (!found.length) $("out").replaceChildren(el("p", { textContent: "No icons match. Try a broader word, such as “sound” or “money”.", style: "margin-top:32px" }));
+}
+$("q").oninput = render;
+configure(cfg); render();
+</script>
+</body>
+</html>

@@ -1,0 +1,372 @@
+# design | Design
+
+@pen-tool Pen Tool | vector bezier path anchor draw
+: The nib sets an anchor and pulls out its handles.
+nib body M12 2.75~0.8 L17.4 9.5~2 L15.4 16.5~1 H8.6~1 L6.6 9.5~2 Z
+slit detail M12 3.5 V9.5
+eye pip+accent O 12 10.75 1.3
+bar line+accent M4.5 20.25 H19.5
+h1 dot+accent O 4 20.25 1.4
+h2 dot+accent O 20 20.25 1.4
+> nib,slit,eye y 0:0 160:1:o 360:0:s
+> bar sx@12,20.25 0:0 140:0 460:1:o
+> h1 x 0:8 140:8 460:0:o
+> h2 x 0:-8 140:-8 460:0:o
+> h1,h2 o 0:0 140:0 180:1:l
+
+@pencil Pencil | edit write draw sketch
+: The pencil writes a line and lifts off.
+wood body M15.2 3.9~1.6 L20.1 8.8~1.6 L8.6 20.3~0.8 L3.2 20.8~0.9 L3.7 15.4~0.8 Z
+band detail M12.7 6.4 L17.6 11.3
+mark line+accent M13 20.75 H20.5
+> wood,band x 0:0 140:-0.6:s 480:1.6:p 720:0:io
+> wood,band y 0:0 140:0.4:s 480:0.2 600:-0.8:o 720:0:io
+> mark trim 0:0 140:0 500:1:p
+
+@paintbrush Brush | paint art color stroke
+: The bristles press, drag and spring back.
+handle body M20.6 3.4 C21.4 4.2 20.8 5.3 20.2 6.1 L13.4 14 L10 10.6 L17.9 3.8 C18.7 3.2 19.8 2.6 20.6 3.4 Z
+tip body+accent M9.4 12.4 C11.4 12.4 12.6 14 12.2 16.2 C11.6 19.6 7.4 21.4 3.2 20.2 C5 19.2 5 17.8 5.3 16 C5.7 13.8 7.3 12.4 9.4 12.4 Z
+> handle rot@6,20 0:0 220:-7:io 480:5:io 720:0:s
+> tip rot@11,13 0:0 200:12:io 460:-10:io 640:4:s 760:0:s
+
+@palette Palette | color paint art swatches
+: Each well of paint is dabbed in turn.
+board body M12 2.75 C6.8 2.75 2.75 6.8 2.75 12 C2.75 17.2 6.8 21.25 11.6 21.25 C13.4 21.25 14 20 13.6 18.8 C13 17 14 15.75 15.8 15.75 H17.6 C19.8 15.75 21.25 14.3 21.25 12 C21.25 6.8 17.2 2.75 12 2.75 Z
+c1 pip+accent O 7 12.5 1.35
+c2 pip+accent O 9 7.75 1.35
+c3 pip+accent O 14.25 7 1.35
+c4 pip+accent O 17.75 10.75 1.35
+> c1 s@7,12.5 0:1 100:0.5:o 280:1:b
+> c2 s@9,7.75 0:1 120:1 220:0.5:o 400:1:b
+> c3 s@14.25,7 0:1 240:1 340:0.5:o 520:1:b
+> c4 s@17.75,10.75 0:1 360:1 460:0.5:o 640:1:b
+
+@eyedropper Eyedropper | color picker sample pipette
+: Color is drawn up into the glass.
+bulb body M14.4 6.2 L17 3.6 C18 2.6 19.4 2.6 20.4 3.6 C21.4 4.6 21.4 6 20.4 7 L17.8 9.6 Z
+collar line M12.4 5.4 L18.6 11.6
+tube body M13.6 6.6~0.3 L17.4 10.4~0.3 L8.6 19.2~1.6 L4.4 19.6~1 L4.8 15.4~1.6 Z
+level detail+accent M8.8 11.4 L12.6 15.2
+drop dot+accent O 3.4 20.8 1
+> level x 0:0 200:-2.4:io 560:0:o
+> level y 0:0 200:2.4:io 560:0:o
+> drop s@3.4,20.8 0:1 200:1.5:o 420:0.4:io 700:1:s
+> bulb s@15,9 0:1 200:0.9:o 560:1:s
+
+@ruler Ruler | measure scale guides dimension
+: The ticks are marked off from one end to the other.
+bar body M3.2 15.4~1.4 L15.4 3.2~1.4 L20.8 8.6~1.4 L8.6 20.8~1.4 Z
+t1 detail+accent M6.4 12.6 L8.4 14.6
+t2 detail+accent M9.2 9.8 L12 12.6
+t3 detail+accent M12 7 L14 9
+> t1 trim 0:0 160:1:o
+> t2 trim 0:0 140:0 320:1:o
+> t3 trim 0:0 290:0 460:1:o
+
+@crop Crop | trim frame cut resize
+: The two brackets close in on the subject and release.
+a line+accent M6.75 2.5 V17.25~2 H21.5
+b line+accent M2.5 6.75 H17.25~2 V21.5
+> a x 0:0 260:1.6:io 440:1.6 700:0:io
+> a y 0:0 260:-1.6:io 440:-1.6 700:0:io
+> b x 0:0 260:-1.6:io 440:-1.6 700:0:io
+> b y 0:0 260:1.6:io 440:1.6 700:0:io
+
+@layers Layers | stack arrange depth
+: The sheets lift apart so you can count them, then restack.
+top body+accent M12 3.25~1.4 L21 8.25~1.4 L12 13.25~1.4 L3 8.25~1.4 Z
+mid line M3 12.25 L12 17.25~1.4 L21 12.25
+low line M3 16.25 L12 21.25~1.4 L21 16.25
+> top y 0:0 240:-1:o 440:-1 640:0:i 720:0.4:o 820:0:s
+> low y 0:0 240:0.6:o 440:0.6 640:0:i
+
+@grid Grid | layout columns guides gallery
+: The cells rotate one place around the centre, each into its neighbour's slot.
+a body+accent R 3.25 3.25 7.25 7.25 2
+b body R 13.5 3.25 7.25 7.25 2
+c body R 13.5 13.5 7.25 7.25 2
+d body R 3.25 13.5 7.25 7.25 2
+> a x 0:0 220:10.25:io 440:10.25 660:0:io 880:0
+> a y 0:0 220:0 440:10.25:io 660:10.25 880:0:io
+> b y 0:0 220:10.25:io 440:10.25 660:0:io 880:0
+> b x 0:0 220:0 440:-10.25:io 660:-10.25 880:0:io
+> c x 0:0 220:-10.25:io 440:-10.25 660:0:io 880:0
+> c y 0:0 220:0 440:-10.25:io 660:-10.25 880:0:io
+> d y 0:0 220:-10.25:io 440:-10.25 660:0:io 880:0
+> d x 0:0 220:0 440:10.25:io 660:10.25 880:0:io
+
+@align-left Align Left | text layout arrange objects
+: Both blocks slide until they meet the guide.
+guide line M3.25 3 V21
+a body+accent R 6.75 5 13.5 5 1.5
+b body+accent R 6.75 14 8.5 5 1.5
+> a x 0:2.5 260:-0.5:i 420:0:s
+> b x 0:5.5 330:-0.5:i 500:0:s
+> guide x 0:0 260:-0.4:h 460:0:s
+> a,b o 0:0 80:1:l
+
+@align-center Align Center | text layout arrange objects middle
+: Both blocks find the centre line from opposite sides.
+guide line M12 2.5 V21.5
+a body+halo+accent R 4.5 5 15 5 1.5
+b body+halo+accent R 7 14 10 5 1.5
+> a x 0:-3 360:0:b
+> b x 0:4 420:0:b
+> a,b o 0:0 80:1:l
+
+@distribute Distribute | spacing equal layout arrange
+: The middle block shifts until the gaps are even.
+l line M3 3 V21
+r line M21 3 V21
+m body+accent R 9 5.5 6 13 1.75
+> m x 0:0 200:-2.6:io 340:-2.6 600:0.8:io 760:0:s
+
+@shapes Shapes | geometry primitives square circle triangle
+: Each shape does its own trick: rolls, tips, turns.
+tri body+accent N 12 7.9 5.1 3 0 1.2
+sq body R 3.25 13.75 7 7 1.8
+ci body+accent O 17.25 17.25 3.6
+> tri rot!@12,7.9 0:0 500:120:b
+> sq rot!@6.75,17.25 0:0 120:0 620:-90:b
+> ci s@17.25,17.25 0:1 260:0.82:s 480:1.1:o 700:1:s
+
+@bezier-curve Bézier Curve | vector path handles spline
+: The handles are pulled and the curve follows.
+curve line+accent M4.5 18.5 C4.5 10.5 8 7.5 12 7.5 C16 7.5 19.5 10.5 19.5 18.5
+arm line M4.5 7.5 H19.5
+mid body+halo R 10.1 5.6 3.8 3.8 0.9
+e1 body+halo R 2.6 16.7 3.8 3.8 0.9
+e2 body+halo R 17.6 16.7 3.8 3.8 0.9
+h1 dot+accent O 3.4 7.5 1.4
+h2 dot+accent O 20.6 7.5 1.4
+> arm sx@12,7.5 0:1 180:0.5:io 460:1.06:io 620:1:s
+> h1 x 0:0 180:4.3:io 460:-0.5:io 620:0:s
+> h2 x 0:0 180:-4.3:io 460:0.5:io 620:0:s
+> curve sy@12,18.5 0:1 180:0.7:io 460:1.04:io 620:1:s
+
+@artboard Frame | artboard canvas figma
+: The guides extend past the frame, then settle.
+v1 line+accent M7 2.75 V21.25
+v2 line+accent M17 2.75 V21.25
+h1 line M2.75 7 H21.25
+h2 line M2.75 17 H21.25
+> v1 trim 0:0 260:1:o
+> v2 trim 0:0 100:0 360:1:o
+> h1 trim 0:0 200:0 460:1:o
+> h2 trim 0:0 300:0 560:1:o
+
+@component Component | symbol variant instance figma
+: Four pieces part and lock back into one.
+t body+accent N 12 6 3.4 4 0 0.9
+r body N 18 12 3.4 4 0 0.9
+b body+accent N 12 18 3.4 4 0 0.9
+l body N 6 12 3.4 4 0 0.9
+> t y 0:0 200:-0.6:o 360:-0.6 500:0.4:i 640:0:s
+> b y 0:0 200:0.6:o 360:0.6 500:-0.4:i 640:0:s
+> l x 0:0 200:-0.6:o 360:-0.6 500:0.4:i 640:0:s
+> r x 0:0 200:0.6:o 360:0.6 500:-0.4:i 640:0:s
+
+@typography Typography | font type text letter
+: The big letter is set first, then the small one is kerned to it.
+big line M3 19.5 L8.5 4.5~0.8 L14 19.5
+bbar line M5 14.5 H12
+sm line+accent O 17.75 16.25 3.1
+stem line+accent M20.9 12.75 V19.5
+> sm,stem x 0:0 200:0.9:io 380:0.9 640:-0.3:io 780:0:s
+> big,bbar y 0:0 140:-0.8:o 320:0:i
+
+@text-cursor Text | type insert caret write
+: The caret blinks and waits for the first letter.
+t1 line M4 7 V4.5~1 H14.5~1 V7
+t2 line M9.25 4.5 V19.5
+t3 line M7 19.5 H11.5
+caret line+accent M19 9 V20
+> caret o 0:1 160:1 161:0:h 420:0 421:1:h 680:1 681:0:h 900:0 901:1:h 1040:1
+
+@magnet Magnet | snap attract align
+: The field pulls and something snaps into place.
+arch body M4 12 A8 0 1 20 12 V19~0.8 H15~0.8 V12 A3 0 0 9 12 V19~0.8 H4~0.8 Z
+c1 detail M4 15 H9
+c2 detail M15 15 H20
+s1 line+accent M12 21.25 V18.5
+> arch,c1,c2 y 0:0 160:-0.8:o 300:0.6:i 460:0:s
+> s1 y 0:1.4 180:1.4 300:-1.4:i 420:-1.4 660:0:s
+> s1 o 0:0 60:1:l
+
+@scissors Scissors | cut trim clip
+: The blades close and open once.
+r1 body+accent O 6 6.25 2.75
+r2 body+accent O 6 17.75 2.75
+b1 line+accent M8.2 8 L20 18.5
+b2 line+accent M8.2 16 L20 5.5
+> r1,b1 rot@12,11.4 0:0 160:9:o 340:-15:i 420:-15 640:0:s
+> r2,b2 rot@12,12.6 0:0 160:-9:o 340:15:i 420:15 640:0:s
+
+@eraser Eraser | delete remove clean undo
+: It rubs over the line and the line is gone, then redrawn.
+block body M13.4 4.2~1.8 L19.8 10.6~1.8 L11.4 19~0.8 H8.2~1.6 L3.9 14.6~1.8 Z
+split detail M8.9 8.8 L15.3 15.2
+line line+accent M11.5 20.5 H20.5
+> block,split x 0:0 160:1.8:io 320:0:io 480:1.8:io 700:0:io
+> line trim0 0:0 160:0.35:io 320:0.35 480:0.98:io 560:0.98 860:0:p
+
+@paint-bucket Paint Bucket | fill color pour
+: The bucket tips and one drop falls.
+can body M10.6 4.6~1.4 L18.6 12.6~1.4 L11.4 19.6~2.4 L3.6 11.8~2.4 Z
+rim line M7.6 2.75 L11.4 6.4
+level detail M4.4 12.4 H18
+drop fill+accent M20.25 15.25 C21.2 16.7 22 17.7 22 18.8 C22 19.8 21.2 20.6 20.25 20.6 C19.3 20.6 18.5 19.8 18.5 18.8 C18.5 17.7 19.3 16.7 20.25 15.25 Z
+> can,rim,level rot@11,12 0:0 240:11:io 520:11 780:0:io
+> drop y 0:-2.6 220:-2.6 460:0.6:i 600:0:s
+> drop s@20.25,15.25 0:0 120:0 260:1:o
+
+@gradient Gradient | color blend fade ramp
+: The stop is dragged along the ramp.
+box body R 2.75 4 18.5 9.5 2.75
+g1 detail M7.5 4 V13.5
+g2 detail+thin M12 4 V13.5
+track line M3 18.5 H21
+stop body+halo+accent O 8 18.5 2.4
+> stop x 0:0 340:8:io 500:8 840:0:io
+> g1 x 0:0 340:2:io 500:2 840:0:io
+> g2 x 0:0 340:4.4:io 500:4.4 840:0:io
+
+@blend Blend | mix overlap opacity mode
+: The two discs overlap fully, then separate.
+a body O 9 12 6.25
+b body+accent O 15 12 6.25
+ea detail G 9 12 6.25 28.7 151.3
+eb detail+accent G 15 12 6.25 331.3 208.7
+> a,ea x 0:0 300:2.6:io 420:2.6 740:0:io
+> b,eb x 0:0 300:-2.6:io 420:-2.6 740:0:io
+
+@corner-radius Corner Radius | round rounded border
+: The corner is softened by its handle.
+edge line M3.75 20.5 V12 C3.75 7.4 7.4 3.75 12 3.75 H20.5
+h line+accent M12 20.5 V16~3.75 H20.5
+dot dot+accent O 10.4 10.4 1.5
+> dot x 0:0 260:3:io 460:3 760:0:io
+> dot y 0:0 260:3:io 460:3 760:0:io
+> h s@20.5,20.5 0:1 260:0.6:io 460:0.6 760:1:io
+
+@stroke-width Stroke Width | line weight thickness border
+: The heaviest line swells as the weight is raised.
+a line+thin M3.5 5 H20.5
+b line M3.5 11 H20.5
+c body+accent R 3.5 16 17 4.25 1.4
+> c sy@12,18.1 0:1 240:1.35:io 460:0.55:io 720:1:s
+> b w 0:1 240:1.5:io 460:0.8:io 720:1:s
+
+@opacity Opacity | transparency alpha drop
+: The drop drains to clear and fills again.
+drop body M12 2.75 C15.8 7 18.75 10.4 18.75 14.2 C18.75 18.2 15.7 21.25 12 21.25 C8.3 21.25 5.25 18.2 5.25 14.2 C5.25 10.4 8.2 7 12 2.75 Z
+l1 detail+accent+clip:drop M4 13 L20 13
+l2 detail+accent+clip:drop M4 16.75 H20
+> l1 o 0:1 220:0.1:l 420:0.1 640:1:l
+> l2 o 0:1 120:1 340:0.1:l 540:0.1 760:1:l
+
+@move Move | drag arrows position transform
+: The arms reach out in all four directions.
+c line M12 8 V16
+c2 line M8 12 H16
+u line+accent M9.25 5.5 L12 2.75~0.6 L14.75 5.5
+d line+accent M9.25 18.5 L12 21.25~0.6 L14.75 18.5
+l line+accent M5.5 9.25 L2.75 12~0.6 L5.5 14.75
+r line+accent M18.5 9.25 L21.25 12~0.6 L18.5 14.75
+> u y 0:0 180:1.8:s 380:-0.6:o 580:0:s
+> d y 0:0 180:-1.8:s 380:0.6:o 580:0:s
+> l x 0:0 180:1.8:s 380:-0.6:o 580:0:s
+> r x 0:0 180:-1.8:s 380:0.6:o 580:0:s
+
+@cursor Cursor | pointer select arrow click
+: The pointer presses and the click radiates from its tip.
+arrow body M6.75 6.75~1.4 L21 11.75~1.4 L14.6 14.6~0.9 L11.75 21~1.4 Z
+r1 line+accent M3.25 6.75 H2.5
+k1 line+accent M6.25 2.75 V3.75
+k2 line+accent M2.75 6.25 H3.75
+k3 line+accent M3.6 3.6 L4.3 4.3
+> arrow s@6.75,6.75 0:1 120:0.86:o 340:1:b
+> k1,k2,k3,r1 s@7,7 0:0.5 110:0.5 340:1.12:o 560:1:s
+> k1,k2,k3,r1 o 0:0 110:0 200:1:l
+
+@hand Hand | grab pan drag touch
+: The fingers curl to grab, then let go.
+palm body M7.5 13.5 V6.25~1.35 H10.2~1.35 V11 V4.25~1.35 H12.9~1.35 V11 V5.25~1.35 H15.6~1.35 V11.5 V7.75~1.35 H18.3~1.35 V15.5 C18.3 19 15.8 21.25 12.7 21.25 C9.8 21.25 8.6 20 7.2 18 L4.2 13.6~1.3 L6.2 12.2~1.3 Z
+f1 detail+accent M10.2 6.5 V11
+f2 detail+accent M12.9 6.5 V11
+f3 detail+accent M15.6 8.5 V11.5
+> palm,f1,f2,f3 sy@12,21 0:1 180:0.84:io 420:0.84 640:1.03:o 780:1:s
+
+@zoom-in Zoom In | magnify enlarge plus
+: The lens moves closer and the plus grows with it.
+lens body O 10.5 10.5 7.25
+handle line M15.8 15.8 L20.75 20.75
+v detail+accent M10.5 7.5 V13.5
+h detail+accent M7.5 10.5 H13.5
+> lens s@10.5,10.5 0:1 220:1.1:io 420:1.1 660:1:s
+> v,h s@10.5,10.5 0:1 220:1.3:o 420:1.3 660:1:s
+
+@zoom-out Zoom Out | magnify shrink minus
+: The lens draws back and the minus narrows.
+lens body O 10.5 10.5 7.25
+handle line M15.8 15.8 L20.75 20.75
+h detail+accent M7.5 10.5 H13.5
+> lens s@10.5,10.5 0:1 220:0.88:io 420:0.88 660:1:s
+> h sx@10.5,10.5 0:1 220:0.45:io 420:0.45 660:1:s
+
+@drafting-compass Drafting Compass | circle geometry architecture
+: One leg stays planted while the other draws the arc.
+knob body O 12 4.75 2
+l1 line M11.1 6.6 L6 19
+l2 line+accent M12.9 6.6 L18 19
+arc line+accent G 12 4.75 13 215 145
+> l2 rot@12,4.75 0:0 220:22:io 640:0:p
+> arc trim 0:0 220:0 640:1:p
+
+@mask Mask | clip shape hide reveal
+: The hole travels across what lies behind it.
+box body R 2.75 2.75 18.5 18.5 3.5
+hole glyph+accent O 12 12 4.75
+> hole x 0:0 220:-3:io 560:3:io 840:0:io
+
+@symmetry Symmetry | flip mirror reflect horizontal
+: One half is folded over to make the other.
+axis line M12 2.75 V21.25
+l body M8.75 6~1 V18~1 H3.25~1 Z
+r body+accent M15.25 6~1 V18~1 H20.75~1 Z
+> r sx@12,12 0:-1 460:1:io
+> r o 0:0 70:1:l
+> axis sy@12,12 0:1 230:1.08:s 460:1:s
+
+@contrast Contrast | brightness half invert
+: The dark half swings to the other side and back.
+ring body O 12 12 9.25
+half glyph+accent M12 6.25 A5.75 0 1 12 17.75 Z
+> half rot!@12,12 0:0 420:180:io 560:180 980:360:io
+
+@vector-node Vector | anchor node edit path
+: A node is picked up and the edges stretch to follow.
+e1 line M7 17 L17 7
+n1 body+halo R 2.75 15 6.25 6.25 1.4
+n2 body+halo+accent R 15 2.75 6.25 6.25 1.4
+> n2 x 0:0 240:-3:io 460:-3 700:0:io
+> n2 y 0:0 240:3:io 460:3 700:0:io
+
+@image Image | photo picture gallery media
+: The sun rises behind the mountains.
+frame body R 2.75 3.75 18.5 16.5 3.5
+sun pip+accent+clip:frame O 8 8.75 1.6
+hill detail+clip:frame M2.75 17 L7.6 12.6~1.2 L11.4 16.2~0.8 L15.6 11~1.4 L21.25 16.6
+> sun y 0:0 240:7:i 640:0:o
+> hill y 0:0 180:0.7:s 480:0:s
+
+@color-swatches Swatches | color palette fan pantone
+: The fan opens one card at a time.
+c3 body+accent M8.4 16 L16.4 16~0.5 H20~1.4 V20.75~1.4 H6~0.5 Z
+c2 body+halo+accent M7.8 12.4 L13.9 6.3~1.4 L17.6 10~1.4 L7 20.6~0.5 Z
+c1 body+halo R 3.25 3.25 5.75 17.5 1.8
+pin pip O 6.1 17.4 0.95
+> c2 rot@6.1,17.4 0:-38 360:0:b
+> c3 rot@6.1,17.4 0:-80 120:-80 520:0:b
+> c2,c3 o 0:0 40:1:l

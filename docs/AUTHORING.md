@@ -1,0 +1,90 @@
+# Drawing an icon
+
+Icons live in `icons/*.omni`, one file per category. Add or edit a block, then:
+
+```bash
+python3 tools/build.py          # validates, then writes the JSON, JS and Swift names
+swift build && .build/debug/omni strip --out strip.png my-icon   # look at every frame
+swift build && .build/debug/omni sheet --out sheet.png my-icon   # outline, duotone, solid
+swift test                      # both engines agree, gestures land on rest
+.build/debug/omni svg --out svg # refresh the static files
+```
+
+Look at the strip before you call an icon finished. Try `--round 0`, `--round 2` and `--stroke 2.75` too.
+
+## A block
+
+```
+@bell Bell | notification alert reminder ring
+: The dome swings from its crown and the clapper arrives a beat late.
+dome body M4.5 16.75 C5.6 15.4 6 13.8 6 11.6 V9.75 A6 0 1 18 9.75 V11.6 C18 13.8 18.4 15.4 19.5 16.75 Z
+clapper line+accent M9.75 19.75 C10.2 20.7 11 21.25 12 21.25 C13 21.25 13.8 20.7 14.25 19.75
+> dome rot@12,3.5 0:0 140:13:s 340:-10:s 540:6:s 740:-3:s 900:0:s
+> clapper rot@12,3.5 0:0 60:0 220:17:s 430:-13:s 640:8:s 840:-4:s 1000:0:s
+```
+
+| Line | Meaning |
+|---|---|
+| `@id Title \| tags` | Name and search words |
+| `: sentence` | What the motion means. If you cannot write it, there is no gesture yet |
+| `id role+flags path` | A part, painted in order |
+| `= a b c` | State names. Makes the icon a morph set |
+| `> parts property keys` | Motion |
+
+## Roles
+
+| Role | Outline | Duotone | Solid |
+|---|---|---|---|
+| `body` | stroke | stroke and tint | filled |
+| `line` | stroke | stroke | stroke |
+| `detail` | stroke | stroke | cut out |
+| `dot`, `fill` | filled | filled | filled |
+| `pip`, `glyph` | filled | filled | cut out |
+| `tint` | none | tint | none |
+
+`dot` and `pip` take only `O x y r`; they grow with stroke width and turn square at roundness 0.
+
+Flags: `accent` (the part that moves; every icon has one), `halo` (clears a gap around the part), `hidden` (invisible at rest, for sparks and ripples), `thin` (follows the detail weight), `clip:partId` or `clip:x,y,w,h`.
+
+## Paths
+
+24-unit grid, live area 1.4 to 22.6. SVG letters `M L H V C Q Z`, absolute or relative, plus:
+
+| | |
+|---|---|
+| `x y~r` | corner radius at this point (0.5 if omitted, `~0` stays sharp). Only between straight lines |
+| `A r large sweep x y` | circular arc |
+| `G cx cy r a0 a1` | arc by clock angle: 0 is up, 90 is right |
+| `O cx cy r`, `E cx cy rx ry`, `R x y w h r` | circle, ellipse, rounded rectangle |
+| `N cx cy r n rot cr`, `S cx cy R r n cr` | polygon, star |
+| `K cx cy R`, `J cx cy R r n cr` | sparkle, gear |
+| `;` | ends a subpath |
+
+Never bake rounding into curves when a corner will do: `~r` corners follow the roundness, smoothing and symmetry settings, curves do not.
+
+## Motion
+
+Properties: `x y rot s sx sy o trim trim0 fill w`. Rotation and scale need an origin: `rot@12,4`. A key is `ms:value:ease`, and the ease shapes the arrival at that key.
+
+Eases: `io` on-screen move, `s` swing, `o` arrival, `i` departure or gravity, `b` seats with overshoot, `p` pen stroke, `l` linear, `h` hold then jump.
+
+Add `!` (`rot!@12,12`) when the amount must not scale with intensity, such as a full turn.
+
+The build refuses a gesture that does not end at rest, and warns when two icons share the same choreography. The motion should be something only this object could do.
+
+## Morph sets
+
+Give one path per state, separated by `||`, with the same number of points in the same order. Values per state are separated by `|`, followed by the time window:
+
+```
+@menu-close Menu / Close | hamburger navigation x
+: The outer bars cross as the middle one lets go.
+= menu close
+top line+accent M3.75 6.25 H20.25 || M6 6 L18 18
+mid line M3.75 12 H20.25
+bot line+accent M3.75 17.75 H20.25 || M6 18 L18 6
+> top,bot d 0-340:io
+> mid sx@12,12 1|0 0-180:o
+```
+
+`d` sets when the geometry changes. Going back plays the windows in reverse, and a change can start from any frame.

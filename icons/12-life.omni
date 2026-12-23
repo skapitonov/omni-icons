@@ -1,0 +1,234 @@
+# life | Travel & Everyday
+
+@map-pin Location | map pin place address gps
+: The pin drops and the ground takes the mark.
+p body+accent M12 17.75 C8 14.4 5.5 11.9 5.5 8.9 C5.5 5.3 8.4 2.5 12 2.5 C15.6 2.5 18.5 5.3 18.5 8.9 C18.5 11.9 16 14.4 12 17.75 Z
+d pip O 12 8.75 1.9
+g line M7.5 19.25 C5.8 19.6 4.75 20.2 4.75 20.9 M16.5 19.25 C18.2 19.6 19.25 20.2 19.25 20.9
+s line+accent+hidden E 12 19.5 4 1.4
+> p,d y 0:0 200:-2:o 340:0.6:i 480:0:s
+> s s@12,19.5 0:0.3 330:0.3 680:1.4:o
+> s o 0:0 330:0 350:0.9:l 680:0:l
+
+@map Map | navigation directions route travel
+: The map is unfolded, panel by panel.
+m body M2.75 6.4~1.6 L9 3.75~0.4 L15 6.25~0.4 L21.25 3.75~1.6 V17.6~1.6 L15 20.25~0.4 L9 17.75~0.4 L2.75 20.25~1.6 Z
+a detail+accent M9 4 V17.5
+b detail+accent M15 6.5 V20
+> m,a,b sx@12,12 0:1 200:0.74:io 340:0.74 620:1:b
+> a,b o 0:1 620:1
+
+@compass Compass | navigation direction explore north
+: The needle hunts for north and settles.
+r body O 12 12 9.25
+n glyph+accent M16.4 7.6~0.6 L13.7 13.7~0.4 L7.6 16.4~0.6 L10.3 10.3~0.4 Z
+> n rot@12,12 0:0 220:62:o 460:-34:s 680:18:s 880:-8:s 1060:0:s
+
+@car Car | drive vehicle automobile taxi
+: The body rocks over its wheels as it pulls up.
+b body M3 11.5~2.4 L5.2 5.6~2.6 H18.8~2.6 L21 11.5~2.4 V18~1.6 H3~1.6 Z
+g detail M3.5 11 H20.5
+l1 pip+accent O 7 14.5 1.15
+l2 pip+accent O 17 14.5 1.15
+w1 line M5.75 18 V20.25
+w2 line M18.25 18 V20.25
+> b,g,l1,l2 y 0:0 140:1:s 300:-0.7:s 460:0.4:s 620:0:s
+> l1,l2 s@12,14.5 0:1 300:1 380:1.12:o 620:1:s
+
+@plane Flight | airplane travel airport plane
+: It banks, climbs out of view and comes in again.
+p body+accent M20.6 3.4 C21.8 4.6 21.2 6.2 20 7.4 L16.8 10.6 L18.8 19.2~0.8 L17 21~0.8 L12.8 14.2 L9 18 L9.2 20.4~0.6 L8 21.6~0.6 L6 18~0.4 L2.4 16~0.6 L3.6 14.8~0.6 L6 15 L9.8 11.2 L3 7~0.8 L4.8 5.2~0.8 L13.4 7.2 L16.6 4 C17.8 2.8 19.4 2.2 20.6 3.4 Z
+> p x 0:0 300:6:i 301:-6:h 760:0:o
+> p y 0:0 300:-6:i 301:6:h 760:0:o
+> p o 0:1 180:1 290:0:l 320:0 460:1:l
+> p rot@12,12 0:0 160:-6:s 300:0:s 760:0
+
+@train Train | railway metro subway transit
+: The train settles at the platform and its lamps come on.
+b body R 5 2.75 14 15 4
+w detail M5 10.5 H19
+l1 pip+accent O 8.75 14.1 1.1
+l2 pip+accent O 15.25 14.1 1.1
+t1 line M8 17.75 L5.75 21.25
+t2 line M16 17.75 L18.25 21.25
+> b,w,l1,l2 x 0:0 110:-0.7:s 230:0.7:s 350:-0.5:s 470:0:s
+> l1,l2 o 0:1 60:0.15:l 420:0.15 560:1:l
+
+@bed Hotel | bed sleep accommodation room
+: The pillow is plumped and the cover settles.
+h line M2.75 5 V19.5
+m line M2.75 16.25 H21.25
+f line M21.25 19.5 V12.5~3 C21.25 10.6 19.8 9.25 18 9.25 H11.5 V16.25
+p body+accent O 7 11.5 2.25
+> p y 0:0 160:-1.3:o 320:0.4:i 480:0:s
+> p sx@7,13.5 0:1 160:0.9:s 320:1.16:s 480:1:s
+
+@coffee Coffee | cup drink break cafe hot
+: Steam rises from the cup in turn.
+c body M3.75 9.5~0.6 H17.25~0.6 V15.5~4.5 V20.5~4.5 H3.75~4.5 Z
+h line M17.25 11.25 H18.5 C20.2 11.25 21.5 12.5 21.5 14.1 C21.5 15.8 20.2 17 18.5 17 H16.9
+s1 line+accent M7.25 6.5 C6.3 5.2 8.2 4.3 7.25 3
+s2 line+accent M10.5 6.5 C9.55 5.2 11.45 4.3 10.5 3
+s3 line+accent M13.75 6.5 C12.8 5.2 14.7 4.3 13.75 3
+> s1 trim 0:0 320:1:o
+> s2 trim 0:0 140:0 460:1:o
+> s3 trim 0:0 280:0 600:1:o
+> s1,s2,s3 y 0:0.8 600:0:o
+
+@utensils Restaurant | food dining fork knife eat
+: Fork and knife are picked up and set down straight.
+f line M5 3 V7.25~3 V10~3 H11~3 V3
+f2 line M8 3 V21
+k body+accent M15.5 14.5 V7 C15.5 4.8 16.9 3 19 3 V14.5 Z
+k2 line+accent M19 14.5 V21
+> f,f2 rot@8,20 0:0 220:-7:io 520:0:b
+> k,k2 rot@18,20 0:0 220:7:io 520:0:b
+
+@camera Camera | photo picture shoot photography
+: The shutter closes and the flash answers.
+b body M2.5 9~3 V7~3 H7.2~1 L9 4.25~1 H15~1 L16.8 7~1 H21.5~3 V19.75~3 H2.5~3 Z
+l detail+accent O 12 13.25 3.75
+f pip O 18 10.4 0.9
+> l s@12,13.25 0:1 120:0.35:i 200:0.35 460:1:b
+> f s@18,10.4 0:1 160:1 210:2:o 460:1:s
+> b y 0:0 100:0.6:o 320:0:s
+
+@rain Rain | weather forecast shower cloud
+: Drops fall one after another.
+c body M7 15 C4.4 15 2.5 13.2 2.5 11 C2.5 8.9 4.1 7.2 6.3 7 C6.8 4.4 9.2 2.5 12.2 2.5 C15.2 2.5 17.7 4.6 18.1 7.4 C20.2 7.6 21.75 9.2 21.75 11.2 C21.75 13.4 19.9 15 17.6 15 Z
+a line+accent M8 18 L7 21
+b line+accent M12.5 18 L11.5 21
+d line+accent M17 18 L16 21
+> a trim0 0:0 180:0.96:i 181:0:h
+> a trim 0:1 181:0:h 420:1:o
+> b trim0 0:0 120:0 300:0.96:i 301:0:h
+> b trim 0:1 301:0:h 540:1:o
+> d trim0 0:0 60:0 240:0.96:i 241:0:h
+> d trim 0:1 241:0:h 480:1:o
+
+@snow Snow | weather winter cold freeze
+: The flake turns a sixth and lands on itself.
+a line+accent M12 2.75 V21.25
+b line+accent M4 7.4 L20 16.6
+c line+accent M20 7.4 L4 16.6
+a1 line M9.25 4.75 L12 7.25~0.4 L14.75 4.75
+a2 line M9.25 19.25 L12 16.75~0.4 L14.75 19.25
+b1 line M4.3 10.8 L7.9 9.6~0.4 L7.1 6
+b2 line M19.7 13.2 L16.1 14.4~0.4 L16.9 18
+c1 line M16.9 6 L16.1 9.6~0.4 L19.7 10.8
+c2 line M7.1 18 L7.9 14.4~0.4 L4.3 13.2
+> a,b,c,a1,a2,b1,b2,c1,c2 rot!@12,12 0:0 700:60:io
+
+@bolt Energy | lightning fast power electric flash
+: It strikes top to bottom and flares once.
+b body+accent M13.5 2.5~0.8 L4.5 13.75~1.2 H11 L10.5 21.5~0.8 L19.5 10.25~1.2 H13 Z
+> b fill 0:0 180:0 240:1:o 340:0.2:s 420:0.8:s 640:0:s
+> b y 0:0 120:-1.2:s 220:0.8:i 420:0:s
+
+@leaf Leaf | nature eco sustainable green plant
+: The leaf bends on its stem in a breath of wind.
+l body M20.5 3.5 C21.4 11.5 18.6 18.75 11.25 18.75 C7.4 18.75 5 16.2 5 12.75 C5 6.5 12.5 5.75 20.5 3.5 Z
+v line+halo+accent M3.5 20.75 C5.4 15.6 9 12 14 9.75
+> l,v rot@3.5,20.75 0:0 240:7:s 500:-5:s 740:2.5:s 920:0:s
+
+@flame Hot | fire trending burn popular
+: The inner flame flickers inside the outer one.
+o body M12 21.5 C7.9 21.5 4.75 18.6 4.75 14.6 C4.75 11.2 6.9 9.4 8.2 7.2 C9 8.4 9.6 9.2 10.2 10 C11.8 8 12.6 5.2 11.8 2.5 C16 4.4 19.25 9 19.25 14 C19.25 18.4 16.2 21.5 12 21.5 Z
+i detail+accent M12 18.25 C10.4 18.25 9.25 17.2 9.25 15.7 C9.25 14 10.8 13.2 12 11.5 C13.2 13.2 14.75 14 14.75 15.7 C14.75 17.2 13.6 18.25 12 18.25 Z
+> i sy@12,18.25 0:1 120:1.22:s 240:0.86:s 380:1.16:s 520:0.92:s 700:1:s
+> i sx@12,18.25 0:1 120:0.9:s 240:1.08:s 380:0.94:s 520:1.04:s 700:1:s
+> o sx@12,21.5 0:1 160:0.97:s 320:1.03:s 700:1:s
+
+@heart-rate Heart Rate | health pulse fitness medical
+: The trace runs across the monitor.
+p line+accent M2.5 12.5 H6.75~0.6 L9.25 5~0.6 L14 19.5~0.6 L16.5 12.5~0.6 H21.5
+> p trim0 0:0 340:0.98:i 341:0:h
+> p trim 0:1 341:0:h 860:1:o
+
+@dumbbell Fitness | gym workout exercise weight
+: One slow press.
+b line M8 12 H16
+l1 body+accent R 4.75 6 3.25 12 1.4
+r1 body+accent R 16 6 3.25 12 1.4
+l2 line M2.25 10 V14
+r2 line M21.75 10 V14
+> b,l1,r1,l2,r2 y 0:0 120:0.8:s 420:-2.2:io 560:-2.2 860:0:io
+> b,l1,r1,l2,r2 rot@12,12 0:0 300:-3:s 560:2:s 860:0:s
+
+@book-state Book / Open Book | read library reading education
+: The cover swings open from the spine.
+= book book-open
+l body M8 3~0 V20.5~0 H7.95~0 V3~0 Z || M12 6 V20.5 L2.75 18.5~2 V4~2 Z
+r body+accent M4.5 5~2.5 V3~2.5 H19.5~2.5 V20.5~2.5 H4.5~2.5 Z || M12 6 L21.25 4~2 L21.25 18.5~2 L12 20.5 L12 8 Z
+sp detail+accent M8 3 V20.5 || M12 6 V20.5
+> l,r,sp d 0-360:io
+
+@graduation Education | graduation cap school learn course
+: The tassel swings as the cap is tossed.
+c body M12 4~1 L22 9.25~0.8 L12 14.5~1 L2 9.25~0.8 Z
+b line M6 11.75 V16.5 C6 18.2 8.6 19.5 12 19.5 C15.4 19.5 18 18.2 18 16.5 V11.75
+t line+accent M21.5 9.5 V15.5
+> c,b y 0:0 100:0.6:s 280:-1.6:o 480:0:i
+> t y 0:0 100:0.6:s 280:-1.6:o 480:0:i
+> t rot@21.5,9.5 0:0 140:0 320:16:o 520:-12:s 720:6:s 900:0:s
+
+@umbrella Insurance | umbrella protect rain cover
+: The canopy snaps open.
+c body+accent M2.75 12 C2.75 7 6.9 3.25 12 3.25 C17.1 3.25 21.25 7 21.25 12 Z
+h line M12 12 V18.75 C12 20.2 13 21.25 14.4 21.25 C15.7 21.25 16.6 20.3 16.75 19
+t line M12 3.25 V2
+> c sx@12,12 0:1 160:0.36:io 280:0.36 480:1.06:o 640:1:s
+> c sy@12,3.25 0:1 160:1.2:io 280:1.2 480:0.96:o 640:1:s
+
+@gift Gift | present birthday reward surprise
+: The lid jumps and the bow springs.
+b body M4.25 11.5 H19.75 V20.75~3 H4.25~3 Z
+l body+accent R 2.75 7.25 18.5 4.25 1.3
+v detail M12 11.5 V20.75
+b1 line+accent M12 7.25 C10.6 4 8.9 2.75 7.5 2.75 C6.1 2.75 5.25 3.8 5.25 5 C5.25 6.3 6.2 7.25 7.75 7.25 Z
+b2 line+accent M12 7.25 C13.4 4 15.1 2.75 16.5 2.75 C17.9 2.75 18.75 3.8 18.75 5 C18.75 6.3 17.8 7.25 16.25 7.25 Z
+> l,b1,b2 y 0:0 100:0.5:s 280:-1.6:o 460:0:i
+> b1 rot@12,7.25 0:0 280:9:o 460:-6:s 640:0:s
+> b2 rot@12,7.25 0:0 280:-9:o 460:6:s 640:0:s
+
+@game-controller Games | controller gaming play joystick
+: The pad is pressed left, then the buttons fire.
+b body M7.5 6 H16.5 C19 6 20.4 7.6 20.9 10 L22 15.5 C22.4 17.6 21.2 19 19.6 19 C18.4 19 17.7 18.4 17 17.4 L15.75 15.5~0.8 H8.25~0.8 L7 17.4 C6.3 18.4 5.6 19 4.4 19 C2.8 19 1.6 17.6 2 15.5 L3.1 10 C3.6 7.6 5 6 7.5 6 Z
+v detail+accent M8.25 8.75 V12.25
+h detail+accent M6.5 10.5 H10
+p1 pip+accent O 15 11.5 1.05
+p2 pip+accent O 17.5 9.5 1.05
+> v,h x 0:0 100:-0.8:o 260:0:s
+> p1 s@15,11.5 0:1 220:1 290:0.5:o 420:1:b
+> p2 s@17.5,9.5 0:1 340:1 410:0.5:o 540:1:b
+> b rot@12,12 0:0 100:-2:o 290:2:s 540:0:s
+
+@dice Dice | game chance random casino luck
+: It rolls a quarter turn and comes to rest.
+b body R 3.25 3.25 17.5 17.5 4
+a pip+accent O 8 8 1.3
+c pip+accent O 16 8 1.3
+e pip+accent O 12 12 1.3
+f pip+accent O 8 16 1.3
+g pip+accent O 16 16 1.3
+> b,a,c,e,f,g rot!@12,12 0:0 480:90:io
+> b,a,c,e,f,g y 0:0 240:-1.8:o 480:0:i 560:-0.5:o 640:0:i
+
+@hourglass Hourglass | time wait loading sand
+: The sand runs out and the glass is turned.
+t line M5.5 3 H18.5
+b line M5.5 21 H18.5
+g body M7 3 V6.6 C7 9.4 10.4 10.4 10.4 12 C10.4 13.6 7 14.6 7 17.4 V21 H17 V17.4 C17 14.6 13.6 13.6 13.6 12 C13.6 10.4 17 9.4 17 6.6 V3 Z
+s1 detail+accent M9.75 7 H14.25
+s2 detail+accent M9.75 17 H14.25
+> t,b,g,s1,s2 rot!@12,12 0:0 440:0 960:180:io
+> s1 sx@12,7 0:1 400:0.3:io 960:1:io
+> s2 sx@12,17 0:1 400:1.2:io 960:1:io
+
+@medical Healthcare | medical cross hospital first aid health
+: The cross is made of two strokes laid over each other.
+b body R 2.75 2.75 18.5 18.5 4.5
+v detail+accent M12 7.5 V16.5
+h detail+accent M7.5 12 H16.5
+> v sy@12,12 0:1 100:0:i 340:1:b
+> h sx@12,12 0:1 100:0:i 200:0 440:1:b

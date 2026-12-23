@@ -1,0 +1,241 @@
+# media | Playback
+
+@play-pause Play / Pause | media video music resume hold
+: The triangle splits along its left edge into two bars.
+= play pause
+left body R 7 11.4 0 1.2 0 || R 5.5 5 4 14 1.25
+right body+accent M7 4.8~1.8 L12.75 8.4~0 L18.5 12~1.8 L12.75 15.6~0 L7 19.2~1.8 Z || M14.5 5~1.25 L18.5 5~1.25 L18.5 12~0 L18.5 19~1.25 L14.5 19~1.25 Z
+> left,right d 0-380:io
+
+@stop Stop | media end halt
+: The block turns once and locks, the way a brake seats.
+ring body O 12 12 9.25
+block glyph+accent R 8.75 8.75 6.5 6.5 1.5
+> block rot!@12,12 0:0 90:-10:s 420:90:b
+> block s@12,12 0:1 210:0.86:s 420:1:b
+
+@record Record | capture rec tally
+: The tally light dims and returns, twice, while the ring holds.
+ring body O 12 12 9.25
+light glyph+accent O 12 12 4
+> light o 0:1 220:0.25:s 440:1:s 660:0.25:s 900:1:s
+> light s@12,12 0:1 220:0.86:s 440:1:s 660:0.86:s 900:1:s
+
+@skip-next Skip Next | media forward track
+: The track runs into the bar, and the next one takes its place.
+track body+accent M5 5.4~1.6 L15 12~1.6 L5 18.6~1.6 Z
+bar line M19 5.5 V18.5
+> track x 0:0 170:4:i 171:-6:h 460:0:o
+> track o 0:1 110:1 170:0:l 200:0 330:1:l
+> bar x 0:0 150:0 230:1.6:o 460:0:s
+
+@skip-previous Skip Previous | media back track
+: The track runs back into the bar and the one before it arrives.
+track body+accent M19 5.4~1.6 L9 12~1.6 L19 18.6~1.6 Z
+bar line M5 5.5 V18.5
+> track x 0:0 170:-4:i 171:6:h 460:0:o
+> track o 0:1 110:1 170:0:l 200:0 330:1:l
+> bar x 0:0 150:0 230:-1.6:o 460:0:s
+
+@fast-forward Fast Forward | media speed seek
+: Each arrow moves up one place, twice as fast as playback.
+back body M3.25 6.6~1.4 L11 12~1.4 L3.25 17.4~1.4 Z
+front body+accent M12.75 6.6~1.4 L20.5 12~1.4 L12.75 17.4~1.4 Z
+next body+hidden M3.25 6.6~1.4 L11 12~1.4 L3.25 17.4~1.4 Z
+> front x 0:0 170:5:i 420:5:l 421:0:h
+> front o 0:1 40:1 150:0:l 420:0 421:1:h
+> back x 0:0 90:0 420:9.5:io 421:0:h
+> next x 0:-5 230:-5 420:0:o
+> next o 0:0 230:0 380:1:l 420:1 421:0:h
+
+@rewind Rewind | media back seek
+: Each arrow gives up its place to the one behind it, running backwards.
+back body M20.75 6.6~1.4 L13 12~1.4 L20.75 17.4~1.4 Z
+front body+accent M11.25 6.6~1.4 L3.5 12~1.4 L11.25 17.4~1.4 Z
+next body+hidden M20.75 6.6~1.4 L13 12~1.4 L20.75 17.4~1.4 Z
+> front x 0:0 170:-5:i 420:-5:l 421:0:h
+> front o 0:1 40:1 150:0:l 420:0 421:1:h
+> back x 0:0 90:0 420:-9.5:io 421:0:h
+> next x 0:5 230:5 420:0:o
+> next o 0:0 230:0 380:1:l 420:1 421:0:h
+
+@seek-forward Skip Ahead 10 | media ten seconds jump
+: The dial winds forward one turn while the number holds.
+dial line+accent G 12 12.75 8.5 28 332
+tip line+accent M12.4 1.9 L15.9 5.2 L12.2 8
+one line M8.6 11.2 L10.1 10.2 V15.6
+zero line M14.6 10.2 C16 10.2 16.4 11.4 16.4 12.9 C16.4 14.4 16 15.6 14.6 15.6 C13.2 15.6 12.8 14.4 12.8 12.9 C12.8 11.4 13.2 10.2 14.6 10.2 Z
+> dial,tip rot!@12,12.75 0:0 90:-14:s 640:360:p
+
+@seek-back Skip Back 10 | media ten seconds replay
+: The dial winds back one turn while the number holds.
+dial line+accent G 12 12.75 8.5 28 332
+tip line+accent M11.6 1.9 L8.1 5.2 L11.8 8
+one line M8.6 11.2 L10.1 10.2 V15.6
+zero line M14.6 10.2 C16 10.2 16.4 11.4 16.4 12.9 C16.4 14.4 16 15.6 14.6 15.6 C13.2 15.6 12.8 14.4 12.8 12.9 C12.8 11.4 13.2 10.2 14.6 10.2 Z
+> dial,tip rot!@12,12.75 0:0 90:14:s 640:-360:p
+
+@shuffle Shuffle | random mix order
+: One line is dealt over the other, then both arrive.
+under line M3 6.75 H5.6 C7.6 6.75 8.7 7.7 9.6 9
+under2 line M14.2 15.2 C15.1 16.4 16.2 17.25 18 17.25 H20.5
+over line+accent M3 17.25 H5.6 C12.6 17.25 11 6.75 18 6.75 H20.5
+tip1 line+accent M17.75 3.75 L20.75 6.75 L17.75 9.75
+tip2 line M17.75 14.25 L20.75 17.25 L17.75 20.25
+> under trim 0:0 180:1:l
+> under2 trim 0:0 180:0 420:1:o
+> over trim 0:0 160:0 600:1:p
+> tip1 x 0:-2 520:-2 720:0:b
+> tip1 o 0:0 520:0 600:1:l
+> tip2 x 0:-2 340:-2 540:0:b
+> tip2 o 0:0 340:0 420:1:l
+
+@repeat-mode Repeat / Repeat One | loop again cycle
+: The 1 is written into the middle of the loop.
+= repeat repeat-one
+top line M3.25 11.5 V6.75~3.75 H20
+tip1 line M17 3.75 L20 6.75 L17 9.75
+low line M20.75 12.5 V17.25~3.75 H4
+tip2 line M7 14.25 L4 17.25 L7 20.25
+one line+accent M10.7 10.9 L12.4 9.9 V14.2
+> one trim 0|1 60-340:p
+
+@volume Volume | sound speaker mute loud quiet audio
+: Each step releases one more wave from the cone; muting crosses them out.
+= volume-mute volume-low volume-high
+cone body M3 9.4~1.4 H6.4~1 L11.4 5.1~1.3 V18.9~1.3 L6.4 14.6~1 H3~1.4 Z
+near line+accent G 10.8 12 4.6 48 132
+far line+accent G 10.8 12 8.6 48 132
+x1 line+accent M15.75 9.5 L20.75 14.5
+x2 line+accent M20.75 9.5 L15.75 14.5
+> x1 trim 1|0|0 0-160:p
+> x2 trim 1|0|0 100-260:p
+> near trim 0|1|1 180-400:o
+> far trim 0|0|1 180-440:o
+
+@mic Microphone On / Off | mute voice audio record speak
+: A line is drawn across the capsule and cuts it off.
+= mic-on mic-off
+capsule body R 8.5 2.75 7 11.5 3.5
+cradle line M5 11.25 C5 15.2 8 18 12 18 C16 18 19 15.2 19 11.25
+stem line M12 18 V21.25
+slash line+halo+accent M4 3.5 L20 19.5
+> slash trim 0|1 0-340:p
+
+@headphones Headphones | music listen audio
+: The cups press in against the ears and relax.
+band line M4 14.5 V12 A8 0 1 20 12 V14.5
+left body+accent R 3.25 13.5 4 7 1.8
+right body+accent R 16.75 13.5 4 7 1.8
+> left x 0:0 160:-0.7:s 360:1.5:o 520:1.5 760:0:s
+> right x 0:0 160:0.7:s 360:-1.5:o 520:-1.5 760:0:s
+> band sx@12,14 0:1 160:1.06:s 360:0.94:o 520:0.94 760:1:s
+
+@speaker Speaker | sound audio loudspeaker monitor woofer
+: The woofer punches forward twice on the beat.
+box body R 5 2.5 14 19 3.5
+tweeter detail O 12 7 1.5
+woofer detail+accent O 12 14.5 3.75
+cap pip+accent O 12 14.5 1.1
+> woofer s@12,14.5 0:1 90:1.14:o 300:1:s 390:1.14:o 700:1:s
+> cap s@12,14.5 0:1 90:1.5:o 300:1:s 390:1.5:o 700:1:s
+
+@cast Cast | airplay stream screen chromecast
+: Waves leave the corner and reach the screen.
+screen line M3.5 9 V7.5~3 V5~3 H20.5~3 V19~3 H14.5
+dot dot+accent O 4 19.5 1.1
+near line+accent G 3.5 20 4.5 0 90
+far line+accent G 3.5 20 8 0 90
+> dot s@4,19.5 0:1 120:1.4:o 360:1:s
+> near o 0:1 60:0.15:l 200:0.15 340:1:l
+> far o 0:1 60:0.15:l 380:0.15 540:1:l
+
+@airplay AirPlay | cast stream apple screen
+: The signal rises out of the base into the screen.
+screen line M7 17 H5.5~3 H3.25~3 V4.5~3 H20.75~3 V17~3 H17
+beam body+accent M12 13.2~1.2 L17 20~1.2 H7~1.2 Z
+> beam y 0:0 140:1.4:s 420:-2:o 680:0:s
+
+@picture-in-picture Picture in Picture | pip video overlay
+: The small window glides to another corner and comes home.
+frame body R 2.5 4 19 16 3.5
+window glyph+accent R 12 11.5 6.5 5.5 1.5
+> window x 0:0 300:-6.5:io 460:-6.5 800:0:io
+> window y 0:0 300:-4:io 460:-4 800:0:io
+
+@fullscreen-toggle Full Screen Enter / Exit | expand collapse maximize minimize
+: The four corners turn inside out.
+= fullscreen fullscreen-exit
+tl line+accent M3.5 9 L3.5 3.5~2.5 L9 3.5 || M3.5 9 L9 9~2.5 L9 3.5
+tr line M15 3.5 L20.5 3.5~2.5 L20.5 9 || M15 3.5 L15 9~2.5 L20.5 9
+br line+accent M20.5 15 L20.5 20.5~2.5 L15 20.5 || M20.5 15 L15 15~2.5 L15 20.5
+bl line M9 20.5 L3.5 20.5~2.5 L3.5 15 || M9 20.5 L9 15~2.5 L3.5 15
+> tl,br d 0-300:io
+> tr,bl d 60-360:io
+
+@captions Captions | subtitles cc text accessibility
+: Two lines of dialogue are typed, one after the other.
+frame body R 2.5 4.5 19 15 3.5
+a1 detail+accent M6.5 12 H10
+a2 detail+accent M13 12 H17.5
+b1 detail+accent M6.5 15.75 H13.5
+b2 detail+accent M16.5 15.75 H17.5
+> a1 trim 0:0 120:1:l
+> a2 trim 0:0 180:0 340:1:l
+> b1 trim 0:0 420:0 640:1:l
+> b2 trim 0:0 700:0 760:1:l
+
+@playlist Playlist | queue list music songs
+: The list advances one line and the marker stays on what is playing.
+marker body+accent M15.5 13.4~1.2 L21 16.9~1.2 L15.5 20.4~1.2 Z
+l1 line M3.5 5.5 H20.5
+l2 line M3.5 11 H12.5
+l3 line M3.5 16.5 H11.5
+> l1 trim 0:1 60:1 240:0.55:io 420:0.55 640:1:io
+> l2 trim 0:1 120:1 300:0.4:io 420:0.4 700:1:io
+> l3 trim 0:1 180:1 360:0.6:io 420:0.6 760:1:io
+> marker x 0:0 360:0 480:1.1:o 760:0:s
+
+@queue-add Add to Queue | playlist plus later
+: A new line slips in under the list, and the plus confirms it.
+l1 line M3.5 5.5 H20.5
+l2 line M3.5 11 H20.5
+l3 line+accent M3.5 16.5 H10.5
+ph line+accent M14.5 17.25 H21
+pv line+accent M17.75 14 V20.5
+> l3 trim 0:0 260:1:o
+> pv sy@17.75,17.25 0:0 220:0 420:1:b
+> ph sx@17.75,17.25 0:0 180:0 380:1:b
+
+@live Live | broadcast stream on air radio
+: The source pulses and the waves travel outwards from it.
+core dot+accent O 12 12 2
+l1 line G 12 12 5.25 222 318
+r1 line G 12 12 5.25 42 138
+l2 line G 12 12 9 222 318
+r2 line G 12 12 9 42 138
+> core s@12,12 0:1 130:1.35:o 420:1:s
+> l1,r1 s@12,12 0:1 80:0.6:l 340:1:o
+> l1,r1 o 0:1 80:0:l 300:1:l
+> l2,r2 s@12,12 0:1 80:0.7:l 180:0.7 520:1:o
+> l2,r2 o 0:1 80:0:l 200:0 480:1:l
+
+@equalizer Equalizer | sound levels music visualizer bars
+: Five bands answer the same beat at different heights.
+b1 line M4 9.5 V14.5
+b2 line+accent M8 5.5 V18.5
+b3 line M12 8.5 V15.5
+b4 line+accent M16 3.75 V20.25
+b5 line M20 9.5 V14.5
+> b1 sy@4,12 0:1 160:1.9:s 360:0.5:s 580:1.5:s 820:1:s
+> b2 sy@8,12 0:1 130:0.45:s 330:1.15:s 560:0.6:s 800:1:s
+> b3 sy@12,12 0:1 190:2.1:s 410:0.6:s 600:1.6:s 860:1:s
+> b4 sy@16,12 0:1 150:0.4:s 350:0.9:s 540:0.35:s 840:1:s
+> b5 sy@20,12 0:1 210:1.8:s 390:0.6:s 620:2:s 880:1:s
+
+@eject Eject | remove disk unmount
+: The tray pushes the arrow up and lets it drop back.
+arrow body+accent M12 4.5~1.6 L19.5 14~1.6 H4.5~1.6 Z
+tray line M4.75 18.75 H19.25
+> tray y 0:0 120:-1.6:o 460:0:s
+> arrow y 0:0 90:0 260:-2.6:o 480:0:i 560:-0.6:o 660:0:i

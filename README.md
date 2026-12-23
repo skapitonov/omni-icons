@@ -1,0 +1,39 @@
+# Omni Icons
+
+344 icons you can reshape and that move for a reason. The bell swings from its crown and its clapper arrives late. Play splits into pause. The reel advances one hole at a time.
+
+- **One drawing, any style.** Thickness, roundness, corner symmetry, fill, color and motion are settings, not separate files.
+- **Morphs, not swaps.** 36 sets change between states point by point, and can reverse from any frame.
+- **The same everywhere.** SwiftUI, UIKit, AppKit, plain HTML and React render from one source, and tests compare the two engines on every icon.
+
+Playback, music, cinema, concerts, design, animation, AI, interface, business, communication, development, and travel and everyday life.
+
+## Use it
+
+**SwiftUI:** add `https://github.com/skapitonov/omni-icons.git` in Xcode under File > Add Package Dependencies.
+
+```swift
+import OmniIcons
+
+OmniIcon(isPlaying ? .pause : .play, size: 28, label: "Playback")
+    .omniConfig { $0.variant = .duotone; $0.roundness = 1.4 }
+```
+
+**Web:** `npm install github:skapitonov/omni-icons`, or copy the `web` folder.
+
+```html
+<script type="module" src="/web/omni-icons.js"></script>
+<omni-icon name="play-pause" state="play" variant="duotone" roundness="1.4"></omni-icon>
+```
+
+**Files:** `svg/` has every icon as outline, duotone, solid and animated SVG.
+
+**Agents:** point them at [AGENTS.md](AGENTS.md).
+
+## Browse it
+
+Serve the folder (`python3 -m http.server`) and open `docs/`. It searches the library, applies any style and copies SVG.
+
+## Add to it
+
+[docs/AUTHORING.md](docs/AUTHORING.md) explains the icon format. Icons are text, about ten lines each.
