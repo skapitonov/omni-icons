@@ -134,3 +134,131 @@ l2 detail M6.5 16 H10.5
 > h sx@6.5,8 0:0 220:1:b
 > l1 trim 0:0 200:0 400:1:l
 > l2 trim 0:0 400:0 540:1:l
+
+@call-incoming Incoming Call | phone receive ring answer
+: The arrow comes in and the handset shakes.
+h body M8.4 3.6 L10.2 7.8 C10.5 8.6 10.3 9.3 9.7 9.8 L8.4 10.9 C9.4 12.9 11.1 14.6 13.1 15.6 L14.2 14.3 C14.7 13.7 15.4 13.5 16.2 13.8 L20.4 15.6 C21.1 15.9 21.5 16.6 21.4 17.4 C21 19.7 19.1 21.25 16.8 21.25 C9 21.25 2.75 15 2.75 7.2 C2.75 4.9 4.3 3 6.6 2.6 C7.4 2.5 8.1 2.9 8.4 3.6 Z
+l line+accent M20.75 3.25 L14.75 9.25
+t line+accent M14.5 4.5 V9.5~0.5 H19.5
+> l,t x 0:2.5 320:-0.4:o 480:0:s
+> l,t y 0:-2.5 320:0.4:o 480:0:s
+> l,t o 0:0 140:1:l
+> h rot@12,12 0:0 300:0 370:-5:s 450:5:s 530:-3:s 640:0:s
+
+@call-outgoing Outgoing Call | phone dial ring out
+: The arrow leaves for the other end.
+h body M8.4 3.6 L10.2 7.8 C10.5 8.6 10.3 9.3 9.7 9.8 L8.4 10.9 C9.4 12.9 11.1 14.6 13.1 15.6 L14.2 14.3 C14.7 13.7 15.4 13.5 16.2 13.8 L20.4 15.6 C21.1 15.9 21.5 16.6 21.4 17.4 C21 19.7 19.1 21.25 16.8 21.25 C9 21.25 2.75 15 2.75 7.2 C2.75 4.9 4.3 3 6.6 2.6 C7.4 2.5 8.1 2.9 8.4 3.6 Z
+l line+accent M14.75 9.25 L20.75 3.25
+t line+accent M16 3 H21~0.5 V8
+> l,t x 0:0 100:-0.8:s 280:2:i 281:-2.4:h 560:0:o
+> l,t y 0:0 100:0.8:s 280:-2:i 281:2.4:h 560:0:o
+> l,t o 0:1 180:1 275:0:l 300:0 440:1:l
+
+@voicemail Voicemail | message recording phone tape
+: The spools turn as it plays.
+a body O 6.5 11.5 4
+b body O 17.5 11.5 4
+l line M6.5 15.5 H17.5
+s1 detail+accent M6.5 11.5 V9.5
+s2 detail+accent M17.5 11.5 V9.5
+> s1 rot!@6.5,11.5 0:0 840:360:s
+> s2 rot!@17.5,11.5 0:0 840:360:s
+
+@sad Sad | emoji unhappy face disappointed
+: A tear falls.
+f body O 12 12 9.25
+e1 pip O 8.75 9.75 1.2
+e2 pip O 15.25 9.75 1.2
+m detail M8 16.5 C9 15.1 10.4 14.4 12 14.4 C13.6 14.4 15 15.1 16 16.5
+t line+accent+halo M17.75 12 V13.5
+> t y 0:0 440:5:i 441:0:h 700:0
+> t o 0:1 320:1 430:0:l 460:0 680:1:l
+> e1,e2 sy@12,9.75 0:1 160:0.6:s 520:0.6 700:1:s
+
+@laugh Laugh | emoji funny lol happy joy
+: It shakes with laughter.
+f body O 12 12 9.25
+e1 detail+accent M7 10.25 C7.6 9 9.4 9 10 10.25
+e2 detail+accent M14 10.25 C14.6 9 16.4 9 17 10.25
+m glyph+accent M7 13.25 H17 C17 16.2 14.8 18 12 18 C9.2 18 7 16.2 7 13.25 Z
+> f,e1,e2,m y 0:0 90:-0.8:s 180:0.4:s 270:-0.8:s 360:0.4:s 450:-0.5:s 580:0:s
+> m sy@12,13.25 0:1 180:1.15:s 450:1.15 640:1:s
+
+@wink Wink | emoji playful flirt face
+: One eye closes, slowly enough to be sure.
+f body O 12 12 9.25
+e1 pip O 8.75 9.75 1.2
+e2 detail+accent M13.75 9.9 C14.6 9.2 15.9 9.2 16.75 9.9
+m detail M7.75 14 C9.5 16.4 13.5 17 16.25 14.25
+> e2 sy@15.25,9.9 0:1 160:-0.8:io 420:-0.8 680:1:io
+> f,e1,e2,m rot@12,12 0:0 260:4:io 460:4 700:0:io
+
+@wave-hand Wave | hello hi greeting goodbye
+: The hand waves from the wrist.
+h body+accent M7.5 13.5 V6.25~1.35 H10.2~1.35 V11 V4.25~1.35 H12.9~1.35 V11 V5.25~1.35 H15.6~1.35 V11.5 V7.75~1.35 H18.3~1.35 V15.5 C18.3 19 15.8 21.25 12.7 21.25 C9.8 21.25 8.6 20 7.2 18 L4.2 13.6~1.3 L6.2 12.2~1.3 Z
+f1 detail M10.2 6.5 V11
+f2 detail M12.9 6.5 V11
+f3 detail M15.6 8.5 V11.5
+a line M20.5 3.5 C21.4 4.4 21.8 5.4 21.75 6.75
+b line M3.5 8.5 C2.8 7.4 2.6 6.4 2.75 5
+> h,f1,f2,f3 rot@12.5,21.25 0:0 140:13:s 300:-10:s 460:11:s 620:-6:s 780:0:s
+> a,b o 0:1 80:0.2:l 200:1:l 340:0.3:l 480:1:l 780:1
+
+@heart-message Love Message | chat heart like reaction
+: The heart beats inside the bubble.
+b body M6 3.5 H18~3.5 H21.25~3.5 V17.25~3.5 H12.5 L8 20.75~1.2 V17.25~0.6 H2.75~3.5 V3.5~3.5 Z
+h glyph+accent M12 14.4 C9.4 12.6 7.9 11.1 7.9 9.3 C7.9 8 8.9 7 10.1 7 C10.9 7 11.6 7.4 12 8.2 C12.4 7.4 13.1 7 13.9 7 C15.1 7 16.1 8 16.1 9.3 C16.1 11.1 14.6 12.6 12 14.4 Z
+> h s@12,10.8 0:1 100:1.2:o 220:0.96:s 320:1.16:o 520:1:s
+
+@poll Poll | survey vote results question
+: The answers overtake each other.
+a body R 3 4 18 4 1.5
+b body+accent R 3 10 12 4 1.5
+c body R 3 16 7 4 1.5
+> a sx@3,6 0:1 200:0.4:i 620:1:io
+> b sx@3,12 0:1 200:0.4:i 460:1.2:o 700:1:s
+> c sx@3,18 0:1 200:0.5:i 400:1.3:o 680:1:s
+
+@mailbox Mailbox | post mail letter delivery
+: The flag goes up: you have mail.
+b body M7 6 H17 C19.4 6 21.25 7.9 21.25 10.5 V17 H11.25 V10.25 C11.25 7.9 9.4 6 7 6 Z
+d body M7 6 C4.6 6 2.75 7.9 2.75 10.25 V17 H11.25 V10.25 C11.25 7.9 9.4 6 7 6 Z
+p line M12 17 V21.25
+f detail+accent M15.5 12 V8.75 H18.5
+l detail M5.5 10.75 H8.5
+> f rot@15.5,12 0:0 160:90:i 300:90 560:0:b
+
+@contact-book Contacts | address book people phone list
+: The tabs are flicked down the side.
+b body R 4 2.75 14.5 18.5 3
+h detail O 11.25 9.5 2.25
+s detail M7.5 16.5 C7.5 14.6 9.2 13.75 11.25 13.75 C13.3 13.75 15 14.6 15 16.5
+a line+accent M20.75 6 V8
+c line+accent M20.75 11 V13
+d line+accent M20.75 16 V18
+> a x 0:0 110:-1:o 280:0:b
+> c x 0:0 100:0 210:-1:o 380:0:b
+> d x 0:0 200:0 310:-1:o 480:0:b
+
+@comment-add Add Comment | reply note feedback annotate
+: The plus opens inside the bubble.
+b body M12 3 C17.2 3 21.25 6.6 21.25 11.25 C21.25 15.9 17.2 19.5 12 19.5 C10.9 19.5 9.8 19.35 8.8 19 L4.5 21~0.8 L5 16.75 C3.6 15.3 2.75 13.4 2.75 11.25 C2.75 6.6 6.8 3 12 3 Z
+v detail+accent M12 8 V14.5
+h detail+accent M8.75 11.25 H15.25
+> h sx@12,11.25 0:0 80:0 300:1:b
+> v sy@12,11.25 0:0 200:0 440:1:b
+
+@comment-resolve Resolve | comment done settled approved thread
+: The thread is ticked and closes.
+b body M12 3 C17.2 3 21.25 6.6 21.25 11.25 C21.25 15.9 17.2 19.5 12 19.5 C10.9 19.5 9.8 19.35 8.8 19 L4.5 21~0.8 L5 16.75 C3.6 15.3 2.75 13.4 2.75 11.25 C2.75 6.6 6.8 3 12 3 Z
+t detail+accent M8.5 11.5 L11 14~0.6 L15.75 8.75
+> t trim 0:0 320:1:p
+> b s@12,11.25 0:1 300:1 380:0.95:o 560:1:b
+
+@language Language | speech a z letters locale
+: The two letters pass each other.
+b body O 12 12 9.25
+a detail+accent M6.75 14.5 L9 8.5~0.4 L11.25 14.5 M7.5 12.75 H10.5
+z detail+accent M13.5 9.5 H17.25~0.3 L13.5 14.5~0.3 H17.25
+> a y 0:0 220:-0.9:io 520:0.5:io 740:0:s
+> z y 0:0 220:0.9:io 520:-0.5:io 740:0:s

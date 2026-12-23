@@ -1,0 +1,303 @@
+# life | Home & Everyday
+
+@camera Camera | photo picture shoot photography
+: The shutter closes and the flash answers.
+b body M2.5 9~3 V7~3 H7.2~1 L9 4.25~1 H15~1 L16.8 7~1 H21.5~3 V19.75~3 H2.5~3 Z
+l detail+accent O 12 13.25 3.75
+f pip O 18 10.4 0.9
+> l s@12,13.25 0:1 120:0.35:i 200:0.35 460:1:b
+> f s@18,10.4 0:1 160:1 210:2:o 460:1:s
+> b y 0:0 100:0.6:o 320:0:s
+
+@bolt Energy | lightning fast power electric flash
+: It strikes top to bottom and flares once.
+b body+accent M13.5 2.5~0.8 L4.5 13.75~1.2 H11 L10.5 21.5~0.8 L19.5 10.25~1.2 H13 Z
+> b fill 0:0 180:0 240:1:o 340:0.2:s 420:0.8:s 640:0:s
+> b y 0:0 120:-1.2:s 220:0.8:i 420:0:s
+
+@book-state Book / Open Book | read library reading education
+: The cover swings open from the spine.
+= book book-open
+l body M8 3~0 V20.5~0 H7.95~0 V3~0 Z || M12 6 V20.5 L2.75 18.5~2 V4~2 Z
+r body+accent M4.5 5~2.5 V3~2.5 H19.5~2.5 V20.5~2.5 H4.5~2.5 Z || M12 6 L21.25 4~2 L21.25 18.5~2 L12 20.5 L12 8 Z
+sp detail+accent M8 3 V20.5 || M12 6 V20.5
+> l,r,sp d 0-360:io
+
+@graduation Education | graduation cap school learn course
+: The tassel swings as the cap is tossed.
+c body M12 4~1 L22 9.25~0.8 L12 14.5~1 L2 9.25~0.8 Z
+b line M6 11.75 V16.5 C6 18.2 8.6 19.5 12 19.5 C15.4 19.5 18 18.2 18 16.5 V11.75
+t line+accent M21.5 9.5 V15.5
+> c,b y 0:0 100:0.6:s 280:-1.6:o 480:0:i
+> t y 0:0 100:0.6:s 280:-1.6:o 480:0:i
+> t rot@21.5,9.5 0:0 140:0 320:16:o 520:-12:s 720:6:s 900:0:s
+
+@umbrella Insurance | umbrella protect rain cover
+: The canopy snaps open.
+c body+accent M2.75 12 C2.75 7 6.9 3.25 12 3.25 C17.1 3.25 21.25 7 21.25 12 Z
+h line M12 12 V18.75 C12 20.2 13 21.25 14.4 21.25 C15.7 21.25 16.6 20.3 16.75 19
+t line M12 3.25 V2
+> c sx@12,12 0:1 160:0.36:io 280:0.36 480:1.06:o 640:1:s
+> c sy@12,3.25 0:1 160:1.2:io 280:1.2 480:0.96:o 640:1:s
+
+@gift Gift | present birthday reward surprise
+: The lid jumps and the bow springs.
+b body M4.25 11.5 H19.75 V20.75~3 H4.25~3 Z
+l body+accent R 2.75 7.25 18.5 4.25 1.3
+v detail M12 11.5 V20.75
+b1 line+accent M12 7.25 C10.6 4 8.9 2.75 7.5 2.75 C6.1 2.75 5.25 3.8 5.25 5 C5.25 6.3 6.2 7.25 7.75 7.25 Z
+b2 line+accent M12 7.25 C13.4 4 15.1 2.75 16.5 2.75 C17.9 2.75 18.75 3.8 18.75 5 C18.75 6.3 17.8 7.25 16.25 7.25 Z
+> l,b1,b2 y 0:0 100:0.5:s 280:-1.6:o 460:0:i
+> b1 rot@12,7.25 0:0 280:9:o 460:-6:s 640:0:s
+> b2 rot@12,7.25 0:0 280:-9:o 460:6:s 640:0:s
+
+@game-controller Games | controller gaming play joystick
+: The pad is pressed left, then the buttons fire.
+b body M7.5 6 H16.5 C19 6 20.4 7.6 20.9 10 L22 15.5 C22.4 17.6 21.2 19 19.6 19 C18.4 19 17.7 18.4 17 17.4 L15.75 15.5~0.8 H8.25~0.8 L7 17.4 C6.3 18.4 5.6 19 4.4 19 C2.8 19 1.6 17.6 2 15.5 L3.1 10 C3.6 7.6 5 6 7.5 6 Z
+v detail+accent M8.25 8.75 V12.25
+h detail+accent M6.5 10.5 H10
+p1 pip+accent O 15 11.5 1.05
+p2 pip+accent O 17.5 9.5 1.05
+> v,h x 0:0 100:-0.8:o 260:0:s
+> p1 s@15,11.5 0:1 220:1 290:0.5:o 420:1:b
+> p2 s@17.5,9.5 0:1 340:1 410:0.5:o 540:1:b
+> b rot@12,12 0:0 100:-2:o 290:2:s 540:0:s
+
+@dice Dice | game chance random casino luck
+: It rolls a quarter turn and comes to rest.
+b body R 3.25 3.25 17.5 17.5 4
+a pip+accent O 8 8 1.3
+c pip+accent O 16 8 1.3
+e pip+accent O 12 12 1.3
+f pip+accent O 8 16 1.3
+g pip+accent O 16 16 1.3
+> b,a,c,e,f,g rot!@12,12 0:0 480:90:io
+> b,a,c,e,f,g y 0:0 240:-1.8:o 480:0:i 560:-0.5:o 640:0:i
+
+@hourglass Hourglass | time wait loading sand
+: The sand runs out and the glass is turned.
+t line M5.5 3 H18.5
+b line M5.5 21 H18.5
+g body M7 3 V6.6 C7 9.4 10.4 10.4 10.4 12 C10.4 13.6 7 14.6 7 17.4 V21 H17 V17.4 C17 14.6 13.6 13.6 13.6 12 C13.6 10.4 17 9.4 17 6.6 V3 Z
+s1 detail+accent M9.75 7 H14.25
+s2 detail+accent M9.75 17 H14.25
+> t,b,g,s1,s2 rot!@12,12 0:0 440:0 960:180:io
+> s1 sx@12,7 0:1 400:0.3:io 960:1:io
+> s2 sx@12,17 0:1 400:1.2:io 960:1:io
+
+@sofa Sofa | couch living room furniture
+: The cushions sink and recover.
+bk body M5.5 11 V7.5~3 V4.5~3 H18.5~3 V7.5~3 V11
+s body+accent M6.25 11.5 H17.75 V15.5 H6.25 Z
+a body+halo M2.5 13 C2.5 11.6 3.3 10.75 4.5 10.75 C5.7 10.75 6.5 11.6 6.5 13 V14.75 H17.5 V13 C17.5 11.6 18.3 10.75 19.5 10.75 C20.7 10.75 21.5 11.6 21.5 13 V18.5~2 H2.5~2 Z
+l line M5 18.5 V20.5 M19 18.5 V20.5
+> s y 0:0 200:1.2:o 360:1.2 600:0:s
+> bk y 0:0 200:0.5:o 360:0.5 600:0:s
+
+@lamp Lamp | light desk table home
+: The shade glows as it is switched on.
+s body M8.5 3.5 H15.5 L19 12~0.8 H5~0.8 Z
+p line M12 12 V20.5
+b line M8 20.75 H16
+c line+accent M15.5 12 V15.5
+g line+accent+hidden M7 14.5 L6 17
+g2 line+accent+hidden M10 14.5 V17
+> c y 0:0 120:1.2:o 300:0:b
+> g,g2 o 0:0 160:0 260:1:h 560:1 760:0:l
+
+@door-state Door Closed / Open | exit entrance room
+: The door swings on its hinges.
+= door-closed door-open
+f line M5 21.25 V5.5~2.75 V2.75~2.75 H19~2.75 V21.25
+d body+accent M7.75 21.25~0 V5.5~0.6 H16.25~0.6 V21.25~0 Z || M7.75 21.25~0 V5.5~0.6 L13 7.5~0.6 V22.2~0 Z
+k pip+accent O 13.75 13.5 1 || O 11.25 14.5 0.9
+l line M2.75 21.25 H21.25
+> d,k d 0-400:io
+
+@window Window | home glass view curtains
+: The sash is raised and lowered.
+b body R 4 2.75 16 17 2
+v detail M12 2.75 V19.75
+h detail+accent M4 11.25 H20
+s line M2.75 19.75 H21.25
+> h y 0:0 260:-3.4:io 480:-3.4 760:0:io
+
+@bathtub Bath | bathtub bathroom relax tub
+: Bubbles rise from the water.
+t body M3 12 H21 V14 C21 17 18.8 19 16 19 H8 C5.2 19 3 17 3 14 Z
+p line M5.5 12 V5.5 C5.5 4 6.6 3 8 3 C9.4 3 10.5 4 10.5 5.5
+f line M7 19 L6 21.25 M17 19 L18 21.25
+b1 dot+accent O 13.5 8.75 1.2
+b2 dot+accent O 17 6 1
+b3 dot+accent O 18.5 9.5 0.8
+> b1 y 0:2.5 460:0:o
+> b2 y 0:5 560:0:o
+> b3 y 0:2 520:0:o
+> b1 s@13.5,8.75 0:0 300:1:o
+> b2 s@17,6 0:0 120:0 420:1:o
+> b3 s@18.5,9.5 0:0 200:0 480:1:o
+
+@shower Shower | bathroom water wash clean
+: The water runs in staggered drops.
+p line M4.5 21.25 V7.5 C4.5 5 6.4 3.25 8.75 3.25 C11 3.25 12.75 4.8 13 7
+h body M8.5 10.5 C8.5 8.4 10.4 7 13 7 C15.6 7 17.5 8.4 17.5 10.5 Z
+a line+accent M9.75 13.5 V15
+b line+accent M13 13.5 V16.5
+c line+accent M16.25 13.5 V15
+d line+accent M9.75 18.5 V20
+e line+accent M16.25 18.5 V20
+> a,c y 0:0 260:3.4:i 261:-1.2:h 480:0:o
+> a,c o 0:1 160:1 250:0:l 270:0 380:1:l
+> b y 0:0 100:0 360:4:i 361:-1.2:h 600:0:o
+> b o 0:1 260:1 350:0:l 370:0 480:1:l
+> d,e y 0:0 180:1.6:i 181:-2.6:h 440:0:o
+> d,e o 0:1 80:1 170:0:l 190:0 320:1:l
+
+@toilet Restroom | toilet wc bathroom flush
+: The lever is pressed and the lid settles.
+t body R 5 2.75 6 9 1.5
+b body M5 11.75 H19.5 C19.5 15.4 17.4 17.6 14.5 18.25 L15.25 21.25 H7.5 L8 17.5 C6.2 16.4 5 14.4 5 11.75 Z
+l line+accent M8 5.75 H9.5
+s line+accent M12 9 H19
+> l rot@8,5.75 0:0 120:26:o 320:0:b
+> s rot@11.5,9.4 0:0 200:-16:o 380:-16 540:1.5:i 660:0:s
+
+@fridge Fridge | refrigerator kitchen cold food
+: The door opens a crack and light spills out.
+b body R 5.5 2.5 13 18 3
+d detail M5.5 9 H18.5
+h1 detail+accent M9 5 V6.75
+h2 detail+accent M9 11.5 V15
+f line M8 20.5 V21.75 M16 20.5 V21.75
+> h2 x 0:0 180:1.4:o 420:1.4 620:0:i
+> h1 x 0:0 260:0 420:1.4:o 540:1.4 720:0:i
+
+@washing-machine Laundry | washing machine clothes wash clean
+: The drum turns one way, then the other.
+b body R 4 2.75 16 18.5 3
+p pip O 7.5 6.25 0.95
+q detail M13.5 6.25 H16.5
+d detail O 12 14 4.25
+w detail+accent M8.2 14.5 C9.6 13 10.8 13.2 12 14.2 C13.2 15.2 14.4 15.4 15.8 13.9
+> w rot@12,14 0:0 320:160:io 400:160 760:-20:io 900:0:s
+
+@oven Oven | stove kitchen cook bake
+: The heat rises behind the glass.
+b body R 3.25 3 17.5 18 3
+l detail M3.25 8 H20.75
+k1 pip O 7 5.5 0.85
+k2 pip O 10 5.5 0.85
+w detail R 7 11.25 10 6.5 1.3
+h1 detail+accent M10.25 13 C9.6 14 10.9 15 10.25 16
+h2 detail+accent M13.75 13 C13.1 14 14.4 15 13.75 16
+> h1 trim 0:0 340:1:o
+> h2 trim 0:0 180:0 520:1:o
+> h1,h2 y 0:0.8 520:0:o
+
+@fan Fan | cooling air ventilation summer
+: The blades run up to speed and coast.
+c line O 12 10 7.25
+a body+accent M12 10 C10.4 8 10.2 5.8 11.4 4.4 C12.8 5 13.4 7.4 12 10 Z
+b body+accent M12 10 C14.5 9.6 16.5 10.5 17.1 12.3 C15.9 13.2 13.4 12.5 12 10 Z
+d body+accent M12 10 C11.1 12.4 9.3 13.7 7.5 13.3 C7.3 11.8 9.2 10.1 12 10 Z
+s line M12 17.25 V21.25 M8 21.25 H16
+> a,b,d rot!@12,10 0:0 900:720:s
+
+@candle Candle | light flame wax scent
+: The flame gutters and stands up again.
+b body R 7.5 11.5 9 9.75 1.8
+w line M12 11.5 V9.5
+f body+accent M12 2.25 C13.6 4 14.25 5.1 14.25 6.3 C14.25 7.7 13.3 8.6 12 8.6 C10.7 8.6 9.75 7.7 9.75 6.3 C9.75 5.1 10.4 4 12 2.25 Z
+d detail M10.5 11.5 V14
+> f rot@12,8.6 0:0 140:22:o 280:-12:s 420:14:s 600:-4:s 780:0:s
+> f sy@12,8.6 0:1 140:0.7:o 420:0.9:s 780:1:s
+
+@alarm-clock Alarm | clock wake morning time
+: The bells ring it awake.
+c body O 12 13 7.5
+h detail M12 9 V13~0.4 L14.5 14.5
+b1 line+accent M2.75 7.5 L6.5 4
+b2 line+accent M21.25 7.5 L17.5 4
+l1 line M6.8 18.4 L5 20.75
+l2 line M17.2 18.4 L19 20.75
+> c,h,l1,l2 rot@12,13 0:0 80:-5:s 160:5:s 240:-5:s 320:5:s 400:-3:s 520:0:s
+> b1 rot@4.6,5.8 0:0 60:-16:s 140:10:s 220:-16:s 300:10:s 420:0:s 520:0
+> b2 rot@19.4,5.8 0:0 60:16:s 140:-10:s 220:16:s 300:-10:s 420:0:s 520:0
+
+@hammer Hammer | tool build fix construction repair
+: One solid blow.
+h body M8.5 4.5~1.2 H14.5 C17 4.5 19 5.8 20 8 H16 V10.5~0.8 H8.5~1.2 Z
+s line+accent M12 10.5 V21.25
+> h,s rot@12,21.25 0:0 180:20:o 320:-14:i 420:-9:o 640:0:s
+
+@tools Tools | wrench screwdriver repair maintenance settings
+: The driver makes a turn against the wrench.
+w2 body M20.4 6.3 L17.6 9.1~0.6 L14.9 6.4~0.6 L17.7 3.6 C15.4 2.9 13 3.6 11.8 5.4 C10.9 6.8 10.9 8.4 11.4 9.8 L3.9 17.3~1.6 C3.1 18.1 3.1 19 3.9 19.9 C4.8 20.8 5.8 20.8 6.6 20 L14.1 12.6 C15.6 13.1 17.2 13 18.5 12.1 C20.3 11 21 8.6 20.4 6.3 Z
+w line+halo+accent M3.75 3.75 L5.75 4.25~0.4 L19.75 20
+> w x 0:0 160:-0.7:s 360:0.6:i 560:0:s
+> w y 0:0 160:-0.7:s 360:0.6:i 560:0:s
+> w2 rot@16,8 0:0 160:4:s 360:-3:i 560:0:s
+
+@paint-roller Paint Roller | decorate wall renovation color
+: The roller lays down one stripe.
+r body+accent R 3.5 3 13.5 5.5 1.6
+a line M17 5.75 H18.75~1.6 H20.5~1.6 V11~1.6 H12~1.6 V14
+h body R 10.25 14 3.5 7.25 1.3
+> r,a,h y 0:0 160:-1:s 420:1.6:io 700:0:io
+> r x 0:0 420:0 700:0
+
+@broom Broom | clean sweep cleanup clear
+: Two short sweeps.
+s line M19.5 3 L12.5 11
+b body+accent M9.4 9.2 L14.6 14 C13.6 17.4 10.6 20.4 6.4 21.25 L2.75 17.6 C5.8 15.6 7.4 12.8 9.4 9.2 Z
+d detail+accent M7 14.5 L9.6 17.2
+> s,b,d rot@19.5,3 0:0 160:-9:s 340:9:io 520:-6:io 740:0:s
+
+@potted-plant House Plant | pot indoor decor green
+: A new leaf uncurls.
+p body M6.5 14.5 H17.5 L16.25 21.25~1.6 H7.75~1.6 Z
+a body M12 14.5 C12 9.6 9.6 6.4 5 6 C4.8 10.8 7.4 14 12 14.5 Z
+b body+accent M12 14.5 C11.6 8.6 14 4.2 19 2.75 C20 8.4 17.4 12.8 12 14.5 Z
+> b s@12,14.5 0:1 160:0.5:i 520:1.05:o 720:1:s
+> a rot@12,14.5 0:0 220:5:s 520:-2:s 720:0:s
+
+@mirror Mirror | reflection vanity bathroom
+: A glint slides down the glass.
+b body E 12 9.75 7 7.25
+s line M12 17 V21.25 M8 21.25 H16
+g1 detail+accent M9 11.5 L12.5 6.5
+g2 detail+accent M12 13 L14.5 9.25
+> g1 x 0:-1.6 460:0:o
+> g1 y 0:-1.6 460:0:o
+> g1 trim 0:0 460:1:o
+> g2 trim 0:0 180:0 580:1:o
+
+@hanger Wardrobe | hanger clothes fashion laundry
+: It swings on the rail.
+h line+accent M12 9 V8 C13.6 7.6 14.6 6.6 14.6 5.2 C14.6 3.8 13.5 2.75 12 2.75 C10.6 2.75 9.5 3.7 9.4 5
+b body+accent M12 9~0.8 L21.4 16.2 C22 17.4 21.4 18.75 20 18.75 H4 C2.6 18.75 2 17.4 2.6 16.2 Z
+> h,b rot@12,3.5 0:0 200:10:s 420:-7:s 640:4:s 840:0:s
+
+@shirt T-Shirt | clothes merch apparel fashion
+: It is shaken out and falls straight.
+b body+accent M8.5 3.5 C9 5.4 10.3 6.5 12 6.5 C13.7 6.5 15 5.4 15.5 3.5 L21.5 7~1 L19.5 11.5~0.8 L17 10.5 V20.5~1.6 H7~1.6 V10.5 L4.5 11.5~0.8 L2.5 7~1 Z
+> b sy@12,3.5 0:1 160:0.9:s 340:1.06:o 540:0.98:s 700:1:s
+> b sx@12,3.5 0:1 160:1.03:s 340:0.96:o 540:1.01:s 700:1:s
+
+@glasses Glasses | eyewear reading spectacles
+: They are pushed back up the nose.
+l body+accent O 6.75 14 3.75
+r body+accent O 17.25 14 3.75
+b line+accent M10.5 13.5 C11 12.6 13 12.6 13.5 13.5
+a line M3.2 12.5 L5 6.5
+c line M20.8 12.5 L19 6.5
+> l,r,b,a,c y 0:0 260:1.6:s 480:1.6 640:-0.4:o 800:0:s
+
+@baby Baby | child infant pram stroller
+: The pram is rocked.
+h body+accent M4 11.5 C4 7 7.4 3.5 12 3.5 V11.5 Z
+b body M4 11.5 H19.5 C19.5 15.2 16.6 17.5 13 17.5 H10.5 C6.9 17.5 4 15.2 4 11.5 Z
+p line M19.5 11.5 V9~1.6 V7.5~1.6 H21.5
+w1 body O 8 20 1.5
+w2 body O 15.5 20 1.5
+> h,b,p rot@11.75,21 0:0 240:-6:s 520:6:s 800:0:s

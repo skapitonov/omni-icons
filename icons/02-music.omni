@@ -247,3 +247,86 @@ w3 detail M15.5 13 H18
 ball pip+accent O 7.25 9.25 1.3
 > ball x 0:0 240:4.75:l 480:9.5:l 760:0:io
 > ball y 0:0 120:-2:o 240:1:i 360:-2:o 480:1:i 620:-1:o 760:0:s
+
+@treble-clef Treble Clef | sheet music notation score
+: It is written in one curl of the pen.
+c line+accent M10.2 20.2 C10.6 21 11.4 21.4 12.3 21.3 C13.8 21.1 14.3 19.9 14 18.4 L11.4 6.4 C11 4.2 11.8 2.8 13 2.8 C14.4 2.8 14.8 4.8 14 6.6 C12.8 9.4 7 11 7 15.2 C7 17.8 9.2 19 11.8 19 C14.6 19 16.6 17.4 16.6 15 C16.6 12.8 15 11.4 13 11.4 C11.2 11.4 10 12.6 10 14.2
+> c trim 0:0 760:1:io
+
+@sheet-music Sheet Music | score notation composition
+: The notes are played along the staff.
+l1 line+thin M3 6.5 H21
+l2 line+thin M3 12 H21
+l3 line+thin M3 17.5 H21
+n1 line M8.5 15.5 V7
+h1 body+accent O 6.75 15.5 1.9
+n2 line M16.5 12.5 V4
+h2 body+accent O 14.75 12.5 1.9
+> h1,n1 y 0:0 110:-1.4:o 260:0:i 640:0
+> h2,n2 y 0:0 200:0 310:-1.4:o 460:0:i 640:0
+
+@maracas Maracas | shaker latin percussion rhythm
+: Shaken to a Latin beat.
+a body+accent E 7.75 7.5 4 4.75
+al line+accent M9.4 12 L12 20.5
+b body+accent E 17.25 9.75 3.5 4.25
+bl line+accent M15.9 13.8 L14.5 20.5
+> a,al rot@12,20.5 0:0 90:-9:s 200:7:s 310:-7:s 420:5:s 560:0:s
+> b,bl rot@14.5,20.5 0:0 50:0 140:9:s 250:-7:s 360:7:s 470:-5:s 610:0:s
+
+@accordion Accordion | squeezebox folk instrument
+: The bellows open and close.
+l body R 2.75 5 5 14 1.6
+r body+accent R 16.25 5 5 14 1.6
+f1 line M7.75 7 L10 9~0.3 L12 7~0.3 L14 9~0.3 L16.25 7
+f2 line M7.75 12 L10 14~0.3 L12 12~0.3 L14 14~0.3 L16.25 12
+f3 line M7.75 17 L10 19~0.3 L12 17~0.3 L14 19~0.3 L16.25 17
+k pip O 5.25 9 0.9
+k2 pip O 5.25 15 0.9
+> f1,f2,f3 sx@7.75,12 0:1 260:0.62:io 640:1:io
+> r x 0:0 260:-3.2:io 640:0:io
+
+@xylophone Xylophone | mallet glockenspiel percussion kids
+: The mallet runs up the bars.
+a body R 2.75 7.5 3.4 13 1.2
+b body R 7.8 8.75 3.4 10.5 1.2
+c body R 12.85 10 3.4 8 1.2
+d body R 17.9 11.25 3.4 5.5 1.2
+m dot+accent O 4.45 4 1.6
+> m x 0:0 160:5.05:io 320:10.1:io 480:15.15:io 820:0:io
+> m y 0:0 60:1:i 110:-0.8:o 220:2.2:i 270:0.4:o 380:3.4:i 430:1.6:o 540:4.6:i 820:0:o
+
+@audio-jack Audio Jack | headphone cable aux plug
+: It is pushed home with a click.
+t line+accent M12 2.75 V8
+r body+accent M9.5 8 H14.5 V12.5~0.6 H9.5~0.6 Z
+b body+accent M8.25 12.5 H15.75 V17~2 C15.75 18 15 18.75 14 18.75 H10 C9 18.75 8.25 18 8.25 17 Z
+c line M12 18.75 V21.5
+s detail M12 8 V10
+> t,r,b,s y 0:0 180:1.4:s 340:-1.4:i 480:0:s
+> c sy@12,21.5 0:1 180:0.5:s 340:1.5:i 480:1:s
+
+@mixer Mixer | faders sound board dj audio console
+: Three faders ride the mix.
+b body R 2.75 3.5 18.5 17 3.25
+a detail M7.25 7 V17
+c detail M12 7 V17
+d detail M16.75 7 V17
+k1 detail+accent M5.75 14 H8.75
+k2 detail+accent M10.5 9.5 H13.5
+k3 detail+accent M15.25 12.5 H18.25
+> k1 y 0:0 260:-5:io 640:0:io
+> k2 y 0:0 100:0 360:4.5:io 740:0:io
+> k3 y 0:0 200:0 460:-4:io 840:0:io
+
+@sampler Sampler | drum machine pads beat maker mpc
+: The pads are hit in a pattern.
+b body R 2.75 2.75 18.5 18.5 3.5
+a glyph+accent R 6 6 4.5 4.5 1
+c glyph+accent R 13.5 6 4.5 4.5 1
+d glyph+accent R 6 13.5 4.5 4.5 1
+e glyph+accent R 13.5 13.5 4.5 4.5 1
+> a s@8.25,8.25 0:1 70:0.7:o 220:1:b 700:1
+> e s@15.75,15.75 0:1 150:1 220:0.7:o 370:1:b 700:1
+> c s@15.75,8.25 0:1 300:1 370:0.7:o 520:1:b 700:1
+> d s@8.25,15.75 0:1 450:1 520:0.7:o 700:1:b

@@ -402,3 +402,234 @@ l body M2.75 6.5~2.25 H10 V9.75 A2.25 1 0 10 14.25 V17.5 H2.75~2.25 Z
 r body+accent M21.25 6.5~2.25 H13.5 V10.6 A1.75 1 0 13.5 13.4 V17.5 H21.25~2.25 Z
 > l x 0:0 160:-0.8:s 360:1:i 560:1 780:0:io
 > r x 0:0 160:0.8:s 360:-1:i 560:-1 780:0:io
+
+@calendar-check Booked | calendar confirm appointment scheduled
+: The day is ticked off.
+b body R 3 4.5 18 16.5 3.5
+r1 line M8 2.75 V6.25
+r2 line M16 2.75 V6.25
+t detail M3 9.75 H21
+c detail+accent M8.5 15 L11 17.5~0.6 L15.75 12.75
+> c trim 0:0 360:1:p
+> r1,r2 y 0:0 300:0 400:0.6:o 560:0:s
+
+@calendar-add Add Event | calendar new schedule plus
+: The plus lands on the day.
+b body R 3 4.5 18 16.5 3.5
+r1 line M8 2.75 V6.25
+r2 line M16 2.75 V6.25
+t detail M3 9.75 H21
+v detail+accent M12 12.25 V18.25
+h detail+accent M9 15.25 H15
+> v,h y 0:-3 260:0.5:i 400:0:s
+> v,h s@12,15.25 0:0 220:1:o
+
+@store Store | shop retail market business
+: The awning rolls out over the door.
+b line M4.5 11.5 V21 H19.5 V11.5
+a body+accent M4.6 3.25~1 H19.4~1 L21.5 9 C21.5 10.6 20.2 11.75 18.6 11.75 C17 11.75 15.4 10.6 15.3 9 C15.2 10.6 13.6 11.75 12 11.75 C10.4 11.75 8.8 10.6 8.7 9 C8.6 10.6 7 11.75 5.4 11.75 C3.8 11.75 2.5 10.6 2.5 9 Z
+d line M9.5 21 V15.5~1 H14.5~1 V21
+> a sy@12,3.25 0:1 140:0.4:i 420:1.05:o 580:1:s
+
+@factory Factory | industry manufacturing plant production
+: Smoke puffs from the stack.
+b body M2.75 21~1 V11.5~0.8 L8.5 14.5~0.4 V11.5~0.8 L14.25 14.5~0.4 L15 7.5~0.8 H19~0.8 L20.75 21~1 Z
+w1 pip O 7.5 17.5 0.9
+w2 pip O 11.75 17.5 0.9
+w3 pip O 16 17.5 0.9
+s1 line+accent M15.5 4.5 C16.4 3.4 17.6 5.2 18.75 4
+s2 line+accent+hidden M15.5 2.5 C16.4 1.4 17.6 3.2 18.75 2
+> s1 y 0:0 280:-1.8:o 281:1.6:h 640:0:o
+> s1 o 0:1 160:1 270:0:l 300:0 440:1:l
+
+@warehouse Warehouse | storage inventory stock logistics
+: The shutter rolls up on the stock.
+b body M2.75 21 V9.5~1.6 L12 3.25~1.2 L21.25 9.5~1.6 V21 Z
+f detail M7 21 V12.5 H17 V21
+a detail+accent M7 15.25 H17
+c detail+accent M7 18 H17
+> a y 0:0 260:-2:io 460:-2 740:0:io
+> c y 0:0 260:-3.6:io 460:-3.6 740:0:io
+
+@hard-hat Construction | hard hat safety worker builder
+: The hat is tapped down into place.
+h body+accent M4.5 16 V14.5 C4.5 10 7.8 6.5 12 6.5 C16.2 6.5 19.5 10 19.5 14.5 V16 Z
+r detail+accent M9.5 11.5 V7
+r2 detail+accent M14.5 11.5 V7
+b line M2.5 18.5 H21.5
+> h,r,r2 y 0:0 160:-2:o 300:0.6:i 420:0:s
+> b sx@12,18.5 0:1 290:1 360:1.05:o 520:1:s
+
+@certificate Certificate | diploma award qualification achievement
+: The seal is pressed on and its ribbons fall.
+p body M9.5 17 H5~2.75 H2.75~2.75 V3.75~2.75 H21.25~2.75 V13
+l1 detail M6.5 8 H14.5
+l2 detail M6.5 12 H10.5
+s body+halo+accent O 15.75 14.5 3.5
+r line+accent M13.75 17.75 V21.75~0.4 L15.75 20.5~0.4 L17.75 21.75~0.4 V17.75
+> s s@15.75,14.5 0:1 120:1.3:s 260:0.92:i 420:1:s
+> r sy@15.75,17.75 0:1 120:0:i 260:0 500:1:b
+
+
+@diamond Premium | diamond gem jewel value luxury
+: A facet flashes.
+d body M7 3.75~0.9 H17~0.9 L21.75 9.5~0.9 L12 20.75~0.8 L2.25 9.5~0.9 Z
+g detail M2.6 9.5 H21.4
+f detail+accent M12 20.25 L8.25 9.5~0.3 L12 4 L15.75 9.5~0.3 Z
+> f sx@12,12 0:1 260:0.45:io 560:1.05:o 720:1:s
+
+@piggy-bank Savings | piggy bank money save deposit
+: The coin drops in.
+b body M4.5 13.5 C4.5 10 7.8 7.5 12 7.5 C13 7.5 13.9 7.6 14.8 7.9 L18 6.25~0.8 L17.8 9.6 C18.6 10.2 19.2 10.9 19.6 11.75 H21.5~0.9 V15.75~0.9 H19.4 C18.8 16.6 18 17.3 17 17.9 V20.5~0.9 H14~0.9 V18.8 C12.7 19 11.3 19 10 18.8 V20.5~0.9 H7~0.9 V17.8 C5.4 16.7 4.5 15.2 4.5 13.5 Z
+e pip O 16 12 0.9
+s detail M9.5 10.75 H13
+c dot+accent O 11.25 3.75 1.6
+t line M4.6 12.5 C3 12.6 2 11.6 2.25 10
+> c y 0:0 140:-1:o 360:5:i 361:0:h 640:0
+> c o 0:1 300:1 360:0:l 420:0 600:1:l
+> b,e,s,t y 0:0 350:0 430:0.7:o 620:0:s
+
+@exchange Currency Exchange | swap forex convert money
+: The two coins trade places.
+a body+accent O 8 8 5
+b body+halo O 16 16 5
+l line M16.5 3.5 H18.5~2 H20.5~2 V7.5
+m line M7.5 20.5 H5.5~2 H3.5~2 V16.5
+> a x 0:0 360:8:io 361:0:h 640:0
+> a y 0:0 360:8:io 361:0:h 640:0
+> b x 0:0 360:-8:io 361:0:h 640:0
+> b y 0:0 360:-8:io 361:0:h 640:0
+
+@barcode Barcode | scan product sku retail
+: The laser passes over the bars.
+a line M4 5 V19
+b line M7.25 5 V19
+c line M11 5 V19
+d line M14 5 V19
+e line M17 5 V19
+f line M20.5 5 V19
+s line+accent+halo+hidden M2 12 H22.25
+> s y 0:-6 360:6:io 720:-6:io
+> s o 0:0 70:1:l 650:1 720:0:l
+
+@trending-down Decline | trend decrease loss down arrow
+: The line slides, rallies, and gives way.
+l line+accent M2.75 7 L8.75 13~0.8 L12.75 9~0.8 L21 17.25
+t line+accent M15 17.5 H21.25~0.8 V11.25
+> l trim 0:0 460:1:i
+> t y 0:-1.5 420:-1.5 580:0:i
+> t x 0:-1.5 420:-1.5 580:0:i
+> t o 0:0 420:0 490:1:l
+
+@area-chart Area Chart | analytics volume trend data
+: The area fills up behind the line.
+x line M3.5 3.5 V20.5~2 H20.5
+a body+accent M7 16.5 V12.5~0.4 L10.5 8.5~0.8 L14 11~0.8 L19.5 6~0.4 V16.5 Z
+> a sy@13,16.5 0:0 460:1.05:o 640:1:s
+
+@pulse Activity | pulse monitor health status live
+: One beat runs along the line.
+f body R 2.75 3.5 18.5 17 3.5
+p detail+accent M5.75 12.5 H8.5~0.4 L10.5 7.75~0.4 L13.5 16.5~0.4 L15.25 12.5~0.4 H18.25
+> p trim 0:1 40:0:h 520:1:io
+> p y 0:0 520:0
+
+@ballot Vote | ballot election poll decision
+: The paper drops into the box.
+p body+accent M7.5 12.5 V3~1.4 H16.5~1.4 V12.5
+t detail+accent M10 7.5 L11.5 9~0.4 L14.25 6
+b body+halo M5 12.5 H19~1 L21 16.5~0.8 V21~2 H3~2 V16.5~0.8 Z
+s detail M8 15.75 H16
+> p,t y 0:0 180:-1:o 460:5:i 461:-3:h 760:0:o
+> p,t o 0:1 380:1 455:0:l 480:0 640:1:l
+
+@meeting Meeting | conference room table discuss team
+: Everyone leans in.
+t body R 7.5 8.5 9 7 2.5
+a dot+accent O 12 4.5 1.8
+b dot+accent O 12 19.5 1.8
+c dot+accent O 3.75 12 1.8
+d dot+accent O 20.25 12 1.8
+> a y 0:0 200:0.9:io 440:0.9 680:0:io
+> b y 0:0 260:-0.9:io 440:-0.9 680:0:io
+> c x 0:0 140:0.9:io 440:0.9 680:0:io
+> d x 0:0 320:-0.9:io 440:-0.9 680:0:io
+
+@whiteboard Whiteboard | brainstorm board plan workshop
+: An idea is sketched on the board.
+b body R 2.75 3.5 18.5 13 2.4
+l line M8 16.5 L6.5 21 M16 16.5 L17.5 21
+s detail+accent M6.75 12 C8.5 7 10 7 10.75 10 C11.5 13 13 13 14 10 L17.25 7.5
+> s trim 0:0 300:0.5:p 400:0.5 720:1:p
+
+@user-remove Remove User | delete member team minus
+: The minus takes the place away.
+h body O 9.5 7.75 4.25
+b body M2.5 20.25 C2.5 17 5.4 15 9.5 15 C13.6 15 16.5 17 16.5 20.25 C16.5 20.75 16.2 21 15.75 21 H3.25 C2.8 21 2.5 20.75 2.5 20.25 Z
+m line+accent M16 9 H22
+> m sx@22,9 0:1 160:0:i 200:0 480:1:o
+> h,b x 0:0 200:-0.8:s 480:0:s
+
+@user-search Find People | recruit candidate search person hr
+: The lens passes over and stops on someone.
+h body O 9.5 7.5 4
+b line M2.5 20.5 C2.5 17 5.4 14.75 9.5 14.75 C10.3 14.75 11 14.8 11.75 15
+l body+halo+accent O 16.5 16.5 3.25
+s line+accent M18.9 18.9 L21.5 21.5
+> l,s x 0:0 240:-6:io 420:-6 760:0:b
+> l,s y 0:0 240:-8:io 420:-8 760:0:b
+
+@user-settings Account Settings | profile preferences admin role
+: The small gear turns beside the person.
+h body O 9.5 7.5 4
+b line M2.5 20.5 C2.5 17 5.4 14.75 9.5 14.75 C10 14.75 10.6 14.8 11 14.9
+g body+accent J 17 16.75 4.75 3.5 8 0.5
+c pip O 17 16.75 1.1
+> g rot!@17,16.75 0:0 100:-12:s 420:90:b
+
+@subscription Subscription | recurring renew billing plan
+: The cycle comes round and the payment lands.
+a line G 12 12 9 92 420
+t line M20.75 3 V7.75~0.6 H16
+c line+accent M14.5 9.75 C14 8.8 13.2 8.25 12.1 8.25 C10.7 8.25 9.7 9 9.7 10.1 C9.7 12.6 14.7 11.4 14.7 13.9 C14.7 15 13.6 15.75 12.2 15.75 C11 15.75 10.1 15.2 9.7 14.25
+v1 line+accent M12.2 6.75 V8.25
+v2 line+accent M12.2 15.75 V17.25
+> a,t rot!@12,12 0:0 560:360:io 720:360
+> c trim 0:0 280:0 640:1:p
+> v1,v2 o 0:0 560:0 680:1:l
+
+@refund Refund | money back return reverse payment
+: The coin rolls back the way it came.
+a line+accent M4 8.5 H15 C18.3 8.5 20.75 10.9 20.75 14 C20.75 17.1 18.3 19.5 15 19.5 H12
+t line+accent M8.25 4.25 L4 8.5~0.7 L8.25 12.75
+c body O 6.5 18 3.25
+> t x 0:0 160:1.6:s 360:-0.6:o 560:0:s
+> a trim0 0:0 160:0.12:s 360:0:o
+> c x 0:0 160:2:s 480:0:o
+
+@pen-sign E-Signature | digital sign document approve
+: The pen signs along the line.
+l line M3 20.75 H21
+s line+accent M4 16 C5.6 11.6 7.4 11.6 7.4 14 C7.4 16.6 9 16.4 10 15
+p body M18.4 3.4~1.2 L21 6~1.2 L14.6 12.4~0.6 L11.4 13.4~0.6 L12.2 10~0.6 Z
+> s trim 0:0 480:1:p
+> p x 0:-6.5 480:0:p
+> p y 0:2 160:0:s 320:2:s 480:0:s
+> p o 0:0 60:1:l
+
+@network-org Network | connections contacts community graph
+: One contact introduces the rest.
+c body+accent O 12 12 3
+a body O 5 5 2
+b body O 19 5 2
+d body O 5 19 2
+e body O 19 19 2
+l1 line+accent M9.9 9.9 L6.4 6.4
+l2 line+accent M14.1 9.9 L17.6 6.4
+l3 line+accent M9.9 14.1 L6.4 17.6
+l4 line+accent M14.1 14.1 L17.6 17.6
+> c s@12,12 0:1 100:0.8:s 280:1.1:o 460:1:s
+> l1 trim 0:0 120:0 320:1:o
+> l2 trim 0:0 200:0 400:1:o
+> l4 trim 0:0 280:0 480:1:o
+> l3 trim 0:0 360:0 560:1:o

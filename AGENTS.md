@@ -1,6 +1,6 @@
 # Omni Icons: guide for coding agents
 
-344 parametric, animated icons (385 glyphs, 36 morph sets). One source, two renderers that draw the same thing: `web/` for browsers, `Sources/OmniIcons` for Apple platforms.
+661 parametric, animated icons (706 glyphs, 40 morph sets) in 19 categories. One source, two renderers that draw the same thing: `web/` for browsers, `Sources/OmniIcons` for Apple platforms.
 
 ## Find an icon
 

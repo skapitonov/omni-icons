@@ -239,3 +239,76 @@ arrow body+accent M12 4.5~1.6 L19.5 14~1.6 H4.5~1.6 Z
 tray line M4.75 18.75 H19.25
 > tray y 0:0 120:-1.6:o 460:0:s
 > arrow y 0:0 90:0 260:-2.6:o 480:0:i 560:-0.6:o 660:0:i
+
+@podcast Podcast | show episode audio broadcast talk
+: The voice carries out from the mic in rings.
+m body+accent O 12 11 2.4
+b body+accent M10 15.75 H14 L13.25 21.25~1 H10.75~1 Z
+r1 line G 12 11 5.75 226 494
+r2 line G 12 11 9 214 506
+> r1 o 0:1 80:0.1:l 240:0.1 380:1:l
+> r2 o 0:1 80:0.1:l 360:0.1 520:1:l
+> m s@12,11 0:1 150:1.18:o 420:1:s
+
+@screen-record Screen Recording | capture video record display
+: The recording dot blinks over the screen.
+s body R 2.5 4 19 13 3.25
+f line M8 20.5 H16
+d pip+accent O 12 10.5 2.6
+> d o 0:1 160:0.15:h 380:1:h 620:0.15:h 840:1:h 1000:1
+
+@screenshot Screenshot | capture snip screen image
+: The corners frame the shot and it flashes.
+tl line+accent M3 8 V5.5~2.5 V3~2.5 H8
+tr line+accent M16 3 H21~2.5 V8
+bl line+accent M3 16 V21~2.5 H8
+br line+accent M21 16 V21~2.5 H16
+c body O 12 12 4
+> tl,tr,bl,br s@12,12 0:1 200:0.86:i 460:1.03:o 620:1:s
+> c fill 0:0 200:0 240:1:h 520:0:s
+> c s@12,12 0:1 200:0.9:s 460:1:o
+
+@playback-speed Playback Speed | fast slow rate 2x video
+: The dial is turned up a notch.
+g line G 12 12.5 9 -130 130
+p body+accent M10.25 9~0.9 L15.75 12.5~0.9 L10.25 16~0.9 Z
+t line+accent M12 3.5 V5.5
+> t rot@12,12.5 0:0 300:75:io 520:75 820:0:io
+> p x 0:0 300:0.8:io 520:0.8 820:0:io
+
+@sleep-timer Sleep Timer | stop later bedtime countdown
+: The hand counts down and the moon rises.
+c line G 11 13 8.25 60 330
+h line+accent M11 8.75 V13~0.4 L14 14.75
+m body+accent M21.25 6.2 C20.6 8 18.9 9.25 17 9 C15 8.8 13.5 7.1 13.5 5.1 C13.5 3.8 14.1 2.7 15 2 C15 4.6 17.6 7 21.25 6.2 Z
+> h rot!@11,13 0:0 760:-360:s
+> m y 0:0 300:1:s 760:0:o
+
+@soundbar Soundbar | speaker home theater audio
+: The sound spreads out along the bar.
+b body R 2.25 14 19.5 5.5 2.4
+d1 pip+accent O 6.5 16.75 0.9
+d2 pip+accent O 12 16.75 0.9
+d3 pip+accent O 17.5 16.75 0.9
+w1 line+accent G 12 13 3.5 -50 50
+w2 line+accent G 12 13 7 -52 52
+> w1 s@12,13 0:1 80:0.5:h 340:1:o
+> w2 s@12,13 0:1 80:0.6:h 200:0.6 520:1:o
+> w1 o 0:1 80:0:l 260:1:l
+> w2 o 0:1 80:0:l 200:0 420:1:l
+
+@chapters Chapters | bookmark sections video markers
+: Playback jumps from chapter to chapter.
+b body R 2.25 8.5 19.5 7 3.2
+t1 detail M8.75 8.5 V15.5
+t2 detail M15.25 8.5 V15.5
+k pip+accent O 5.6 12 1.5
+> k x 0:0 220:6.4:io 380:6.4 600:12.8:io 740:12.8 1080:0:io
+
+@loop-section Loop A–B | repeat section practice range
+: The marker runs from A to B and starts again.
+l line M4 6 V18
+r line M20 6 V18
+t line+thin M4 12 H20
+k dot+accent O 6.75 12 1.9
+> k x 0:0 420:10.5:io 421:0:h 860:10.5:io 861:0:h 960:0

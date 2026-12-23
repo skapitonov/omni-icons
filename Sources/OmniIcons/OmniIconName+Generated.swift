@@ -51,6 +51,22 @@ public extension OmniIconName {
     static let equalizer = OmniIconName("equalizer")
     /// Eject
     static let eject = OmniIconName("eject")
+    /// Podcast
+    static let podcast = OmniIconName("podcast")
+    /// Screen Recording
+    static let screenRecord = OmniIconName("screen-record")
+    /// Screenshot
+    static let screenshot = OmniIconName("screenshot")
+    /// Playback Speed
+    static let playbackSpeed = OmniIconName("playback-speed")
+    /// Sleep Timer
+    static let sleepTimer = OmniIconName("sleep-timer")
+    /// Soundbar
+    static let soundbar = OmniIconName("soundbar")
+    /// Chapters
+    static let chapters = OmniIconName("chapters")
+    /// Loop A–B
+    static let loopSection = OmniIconName("loop-section")
     /// Note
     static let musicNote = OmniIconName("music-note")
     /// Notes
@@ -99,6 +115,22 @@ public extension OmniIconName {
     static let lyrics = OmniIconName("lyrics")
     /// Karaoke
     static let karaoke = OmniIconName("karaoke")
+    /// Treble Clef
+    static let trebleClef = OmniIconName("treble-clef")
+    /// Sheet Music
+    static let sheetMusic = OmniIconName("sheet-music")
+    /// Maracas
+    static let maracas = OmniIconName("maracas")
+    /// Accordion
+    static let accordion = OmniIconName("accordion")
+    /// Xylophone
+    static let xylophone = OmniIconName("xylophone")
+    /// Audio Jack
+    static let audioJack = OmniIconName("audio-jack")
+    /// Mixer
+    static let mixer = OmniIconName("mixer")
+    /// Sampler
+    static let sampler = OmniIconName("sampler")
     /// Clapperboard
     static let clapperboard = OmniIconName("clapperboard")
     /// Film Reel
@@ -147,6 +179,20 @@ public extension OmniIconName {
     static let aspectRatio = OmniIconName("aspect-ratio")
     /// Slow Motion
     static let slowMotion = OmniIconName("slow-motion")
+    /// Horror
+    static let ghost = OmniIconName("ghost")
+    /// Sci-Fi
+    static let ufo = OmniIconName("ufo")
+    /// Fantasy
+    static let sword = OmniIconName("sword")
+    /// Romance
+    static let romance = OmniIconName("romance")
+    /// Video Tape
+    static let vhs = OmniIconName("vhs")
+    /// Boom Mic
+    static let boomMic = OmniIconName("boom-mic")
+    /// Visual Effects
+    static let vfx = OmniIconName("vfx")
     /// Stage
     static let stage = OmniIconName("stage")
     /// Spotlight
@@ -185,6 +231,16 @@ public extension OmniIconName {
     static let encore = OmniIconName("encore")
     /// Photo Booth
     static let photoBooth = OmniIconName("photo-booth")
+    /// Fog Machine
+    static let fogMachine = OmniIconName("fog-machine")
+    /// Foam Finger
+    static let foamFinger = OmniIconName("foam-finger")
+    /// Merch
+    static let merch = OmniIconName("merch")
+    /// Ticket Check
+    static let ticketScan = OmniIconName("ticket-scan")
+    /// Soundcheck
+    static let soundcheck = OmniIconName("soundcheck")
     /// Pen Tool
     static let penTool = OmniIconName("pen-tool")
     /// Pencil
@@ -263,6 +319,58 @@ public extension OmniIconName {
     static let image = OmniIconName("image")
     /// Swatches
     static let colorSwatches = OmniIconName("color-swatches")
+    /// Align Right
+    static let alignRight = OmniIconName("align-right")
+    /// Align Top
+    static let alignTop = OmniIconName("align-top")
+    /// Align Bottom
+    static let alignBottom = OmniIconName("align-bottom")
+    /// Align Middle
+    static let alignMiddle = OmniIconName("align-middle")
+    /// Group
+    static let group = OmniIconName("group")
+    /// Ungroup
+    static let ungroup = OmniIconName("ungroup")
+    /// Union
+    static let union = OmniIconName("union")
+    /// Subtract
+    static let subtract = OmniIconName("subtract")
+    /// Bold
+    static let bold = OmniIconName("bold")
+    /// Italic
+    static let italic = OmniIconName("italic")
+    /// Underline
+    static let underline = OmniIconName("underline")
+    /// Strikethrough
+    static let strikethrough = OmniIconName("strikethrough")
+    /// Bulleted List
+    static let listBullet = OmniIconName("list-bullet")
+    /// Numbered List
+    static let listNumbered = OmniIconName("list-numbered")
+    /// Quote
+    static let quote = OmniIconName("quote")
+    /// Heading
+    static let heading = OmniIconName("heading")
+    /// Paragraph
+    static let paragraph = OmniIconName("paragraph")
+    /// Line Height
+    static let lineHeight = OmniIconName("line-height")
+    /// Letter Spacing
+    static let letterSpacing = OmniIconName("letter-spacing")
+    /// Highlighter
+    static let highlighter = OmniIconName("highlighter")
+    /// Spray Paint
+    static let spray = OmniIconName("spray")
+    /// Sticky Note
+    static let stickyNote = OmniIconName("sticky-note")
+    /// Rotate
+    static let rotateObject = OmniIconName("rotate-object")
+    /// Scale
+    static let scaleObject = OmniIconName("scale-object")
+    /// Skew
+    static let skew = OmniIconName("skew")
+    /// Variants
+    static let componentSet = OmniIconName("component-set")
     /// Keyframe
     static let keyframe = OmniIconName("keyframe")
     /// Add Keyframe
@@ -313,6 +421,32 @@ public extension OmniIconName {
     static let graphEditor = OmniIconName("graph-editor")
     /// Motion File
     static let lottieFile = OmniIconName("lottie-file")
+    /// Stagger
+    static let stagger = OmniIconName("stagger")
+    /// Fade
+    static let fade = OmniIconName("fade")
+    /// Ripple
+    static let ripple = OmniIconName("ripple")
+    /// Delay
+    static let delay = OmniIconName("delay")
+    /// Motion Blur
+    static let motionBlur = OmniIconName("motion-blur")
+    /// Cone
+    static let cone = OmniIconName("cone")
+    /// Cylinder
+    static let cylinder = OmniIconName("cylinder")
+    /// Pyramid
+    static let pyramid = OmniIconName("pyramid")
+    /// Torus
+    static let torus = OmniIconName("torus")
+    /// Mesh
+    static let mesh = OmniIconName("mesh")
+    /// 3D Axis
+    static let axis3d = OmniIconName("axis-3d")
+    /// Light
+    static let lightSource = OmniIconName("light-source")
+    /// Camera Orbit
+    static let cameraOrbit = OmniIconName("camera-orbit")
     /// AI
     static let sparkles = OmniIconName("sparkles")
     /// Brain
@@ -363,6 +497,30 @@ public extension OmniIconName {
     static let vision = OmniIconName("vision")
     /// Multimodal
     static let multimodal = OmniIconName("multimodal")
+    /// AI Code
+    static let aiCode = OmniIconName("ai-code")
+    /// AI Search
+    static let aiSearch = OmniIconName("ai-search")
+    /// AI Video
+    static let aiVideo = OmniIconName("ai-video")
+    /// AI Music
+    static let aiMusic = OmniIconName("ai-music")
+    /// Summarize
+    static let summarize = OmniIconName("summarize")
+    /// Reasoning
+    static let reasoning = OmniIconName("reasoning")
+    /// Classify
+    static let classify = OmniIconName("classify")
+    /// Benchmark
+    static let benchmark = OmniIconName("benchmark")
+    /// Human Feedback
+    static let feedbackAi = OmniIconName("feedback-ai")
+    /// Vector Database
+    static let vectorDatabase = OmniIconName("vector-database")
+    /// Inference
+    static let inference = OmniIconName("inference")
+    /// Uncertain
+    static let hallucination = OmniIconName("hallucination")
     /// Menu / Close
     static let menuClose = OmniIconName("menu-close")
     /// Plus / Minus
@@ -479,6 +637,56 @@ public extension OmniIconName {
     static let attach = OmniIconName("attach")
     /// Idea Off / On
     static let bulb = OmniIconName("bulb")
+    /// Dismiss
+    static let closeCircle = OmniIconName("close-circle")
+    /// Verified
+    static let verified = OmniIconName("verified")
+    /// Crown
+    static let crown = OmniIconName("crown")
+    /// Dashboard
+    static let dashboard = OmniIconName("dashboard")
+    /// Table
+    static let table = OmniIconName("table")
+    /// Columns
+    static let columns = OmniIconName("columns")
+    /// Tabs
+    static let tabs = OmniIconName("tabs")
+    /// Window
+    static let browserWindow = OmniIconName("browser-window")
+    /// Clipboard
+    static let clipboard = OmniIconName("clipboard")
+    /// History
+    static let history = OmniIconName("history")
+    /// Timer
+    static let timer = OmniIconName("timer")
+    /// Block
+    static let block = OmniIconName("block")
+    /// Password
+    static let password = OmniIconName("password")
+    /// Private
+    static let incognito = OmniIconName("incognito")
+    /// Passkey
+    static let passkey = OmniIconName("passkey")
+    /// Drag Handle
+    static let dragHandle = OmniIconName("drag-handle")
+    /// Select All
+    static let selectAll = OmniIconName("select-all")
+    /// Swap
+    static let swap = OmniIconName("swap")
+    /// Split View
+    static let splitView = OmniIconName("split-view")
+    /// Accordion Open / Closed
+    static let expandRow = OmniIconName("expand-row")
+    /// Add / Added
+    static let addCircle = OmniIconName("add-circle")
+    /// Pin / Unpin
+    static let pinState = OmniIconName("pin-state")
+    /// Half Star
+    static let ratingHalf = OmniIconName("rating-half")
+    /// Add Bookmark
+    static let bookmarkAdd = OmniIconName("bookmark-add")
+    /// Brightness
+    static let brightness = OmniIconName("brightness")
     /// Briefcase
     static let briefcase = OmniIconName("briefcase")
     /// Office
@@ -567,6 +775,54 @@ public extension OmniIconName {
     static let discount = OmniIconName("discount")
     /// Integration
     static let integration = OmniIconName("integration")
+    /// Booked
+    static let calendarCheck = OmniIconName("calendar-check")
+    /// Add Event
+    static let calendarAdd = OmniIconName("calendar-add")
+    /// Store
+    static let store = OmniIconName("store")
+    /// Factory
+    static let factory = OmniIconName("factory")
+    /// Warehouse
+    static let warehouse = OmniIconName("warehouse")
+    /// Construction
+    static let hardHat = OmniIconName("hard-hat")
+    /// Certificate
+    static let certificate = OmniIconName("certificate")
+    /// Premium
+    static let diamond = OmniIconName("diamond")
+    /// Savings
+    static let piggyBank = OmniIconName("piggy-bank")
+    /// Currency Exchange
+    static let exchange = OmniIconName("exchange")
+    /// Barcode
+    static let barcode = OmniIconName("barcode")
+    /// Decline
+    static let trendingDown = OmniIconName("trending-down")
+    /// Area Chart
+    static let areaChart = OmniIconName("area-chart")
+    /// Activity
+    static let pulse = OmniIconName("pulse")
+    /// Vote
+    static let ballot = OmniIconName("ballot")
+    /// Meeting
+    static let meeting = OmniIconName("meeting")
+    /// Whiteboard
+    static let whiteboard = OmniIconName("whiteboard")
+    /// Remove User
+    static let userRemove = OmniIconName("user-remove")
+    /// Find People
+    static let userSearch = OmniIconName("user-search")
+    /// Account Settings
+    static let userSettings = OmniIconName("user-settings")
+    /// Subscription
+    static let subscription = OmniIconName("subscription")
+    /// Refund
+    static let refund = OmniIconName("refund")
+    /// E-Signature
+    static let penSign = OmniIconName("pen-sign")
+    /// Network
+    static let networkOrg = OmniIconName("network-org")
     /// Chat
     static let chat = OmniIconName("chat")
     /// Typing
@@ -597,6 +853,34 @@ public extension OmniIconName {
     static let thumbsUp = OmniIconName("thumbs-up")
     /// News
     static let news = OmniIconName("news")
+    /// Incoming Call
+    static let callIncoming = OmniIconName("call-incoming")
+    /// Outgoing Call
+    static let callOutgoing = OmniIconName("call-outgoing")
+    /// Voicemail
+    static let voicemail = OmniIconName("voicemail")
+    /// Sad
+    static let sad = OmniIconName("sad")
+    /// Laugh
+    static let laugh = OmniIconName("laugh")
+    /// Wink
+    static let wink = OmniIconName("wink")
+    /// Wave
+    static let waveHand = OmniIconName("wave-hand")
+    /// Love Message
+    static let heartMessage = OmniIconName("heart-message")
+    /// Poll
+    static let poll = OmniIconName("poll")
+    /// Mailbox
+    static let mailbox = OmniIconName("mailbox")
+    /// Contacts
+    static let contactBook = OmniIconName("contact-book")
+    /// Add Comment
+    static let commentAdd = OmniIconName("comment-add")
+    /// Resolve
+    static let commentResolve = OmniIconName("comment-resolve")
+    /// Language
+    static let language = OmniIconName("language")
     /// Terminal
     static let terminal = OmniIconName("terminal")
     /// Code
@@ -639,6 +923,276 @@ public extension OmniIconName {
     static let qrCode = OmniIconName("qr-code")
     /// Function
     static let function = OmniIconName("function")
+    /// Fork
+    static let gitFork = OmniIconName("git-fork")
+    /// Source File
+    static let codeFile = OmniIconName("code-file")
+    /// Repository
+    static let folderCode = OmniIconName("folder-code")
+    /// Tests Passed
+    static let testPass = OmniIconName("test-pass")
+    /// Deploy
+    static let deploy = OmniIconName("deploy")
+    /// Load Balancer
+    static let loadBalancer = OmniIconName("load-balancer")
+    /// Cache
+    static let cache = OmniIconName("cache")
+    /// Firewall
+    static let firewall = OmniIconName("firewall")
+    /// Scheduled Job
+    static let cron = OmniIconName("cron")
+    /// Variable
+    static let variable = OmniIconName("variable")
+    /// Logs
+    static let log = OmniIconName("log")
+    /// Bug Fixed
+    static let bugFix = OmniIconName("bug-fix")
+    /// Coffee
+    static let coffee = OmniIconName("coffee")
+    /// Restaurant
+    static let utensils = OmniIconName("utensils")
+    /// Pizza
+    static let pizza = OmniIconName("pizza")
+    /// Burger
+    static let burger = OmniIconName("burger")
+    /// Fries
+    static let fries = OmniIconName("fries")
+    /// Ice Cream
+    static let iceCream = OmniIconName("ice-cream")
+    /// Cake
+    static let cake = OmniIconName("cake")
+    /// Donut
+    static let donut = OmniIconName("donut")
+    /// Cookie
+    static let cookie = OmniIconName("cookie")
+    /// Candy
+    static let candy = OmniIconName("candy")
+    /// Apple
+    static let apple = OmniIconName("apple")
+    /// Cherries
+    static let cherry = OmniIconName("cherry")
+    /// Citrus
+    static let lemon = OmniIconName("lemon")
+    /// Carrot
+    static let carrot = OmniIconName("carrot")
+    /// Egg
+    static let egg = OmniIconName("egg")
+    /// Bread
+    static let bread = OmniIconName("bread")
+    /// Sushi
+    static let sushi = OmniIconName("sushi")
+    /// Noodles
+    static let noodles = OmniIconName("noodles")
+    /// Wine
+    static let wine = OmniIconName("wine")
+    /// Beer
+    static let beer = OmniIconName("beer")
+    /// Cocktail
+    static let cocktail = OmniIconName("cocktail")
+    /// Tea
+    static let tea = OmniIconName("tea")
+    /// Water Bottle
+    static let bottle = OmniIconName("bottle")
+    /// Chef
+    static let chefHat = OmniIconName("chef-hat")
+    /// Frying Pan
+    static let fryingPan = OmniIconName("frying-pan")
+    /// Cooking Pot
+    static let pot = OmniIconName("pot")
+    /// Seasoning
+    static let salt = OmniIconName("salt")
+    /// Heart Rate
+    static let heartRate = OmniIconName("heart-rate")
+    /// Healthcare
+    static let medical = OmniIconName("medical")
+    /// Stethoscope
+    static let stethoscope = OmniIconName("stethoscope")
+    /// Pill
+    static let pill = OmniIconName("pill")
+    /// Syringe
+    static let syringe = OmniIconName("syringe")
+    /// Bandage
+    static let bandage = OmniIconName("bandage")
+    /// Fever
+    static let thermometerMedical = OmniIconName("thermometer-medical")
+    /// DNA
+    static let dna = OmniIconName("dna")
+    /// Dental
+    static let tooth = OmniIconName("tooth")
+    /// Hospital
+    static let hospital = OmniIconName("hospital")
+    /// Ambulance
+    static let ambulance = OmniIconName("ambulance")
+    /// First Aid
+    static let firstAid = OmniIconName("first-aid")
+    /// Microscope
+    static let microscope = OmniIconName("microscope")
+    /// Virus
+    static let virus = OmniIconName("virus")
+    /// Accessible
+    static let wheelchair = OmniIconName("wheelchair")
+    /// Mindfulness
+    static let meditation = OmniIconName("meditation")
+    /// Sleep
+    static let sleep = OmniIconName("sleep")
+    /// Weight
+    static let weightScale = OmniIconName("weight-scale")
+    /// Lungs
+    static let lungs = OmniIconName("lungs")
+    /// Fitness
+    static let dumbbell = OmniIconName("dumbbell")
+    /// Football
+    static let soccer = OmniIconName("soccer")
+    /// Basketball
+    static let basketball = OmniIconName("basketball")
+    /// Tennis
+    static let tennis = OmniIconName("tennis")
+    /// Baseball
+    static let baseball = OmniIconName("baseball")
+    /// American Football
+    static let americanFootball = OmniIconName("american-football")
+    /// Golf
+    static let golf = OmniIconName("golf")
+    /// Bowling
+    static let bowling = OmniIconName("bowling")
+    /// Medal
+    static let medal = OmniIconName("medal")
+    /// Whistle
+    static let whistle = OmniIconName("whistle")
+    /// Skateboard
+    static let skateboard = OmniIconName("skateboard")
+    /// Bicycle
+    static let bicycle = OmniIconName("bicycle")
+    /// Running
+    static let running = OmniIconName("running")
+    /// Swimming
+    static let swimming = OmniIconName("swimming")
+    /// Podium
+    static let podium = OmniIconName("podium")
+    /// Chess
+    static let chess = OmniIconName("chess")
+    /// Boxing
+    static let boxing = OmniIconName("boxing")
+    /// Climbing
+    static let climbing = OmniIconName("climbing")
+    /// Rain
+    static let rain = OmniIconName("rain")
+    /// Snow
+    static let snow = OmniIconName("snow")
+    /// Partly Cloudy
+    static let partlyCloudy = OmniIconName("partly-cloudy")
+    /// Wind
+    static let wind = OmniIconName("wind")
+    /// Thunderstorm
+    static let thunderstorm = OmniIconName("thunderstorm")
+    /// Fog
+    static let fog = OmniIconName("fog")
+    /// Tornado
+    static let tornado = OmniIconName("tornado")
+    /// Rainbow
+    static let rainbow = OmniIconName("rainbow")
+    /// Sunrise
+    static let sunrise = OmniIconName("sunrise")
+    /// Sunset
+    static let sunset = OmniIconName("sunset")
+    /// Clear Night
+    static let nightSky = OmniIconName("night-sky")
+    /// Humidity
+    static let humidity = OmniIconName("humidity")
+    /// Heat
+    static let hotWeather = OmniIconName("hot-weather")
+    /// Snowman
+    static let snowman = OmniIconName("snowman")
+    /// UV Index
+    static let uvIndex = OmniIconName("uv-index")
+    /// Leaf
+    static let leaf = OmniIconName("leaf")
+    /// Hot
+    static let flame = OmniIconName("flame")
+    /// Tree
+    static let tree = OmniIconName("tree")
+    /// Pine
+    static let pineTree = OmniIconName("pine-tree")
+    /// Flower
+    static let flower = OmniIconName("flower")
+    /// Seedling
+    static let seedling = OmniIconName("seedling")
+    /// Cactus
+    static let cactus = OmniIconName("cactus")
+    /// Mushroom
+    static let mushroom = OmniIconName("mushroom")
+    /// Clover
+    static let clover = OmniIconName("clover")
+    /// Mountains
+    static let mountain = OmniIconName("mountain")
+    /// Waves
+    static let ocean = OmniIconName("ocean")
+    /// Paw
+    static let paw = OmniIconName("paw")
+    /// Cat
+    static let cat = OmniIconName("cat")
+    /// Dog
+    static let dog = OmniIconName("dog")
+    /// Bird
+    static let bird = OmniIconName("bird")
+    /// Fish
+    static let fish = OmniIconName("fish")
+    /// Butterfly
+    static let butterfly = OmniIconName("butterfly")
+    /// Bee
+    static let bee = OmniIconName("bee")
+    /// Rabbit
+    static let rabbit = OmniIconName("rabbit")
+    /// Turtle
+    static let turtle = OmniIconName("turtle")
+    /// Snail
+    static let snail = OmniIconName("snail")
+    /// Shell
+    static let shell = OmniIconName("shell")
+    /// Recycle
+    static let recycle = OmniIconName("recycle")
+    /// Laptop
+    static let laptop = OmniIconName("laptop")
+    /// Desktop
+    static let desktop = OmniIconName("desktop")
+    /// Smartphone
+    static let phoneDevice = OmniIconName("phone-device")
+    /// Tablet
+    static let tablet = OmniIconName("tablet")
+    /// Watch
+    static let smartwatch = OmniIconName("smartwatch")
+    /// VR Headset
+    static let vrHeadset = OmniIconName("vr-headset")
+    /// Webcam
+    static let webcam = OmniIconName("webcam")
+    /// Router
+    static let router = OmniIconName("router")
+    /// USB Drive
+    static let usb = OmniIconName("usb")
+    /// Memory Card
+    static let sdCard = OmniIconName("sd-card")
+    /// Hard Drive
+    static let hardDrive = OmniIconName("hard-drive")
+    /// Smart Speaker
+    static let smartSpeaker = OmniIconName("smart-speaker")
+    /// Drone
+    static let drone = OmniIconName("drone")
+    /// Graphics Card
+    static let graphicsCard = OmniIconName("graphics-card")
+    /// Calculator
+    static let calculator = OmniIconName("calculator")
+    /// Charger
+    static let charger = OmniIconName("charger")
+    /// Smart TV
+    static let smartTv = OmniIconName("smart-tv")
+    /// Processor
+    static let cpu = OmniIconName("cpu")
+    /// Trackpad
+    static let trackpad = OmniIconName("trackpad")
+    /// Game Console
+    static let gameConsole = OmniIconName("game-console")
+    /// Socket
+    static let socket = OmniIconName("socket")
     /// Location
     static let mapPin = OmniIconName("map-pin")
     /// Map
@@ -653,26 +1207,62 @@ public extension OmniIconName {
     static let train = OmniIconName("train")
     /// Hotel
     static let bed = OmniIconName("bed")
-    /// Coffee
-    static let coffee = OmniIconName("coffee")
-    /// Restaurant
-    static let utensils = OmniIconName("utensils")
+    /// Suitcase
+    static let suitcase = OmniIconName("suitcase")
+    /// Passport
+    static let passport = OmniIconName("passport")
+    /// Boarding Pass
+    static let boardingPass = OmniIconName("boarding-pass")
+    /// Backpack
+    static let backpack = OmniIconName("backpack")
+    /// Tent
+    static let tent = OmniIconName("tent")
+    /// Campfire
+    static let campfire = OmniIconName("campfire")
+    /// Bus
+    static let bus = OmniIconName("bus")
+    /// Scooter
+    static let scooter = OmniIconName("scooter")
+    /// Motorcycle
+    static let motorcycle = OmniIconName("motorcycle")
+    /// Ship
+    static let ship = OmniIconName("ship")
+    /// Sailboat
+    static let sailboat = OmniIconName("sailboat")
+    /// Anchor
+    static let anchor = OmniIconName("anchor")
+    /// Helicopter
+    static let helicopter = OmniIconName("helicopter")
+    /// Hot Air Balloon
+    static let hotAirBalloon = OmniIconName("hot-air-balloon")
+    /// Fuel
+    static let fuel = OmniIconName("fuel")
+    /// Parking
+    static let parking = OmniIconName("parking")
+    /// Traffic Light
+    static let trafficLight = OmniIconName("traffic-light")
+    /// Road
+    static let road = OmniIconName("road")
+    /// Signpost
+    static let signpost = OmniIconName("signpost")
+    /// Route
+    static let route = OmniIconName("route")
+    /// Navigation
+    static let navigation = OmniIconName("navigation")
+    /// Beach
+    static let beach = OmniIconName("beach")
+    /// Room Key
+    static let hotelKey = OmniIconName("hotel-key")
+    /// Elevator
+    static let elevator = OmniIconName("elevator")
+    /// Metro
+    static let subway = OmniIconName("subway")
+    /// EV Charging
+    static let evCharging = OmniIconName("ev-charging")
     /// Camera
     static let camera = OmniIconName("camera")
-    /// Rain
-    static let rain = OmniIconName("rain")
-    /// Snow
-    static let snow = OmniIconName("snow")
     /// Energy
     static let bolt = OmniIconName("bolt")
-    /// Leaf
-    static let leaf = OmniIconName("leaf")
-    /// Hot
-    static let flame = OmniIconName("flame")
-    /// Heart Rate
-    static let heartRate = OmniIconName("heart-rate")
-    /// Fitness
-    static let dumbbell = OmniIconName("dumbbell")
     /// Book / Open Book
     static let bookState = OmniIconName("book-state")
     /// Education
@@ -687,8 +1277,52 @@ public extension OmniIconName {
     static let dice = OmniIconName("dice")
     /// Hourglass
     static let hourglass = OmniIconName("hourglass")
-    /// Healthcare
-    static let medical = OmniIconName("medical")
+    /// Sofa
+    static let sofa = OmniIconName("sofa")
+    /// Lamp
+    static let lamp = OmniIconName("lamp")
+    /// Door Closed / Open
+    static let doorState = OmniIconName("door-state")
+    /// Window
+    static let window = OmniIconName("window")
+    /// Bath
+    static let bathtub = OmniIconName("bathtub")
+    /// Shower
+    static let shower = OmniIconName("shower")
+    /// Restroom
+    static let toilet = OmniIconName("toilet")
+    /// Fridge
+    static let fridge = OmniIconName("fridge")
+    /// Laundry
+    static let washingMachine = OmniIconName("washing-machine")
+    /// Oven
+    static let oven = OmniIconName("oven")
+    /// Fan
+    static let fan = OmniIconName("fan")
+    /// Candle
+    static let candle = OmniIconName("candle")
+    /// Alarm
+    static let alarmClock = OmniIconName("alarm-clock")
+    /// Hammer
+    static let hammer = OmniIconName("hammer")
+    /// Tools
+    static let tools = OmniIconName("tools")
+    /// Paint Roller
+    static let paintRoller = OmniIconName("paint-roller")
+    /// Broom
+    static let broom = OmniIconName("broom")
+    /// House Plant
+    static let pottedPlant = OmniIconName("potted-plant")
+    /// Mirror
+    static let mirror = OmniIconName("mirror")
+    /// Wardrobe
+    static let hanger = OmniIconName("hanger")
+    /// T-Shirt
+    static let shirt = OmniIconName("shirt")
+    /// Glasses
+    static let glasses = OmniIconName("glasses")
+    /// Baby
+    static let baby = OmniIconName("baby")
     /// Play / Pause: play
     static let play = OmniIconName("play")
     /// Play / Pause: pause
@@ -815,6 +1449,18 @@ public extension OmniIconName {
     static let bulbOff = OmniIconName("bulb-off")
     /// Idea Off / On: bulb-on
     static let bulbOn = OmniIconName("bulb-on")
+    /// Accordion Open / Closed: row-collapsed
+    static let rowCollapsed = OmniIconName("row-collapsed")
+    /// Accordion Open / Closed: row-expanded
+    static let rowExpanded = OmniIconName("row-expanded")
+    /// Add / Added: circle-plus
+    static let circlePlus = OmniIconName("circle-plus")
+    /// Add / Added: circle-check
+    static let circleCheck = OmniIconName("circle-check")
+    /// Pin / Unpin: pinned
+    static let pinned = OmniIconName("pinned")
+    /// Pin / Unpin: unpinned
+    static let unpinned = OmniIconName("unpinned")
     /// Add User / Added: user-add
     static let userAdd = OmniIconName("user-add")
     /// Add User / Added: user-added
@@ -843,4 +1489,8 @@ public extension OmniIconName {
     static let book = OmniIconName("book")
     /// Book / Open Book: book-open
     static let bookOpen = OmniIconName("book-open")
+    /// Door Closed / Open: door-closed
+    static let doorClosed = OmniIconName("door-closed")
+    /// Door Closed / Open: door-open
+    static let doorOpen = OmniIconName("door-open")
 }

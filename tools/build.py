@@ -10,7 +10,7 @@ import json, math, re, sys, collections
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 K = 0.5522847498
 
 # Arrival curves: the ease on a keyframe shapes the segment that ends there.

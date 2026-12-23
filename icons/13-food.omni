@@ -1,0 +1,259 @@
+# food | Food & Drink
+
+@coffee Coffee | cup drink break cafe hot
+: Steam rises from the cup in turn.
+c body M3.75 9.5~0.6 H17.25~0.6 V15.5~4.5 V20.5~4.5 H3.75~4.5 Z
+h line M17.25 11.25 H18.5 C20.2 11.25 21.5 12.5 21.5 14.1 C21.5 15.8 20.2 17 18.5 17 H16.9
+s1 line+accent M7.25 6.5 C6.3 5.2 8.2 4.3 7.25 3
+s2 line+accent M10.5 6.5 C9.55 5.2 11.45 4.3 10.5 3
+s3 line+accent M13.75 6.5 C12.8 5.2 14.7 4.3 13.75 3
+> s1 trim 0:0 320:1:o
+> s2 trim 0:0 140:0 460:1:o
+> s3 trim 0:0 280:0 600:1:o
+> s1,s2,s3 y 0:0.8 600:0:o
+
+@utensils Restaurant | food dining fork knife eat
+: Fork and knife are picked up and set down straight.
+f line M5 3 V7.25~3 V10~3 H11~3 V3
+f2 line M8 3 V21
+k body+accent M15.5 14.5 V7 C15.5 4.8 16.9 3 19 3 V14.5 Z
+k2 line+accent M19 14.5 V21
+> f,f2 rot@8,20 0:0 220:-7:io 520:0:b
+> k,k2 rot@18,20 0:0 220:7:io 520:0:b
+
+@pizza Pizza | slice food italian takeaway
+: The cheese stretches off the tip and springs back.
+s body M3.25 7.25 C8.2 3.4 15.8 3.4 20.75 7.25 L12 21~1.2 Z
+c detail M4.8 9.7 C9 6.7 15 6.7 19.2 9.7
+p1 pip O 10 11.5 1.3
+p2 pip O 14.25 12.5 1.3
+d line+accent M12 15.5 V17
+> d sy@12,15.5 0:1 260:2.6:i 420:0.8:o 600:1.2:s 760:1:s
+> p2 y 0:0 260:0.6:i 480:0:o
+
+@burger Burger | hamburger fast food lunch
+: The bun is pressed and the filling squeezes out.
+top body M3.5 10.5 C3.5 6.4 7.2 4 12 4 C16.8 4 20.5 6.4 20.5 10.5 Z
+mid line+accent M3 14 C4.5 12.6 6 15.4 7.5 14 C9 12.6 10.5 15.4 12 14 C13.5 12.6 15 15.4 16.5 14 C18 12.6 19.5 15.4 21 14
+bot body M3.75 17.25 H20.25 V17.75~2.5 V20.25~2.5 H3.75~2.5 V17.75~2.5 Z
+s1 pip O 9 7.6 0.7
+s2 pip O 14.5 7.2 0.7
+> top,s1,s2 y 0:0 180:1.1:io 300:1.1 520:-0.4:o 680:0:s
+> bot y 0:0 180:-0.7:io 300:-0.7 520:0:o
+> mid sx@12,14 0:1 180:1.12:io 300:1.12 520:0.98:o 680:1:s
+
+@fries Fries | chips fast food snack
+: One fry is picked out and dropped back.
+f1 line M8 9.5 V4.5
+f2 line+accent M12 9 V3
+f3 line M16 9.5 V4.5
+box body M5 9.5 C7 11.8 17 11.8 19 9.5 L17.75 21~1.6 H6.25~1.6 Z
+> f2 y 0:0 240:-1.8:o 420:-1.8 560:0.4:i 680:0:s
+> f2 rot@12,9 0:0 240:9:o 420:9 560:0:i
+
+@ice-cream Ice Cream | cone dessert gelato summer
+: The scoop softens into the cone and lifts again.
+sc body+accent M5.25 11.5 C5.25 6.6 8.2 2.75 12 2.75 C15.8 2.75 18.75 6.6 18.75 11.5 Z
+cone body M6 11.5 H18 L12 21.5~1.2 Z
+w1 detail M8.4 15.6 L12.5 11.5
+w2 detail M10.6 19.2 L16.4 13.6
+> sc sy@12,11.5 0:1 260:0.9:s 460:1.03:s 660:1:s
+> sc sx@12,11.5 0:1 260:1.05:s 460:0.99:s 660:1:s
+
+@cake Cake | birthday dessert celebration candle
+: The flame leans, flares and steadies.
+b body M3.75 13~3 V11~3 H20.25~3 V20.75~1.2 H3.75~1.2 Z
+ic detail M3.75 15.5 C5.5 17 6.8 17 8 15.5 C9.3 17 10.7 17 12 15.5 C13.3 17 14.7 17 16 15.5 C17.2 17 18.5 17 20.25 15.5
+c line M12 11 V7.5
+f fill+accent M12 2.2 C13 3.4 13.4 4.1 13.4 4.9 C13.4 5.7 12.8 6.2 12 6.2 C11.2 6.2 10.6 5.7 10.6 4.9 C10.6 4.1 11 3.4 12 2.2 Z
+> f rot@12,6.2 0:0 150:-20:s 330:16:s 500:-10:s 700:0:s
+> f sy@12,6.2 0:1 150:0.85:s 330:1.2:s 500:0.95:s 700:1:s
+
+@donut Donut | doughnut dessert sweet snack
+: It rolls a little and the sprinkles go with it.
+o body O 12 12 9.25
+h detail O 12 12 2.75
+s1 detail+accent M12 5 V6.5
+s2 detail+accent M17.2 8.2 L16.2 9.4
+s3 detail+accent M18.4 14 L16.9 13.6
+s4 detail+accent M7 7.8 L8.2 8.8
+s5 detail+accent M6.4 15.2 L7.8 14.4
+s6 detail+accent M12.6 18.8 L12.3 17.3
+> s1,s2,s3,s4,s5,s6 rot@12,12 0:0 260:32:io 560:-14:io 800:0:s
+
+@cookie Cookie | biscuit snack dessert privacy
+: Two crumbs break away from the bite.
+b body M12.5 2.8 C12.2 5 13.6 6.6 15.6 6.6 C15.6 8.8 17.4 10.6 21.2 10.8 C21.9 16.4 17.6 21.25 12 21.25 C6.9 21.25 2.75 17.1 2.75 12 C2.75 6.9 7 2.6 12.5 2.8 Z
+c1 pip O 8.5 9 1.2
+c2 pip O 9 15 1.2
+c3 pip O 14.75 14.5 1.2
+k1 dot+accent O 17.25 3.75 1
+k2 dot+accent O 20.5 6.75 0.9
+> k1 x 0:-2 280:0.4:o 520:0:s
+> k1 y 0:2.5 280:-0.6:o 520:0:i
+> k2 x 0:-3 360:0.4:o 600:0:s
+> k2 y 0:1.5 360:-0.5:o 600:0:i
+> k1,k2 s@18,6 0:0 60:0.4:h 300:1:o
+
+@candy Candy | sweet treat wrapper sugar
+: The wrapper twists at both ends.
+b body O 12 12 4.75
+s detail M9 14.75 L14.75 9
+l body+accent M8 14 L7.4 18.6~0.8 L5.6 16.4~0.6 L3 16.2~0.8 Z
+r body+accent M16 10 L16.6 5.4~0.8 L18.4 7.6~0.6 L21 7.8~0.8 Z
+> l rot@8,15 0:0 160:-22:io 380:14:io 600:0:s
+> r rot@16,9 0:0 160:-22:io 380:14:io 600:0:s
+
+@apple Apple | fruit healthy food school
+: The leaf unfurls on its stalk.
+b body M12 7.4 C10.4 6.6 9 6.4 7.7 6.6 C5 7 3.25 9.6 3.25 13 C3.25 17.6 6.2 21.25 9.2 21.25 C10.2 21.25 11 20.8 12 20.8 C13 20.8 13.8 21.25 14.8 21.25 C17.8 21.25 20.75 17.6 20.75 13 C20.75 9.6 19 7 16.3 6.6 C15 6.4 13.6 6.6 12 7.4 Z
+st line M12 7.4 C12 5.8 11.6 4.6 10.6 3.4
+lf fill+accent M12.4 5.2 C12.6 3.2 14.2 2 16.4 2 C16.2 4 14.6 5.3 12.4 5.2 Z
+> lf s@12.4,5.2 0:1 120:0.3:i 460:1.15:o 640:1:s
+> lf rot@12.4,5.2 0:0 120:40:i 460:-8:o 640:0:s
+
+@cherry Cherries | fruit berry sweet
+: The pair swings from the stalk, one after the other.
+a body+accent O 7 17.25 3.75
+b body+accent O 17 16.25 3.75
+s1 line M7.6 13.5 C8.4 9.4 10.6 5.8 14.5 3.25
+s2 line M16.4 12.5 C16.2 9 15.6 6 14.5 3.25
+> a,s1 rot@14.5,3.25 0:0 200:7:s 440:-5:s 660:2.5:s 840:0:s
+> b,s2 rot@14.5,3.25 0:0 70:0 270:-7:s 510:5:s 730:-2.5:s 910:0:s
+
+@lemon Citrus | lemon lime orange fruit vitamin
+: The slice turns by one segment.
+o body O 12 12 9.25
+i detail+thin O 12 12 6.5
+a detail+accent M12 5.5 V18.5
+b detail+accent M6.37 8.75 L17.63 15.25
+c detail+accent M17.63 8.75 L6.37 15.25
+> a,b,c rot!@12,12 0:0 120:-6:s 420:60:b
+> i s@12,12 0:1 420:1
+
+@carrot Carrot | vegetable healthy vegan
+: The tops are tugged and the carrot stays put.
+b body M14.6 9.4 C16.4 11.2 16.2 13.4 14.6 14.8 L4.6 21 C3.6 21.6 2.4 20.4 3 19.4 L9.2 9.4 C10.6 7.8 12.8 7.6 14.6 9.4 Z
+r1 detail M9.4 12.4 L11.4 14.4
+r2 detail M7.4 16 L9 17.6
+t1 line+accent M14.8 9.2 C15 6.6 16 4.6 18 3
+t2 line+accent M14.8 9.2 C17.4 9 19.4 8 21 6
+> t1 rot@14.8,9.2 0:0 160:-14:o 340:9:s 540:0:s
+> t2 rot@14.8,9.2 0:0 160:14:o 340:-9:s 540:0:s
+
+@egg Egg | breakfast fried food
+: The yolk wobbles in the white.
+w body M12 3 C16 2.6 17.4 5.6 18.6 8 C19.8 10.4 21.8 11.6 21.2 14.8 C20.6 18.2 17.4 18.2 15 19.8 C12.4 21.6 9 21.8 6.6 19.6 C4.2 17.4 2.4 15.4 2.8 12 C3.2 8.8 5.8 8.2 7.2 6 C8.4 4.2 9.8 3.2 12 3 Z
+y glyph+accent O 12 12.25 3.6
+> y sx@12,12.25 0:1 120:1.14:s 280:0.9:s 440:1.07:s 620:1:s
+> y sy@12,12.25 0:1 120:0.88:s 280:1.1:s 440:0.95:s 620:1:s
+
+@bread Bread | loaf bakery toast
+: The toast pops up and settles.
+b body+accent M6 21 V12.4 C3.8 11.4 3 9.8 3.2 8 C3.6 4.8 7 3.25 12 3.25 C17 3.25 20.4 4.8 20.8 8 C21 9.8 20.2 11.4 18 12.4 V21~1.2 Z
+s1 detail+accent M9.5 11 L11 12.5
+s2 detail+accent M12.75 15 L14.25 16.5
+> b,s1,s2 y 0:0 120:0.8:s 300:-2:o 480:0:i 560:-0.4:o 660:0:i
+
+@sushi Sushi | japanese fish rice nigiri
+: The slice of fish is laid over the rice.
+r body M4 14.5 H20 V16~3.5 V20.5~3.5 H4~3.5 V16~3.5 Z
+f body+halo+accent M2.5 14.6 C2.5 9.4 6.6 6 12 6 C17.4 6 21.5 9.4 21.5 14.6 C19 13.4 5 13.4 2.5 14.6 Z
+s1 detail+accent M8 7.4 L10 13
+s2 detail+accent M12.5 6.4 L14.5 13
+> f,s1,s2 y 0:0 200:-2.4:o 360:-2.4 520:0.4:i 660:0:s
+> f,s1,s2 rot@12,12 0:0 200:-7:o 360:-7 520:0:i
+
+@noodles Noodles | ramen bowl soup asian
+: The noodles are lifted and lowered into the bowl.
+b body M2.75 12 H21.25 C21.25 16.6 17.8 20.25 14.5 20.25 H9.5 C6.2 20.25 2.75 16.6 2.75 12 Z
+n1 line+accent M8 12 V4
+n2 line+accent M11 12 V3.4
+s1 line M3 5 L20.5 2.5
+s2 line M3 8.25 L20.5 7
+> n1,n2 y 0:0 260:-1.4:io 520:0:io 780:0
+> n1 sy@8,12 0:1 260:1.12:io 520:0.94:io 780:1:s
+> n2 sy@11,12 0:1 260:0.94:io 520:1.12:io 780:1:s
+
+@wine Wine | glass drink alcohol bar
+: The wine is swirled in the glass.
+g body M7 2.75 H17 L17.75 8.5 C17.75 12 15.2 14.5 12 14.5 C8.8 14.5 6.25 12 6.25 8.5 Z
+l detail+accent M6.4 8 H17.6
+st line M12 14.5 V21
+bs line M8 21.25 H16
+> l rot@12,8 0:0 180:10:s 400:-10:s 600:5:s 800:0:s
+> g rot@12,21 0:0 200:-3:s 420:3:s 620:-1.5:s 800:0:s
+
+@beer Beer | pint mug pub drink cheers
+: The foam rises and slips over the rim.
+m body M4.75 8 H15.75 V18.25~2.75 V21.25~2.75 H4.75~2.75 Z
+h line M15.75 11 H17.5~2.5 H20.25~2.5 V17.5~2.5 H15.75
+f body+halo+accent M5 9 C3 8.6 2.6 5.8 4.8 5.2 C5.2 3.2 7.6 2.4 9.2 3.8 C10.8 2 14 2.4 14.4 4.8 C17 4.6 17.8 8.2 15.4 9 Z
+b1 detail M8.5 12.5 V17
+b2 detail M12 12.5 V17
+> f sy@10.2,9 0:1 160:0.8:s 380:1.16:o 620:1:s
+> b1 y 0:0 200:1.4:s 520:-0.8:o 740:0:s
+> b2 y 0:0 80:0 280:1.4:s 600:-0.8:o 820:0:s
+
+@cocktail Cocktail | martini drink bar party
+: The olive is stirred round on its stick.
+g body M3.25 4 H20.75~0.8 L12 13.5~0.8 Z
+st line M12 13.5 V21
+bs line M8 21.25 H16
+s line+halo+accent M11 9.5 L17 2.5
+o dot+accent O 11 9.25 1.7
+> s,o rot@13,6.5 0:0 220:16:io 480:-14:io 740:0:s
+
+@tea Tea | cup teabag drink hot
+: The bag is dipped twice.
+c body M4 9 H17 V15.5~5 V20.5~5 H4~5 Z
+h line M17 11 H18.25 C20 11 21.25 12.2 21.25 13.8 C21.25 15.4 20 16.75 18.25 16.75 H16.6
+t line+accent M10.5 3 V9
+tg body+halo+accent R 8.5 11 4 4.5 1
+> t,tg y 0:0 160:-1.6:o 320:0.6:i 480:-1:o 640:0:i
+
+@bottle Water Bottle | drink hydration plastic
+: The water drops as it is drunk and is topped up.
+b body M9.25 6 V5~0.8 H14.75~0.8 V6 C14.75 7.6 17 8.4 17 11 V21.25~2.6 H7~2.6 V11 C7 8.4 9.25 7.6 9.25 6 Z
+c line M10 2.5 H14
+l detail+accent M7 13 H17
+> l y 0:0 360:5:io 520:5 860:0:io
+> c y 0:0 100:-0.6:o 760:-0.6 860:0:i
+
+@chef-hat Chef | cook hat restaurant kitchen recipe
+: The hat puffs up.
+h body+accent M6.5 16.5 V13 C4.2 12.8 2.75 11.2 2.75 9.2 C2.75 6.8 4.9 5.2 7.2 5.6 C8 3.8 9.8 2.75 12 2.75 C14.2 2.75 16 3.8 16.8 5.6 C19.1 5.2 21.25 6.8 21.25 9.2 C21.25 11.2 19.8 12.8 17.5 13 V16.5 Z
+b body M6.5 16.5 H17.5 V21.25~1.6 H6.5~1.6 Z
+> h sy@12,16.5 0:1 160:0.88:s 380:1.08:o 620:1:s
+> h sx@12,16.5 0:1 160:1.05:s 380:0.97:o 620:1:s
+
+@frying-pan Frying Pan | cook kitchen fry skillet
+: The pan flips and the pancake lands back in it.
+p line M2.5 14 H15.5 M15.5 14 L21.5 12.5
+b body M3.25 14 H14.75 L13.6 18.6~1.6 H4.4~1.6 Z
+c line+accent M5.5 10.5 H12.5
+> c y 0:0 120:1:s 380:-5.5:o 620:1:i 720:0:s
+> c rot!@9,10.5 0:0 120:0 620:180:l
+> p,b rot@20,12.8 0:0 120:-4:s 260:6:o 480:0:s 620:-2:i 760:0:s
+
+@pot Cooking Pot | kitchen stew boil soup
+: The lid rattles as it comes to the boil.
+b body M4 10.5 H20 V17~3.5 V20.75~3.5 H4~3.5 V17~3.5 Z
+h1 line M4 13.5 H2
+h2 line M20 13.5 H22
+l line+accent M3.5 7.5 H20.5
+k line+accent M12 7.5 V5
+> l,k rot@20.5,7.5 0:0 120:4:o 220:0:i 320:3:o 410:0:i 500:4:o 620:0:i
+> l,k y 0:0 120:-0.4:o 220:0:i 320:-0.3:o 410:0:i 500:-0.4:o 620:0:i
+
+@salt Seasoning | salt pepper shaker spice
+: It is tipped and three grains fall.
+s body M8 7 H16 L17.5 18~3 V21.25~3 H6.5~3 V18~3 Z
+c body+accent M8 7 V5~2.5 V2.75~2.5 H16~2.5 V7 Z
+g1 detail+accent M10.25 11.5 V13
+g2 detail+accent M13.75 11.5 V13
+g3 detail+accent M12 15.5 V17
+> s,c rot@12,20 0:0 180:-12:s 360:10:s 540:-6:s 720:0:s
+> g1 y 0:0 200:-1:s 420:1.2:i 640:0:o
+> g2 y 0:0 260:-1:s 480:1.2:i 700:0:o
+> g3 y 0:0 320:-1:s 540:1.2:i 760:0:o
