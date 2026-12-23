@@ -10,7 +10,7 @@ import json, math, re, sys, collections
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-VERSION = "1.1.0"
+VERSION = "1.1.1"
 K = 0.5522847498
 
 # Arrival curves: the ease on a keyframe shapes the segment that ends there.
@@ -298,6 +298,20 @@ def trim_to_bodies(ic):
             if b["role"] == "body" and any(on_edge(e, s) for e in ends for s in (b.get("g") or b["gs"][0])): p["in"] = b["id"]
 
 
+def sharpen_joints(ic):
+    """Where a stroke ends on another part's corner (an arrow shaft in its head), that corner stays sharp.
+    Rounding would pull it back and leave the end of the stroke sticking out as a nub."""
+    n = len(ic.get("states", [])) or 1
+    for k in range(n):
+        geo = [(p, p["gs"][k] if "gs" in p else p.get("g", [])) for p in ic["parts"]]
+        ends = [(p["id"], q[:2] if len(q) == 3 else q[4:]) for p, g in geo if p["role"] in ("line", "detail") for s in g if "v" in s and not s.get("z") for q in (s["v"][0], s["v"][-1])]
+        for p, g in geo:
+            for s in g:
+                if s.get("z"): continue  # a line that ends on a closed shape is covered by its outline
+                for v in s.get("v", []):
+                    if len(v) == 3 and v[2] and any(o != p["id"] and math.dist(e, v[:2]) < 0.4 for o, e in ends): v[2] = 0
+
+
 # ---------------------------------------------------------------- validation
 def validate(ic):
     w = f"{ic['_w']} {ic['id']}"; parts = {p["id"]: p for p in ic["parts"]}
@@ -346,7 +360,7 @@ def main():
     cats, icons = [], []
     for f in sorted((ROOT / "icons").glob("*.omni")):
         c, i = parse_file(f); cats.append(c); icons += i
-    for ic in icons: trim_to_bodies(ic); validate(ic)
+    for ic in icons: trim_to_bodies(ic); sharpen_joints(ic); validate(ic)
     seen = collections.Counter()
     for ic in icons:
         for n in [ic["id"]] + ic.get("states", []): seen[n] += 1

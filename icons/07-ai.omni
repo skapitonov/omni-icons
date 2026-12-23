@@ -21,13 +21,13 @@ w2 detail+accent M12 14.5 H13.6 C14.9 14.5 14 11.5 15.3 11.5 H17.4
 
 @neural-network Neural Network | deep learning model layers
 : The signal passes through the layers, node by node.
-e1 line+thin M6.2 7.3 L10.4 5.6
-e2 line+thin M6.2 8.7 L10.6 11.2
-e3 line+thin M6.2 15.3 L10.6 12.8
-e4 line+thin M6.2 16.7 L10.4 18.4
-e5 line+thin M13.6 5.9 L18 10.6
-e6 line+thin M14 12 H17.4
-e7 line+thin M13.6 18.1 L18 13.4
+e1 line+thin M6.12 7.35 L10.38 5.65
+e2 line+thin M6.04 8.82 L10.46 11.18
+e3 line+thin M6.04 15.18 L10.46 12.82
+e4 line+thin M6.12 16.65 L10.38 18.35
+e5 line+thin M13.26 6.22 L17.99 10.78
+e6 line+thin M13.75 12.00 L17.50 12.00
+e7 line+thin M13.26 17.78 L17.99 13.22
 i1 body O 4.5 8 1.75
 i2 body O 4.5 16 1.75
 h1 body+accent O 12 5 1.75
@@ -82,8 +82,8 @@ spark body+accent K 18.75 5.5 3.5
 : The wand flicks and the sparks jump off its tip.
 stick body M12.4 9.2~1.1 L14.8 11.6~1.1 L5.4 21~1.1 L3 18.6~1.1 Z
 s1 body+accent K 17.5 6.5 3.75
-s2 body+accent K 8 5 2.25
-s3 body+accent K 19.5 15.5 2.25
+s2 fill+accent K 8 5 2.9
+s3 fill+accent K 19.5 15.5 2.9
 > stick rot@4,20 0:0 160:-14:s 300:8:i 520:0:s
 > s1 s@17.5,6.5 0:1 140:0.4:s 280:0.4 480:1:b
 > s2 s@8,5 0:1 140:0:s 360:0 560:1:b
@@ -265,13 +265,13 @@ iris pip O 12 12 1.7
 
 @multimodal Multimodal | text image audio model
 : Text, image and sound arrive at one point.
-spark body+accent K 12 12 4.75
-t line M3.25 4 H8.75
-t2 line M6 4 V9
-im body R 15.25 3 6 6 1.6
-au line M4 17 V19
-au2 line M7 15 V21
-do body O 18.25 18.25 3
+spark body+accent K 12 12 4
+t line M3 4 H8
+t2 line M5.5 4 V8.5
+im body R 16 3 5 5 1.4
+au line M3.5 17.75 V19.25
+au2 line M6.75 15.75 V21.25
+do body O 18.5 18.5 2.6
 > t,t2 x 0:0 260:1.2:io 560:0:io
 > t,t2 y 0:0 260:1.2:io 560:0:io
 > im x 0:0 260:-1.2:io 560:0:io
@@ -306,8 +306,8 @@ s dot O 17.5 4.25 1.2
 
 @ai-video AI Video | generate film clip text to video
 : The clip rolls out of the spark.
-b line M12 4.5 H6~3 H2.5~3 V19.5~3 H16~3 V13
-l line M16 14 L21.5 17~1 V11 L19 12.4
+b line M12 4.5 H6~3 H2.5~3 V19.5~3 H16~3 V12.5
+l line M16 14.5 L21.5 17.5~1 V10.75~1 L18.5 12.4
 k body+accent K 18 5.25 3.25
 p body+accent M7.75 9.6~0.7 L12 12.25~0.7 L7.75 14.9~0.7 Z
 > k s@18,5.25 0:1 160:1.25:o 480:1:s

@@ -208,8 +208,9 @@ export function resolve(icon, pose, config, opts = {}) {
     const fill = (o) => ops.push({ ...base, mode: "fill", ...o });
     const closed = p.role !== "line" && p.role !== "detail";
     if (p.halo) {
+      // A closed shape simply covers what is behind it. Only the solid variant, where both are one color, needs a gap.
       if (closed) fill({ erase: true });
-      stroke({ erase: true, w: (p.role === "body" || !closed ? w : 0) + cfg.gap * 2 * st.grow });
+      if (!closed || solid) stroke({ erase: true, w: (p.role === "body" || !closed ? w : 0) + cfg.gap * 2 * st.grow });
     }
     switch (p.role) {
       case "body": {

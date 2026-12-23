@@ -170,7 +170,7 @@ fold detail M2.75 5 L12 12.75~1.6 L21.25 5 || M2.75 10 L12 16~1.6 L21.25 10
 @folder-state Folder / Open Folder | directory files open
 : The front swings down and you can see inside.
 = folder folder-open
-back body M2.75 18.5 V4.5~2.75 H9~1.2 L11.25 7~1.2 H21.25~2.75 V19.5~2.75 H2.75~2.75 Z || M2.75 18.5 V4.5~2.75 H9~1.2 L11.25 7~1.2 H18.75~2.75 V19.5~2.75 H2.75~2.75 Z
+back body M2.75 10.5~0 V4.5~2.75 H9~1.2 L11.25 7~1.2 H21.25~2.75 V10.5~0 Z || M2.75 14~0 V4.5~2.75 H9~1.2 L11.25 7~1.2 H18.75~2.75 V14~0 Z
 front body+halo+accent M2.75 10.5~0 H21.25~0 V19.5~2.75 H2.75~2.75 Z || M6 11~1.6 H22.25~1.6 L19.5 19.5~2 H3~1.6 Z
 > back,front d 0-340:io
 
@@ -256,7 +256,7 @@ box body R 2.75 3 18.5 16.5 3.25
 f1 line M6.5 19.5 V21.5
 f2 line M17.5 19.5 V21.5
 dial detail O 11 11.25 3.75
-h detail+accent M11 9.25 V11.25
+h detail+accent M11 9.9 V11.25
 hinge detail M17.75 8.5 V14
 > h rot@11,11.25 0:0 280:140:io 340:140 620:-70:io 680:-70 900:0:io
 
@@ -351,7 +351,7 @@ k pip O 12 15.75 1.5
 
 @headset Support | headset customer service help desk
 : The mic boom swings round to speak.
-band line M4 13.5 V12 A8 0 1 20 12 V13.5
+band line M4.75 13 V12 A7.25 0 1 19.25 12 V13
 l body R 2.75 13 4 6 1.7
 r body R 17.25 13 4 6 1.7
 boom line+accent M19.25 19 C19.25 20.5 18 21.5 16 21.5 H13
@@ -398,10 +398,10 @@ b pip+accent O 15.1 15 1.35
 
 @integration Integration | partnership plugin puzzle connect merge
 : The two pieces slide home and hold.
-l body M2.75 6.5~2.25 H10 V9.75 A2.25 1 0 10 14.25 V17.5 H2.75~2.25 Z
-r body+accent M21.25 6.5~2.25 H13.5 V10.6 A1.75 1 0 13.5 13.4 V17.5 H21.25~2.25 Z
-> l x 0:0 160:-0.8:s 360:1:i 560:1 780:0:io
-> r x 0:0 160:0.8:s 360:-1:i 560:-1 780:0:io
+l body M2.75 6.5~2.25 H10 V9.2 A2.8 1 0 10 14.8 V17.5 H2.75~2.25 Z
+r body+accent M21.25 6.5~2.25 H13.25 V10.9 A1.4 1 0 13.25 13.1 V17.5 H21.25~2.25 Z
+> l x 0:0 160:-0.8:s 360:0.4:i 560:0.4 780:0:io
+> r x 0:0 160:0.8:s 360:-0.4:i 560:-0.4 780:0:io
 
 @calendar-check Booked | calendar confirm appointment scheduled
 : The day is ticked off.
@@ -475,7 +475,7 @@ r line+accent M13.75 17.75 V21.75~0.4 L15.75 20.5~0.4 L17.75 21.75~0.4 V17.75
 : A facet flashes.
 d body M7 3.75~0.9 H17~0.9 L21.75 9.5~0.9 L12 20.75~0.8 L2.25 9.5~0.9 Z
 g detail M2.6 9.5 H21.4
-f detail+accent M12 20.25 L8.25 9.5~0.3 L12 4 L15.75 9.5~0.3 Z
+f detail+accent M12 20.25 L8 9.5~0.3 L12 4 L16 9.5~0.3 Z
 > f sx@12,12 0:1 260:0.45:io 560:1.05:o 720:1:s
 
 @piggy-bank Savings | piggy bank money save deposit
@@ -491,8 +491,8 @@ t line M4.6 12.5 C3 12.6 2 11.6 2.25 10
 
 @exchange Currency Exchange | swap forex convert money
 : The two coins trade places.
-a body+accent O 8 8 5
-b body+halo O 16 16 5
+a body+accent O 7.9 7.9 4.4
+b body O 16.1 16.1 4.4
 l line M16.5 3.5 H18.5~2 H20.5~2 V7.5
 m line M7.5 20.5 H5.5~2 H3.5~2 V16.5
 > a x 0:0 360:8:io 361:0:h 640:0
@@ -573,7 +573,7 @@ m line+accent M16 9 H22
 @user-search Find People | recruit candidate search person hr
 : The lens passes over and stops on someone.
 h body O 9.5 7.5 4
-b line M2.5 20.5 C2.5 17 5.4 14.75 9.5 14.75 C10.3 14.75 11 14.8 11.75 15
+b line M2.5 20.5 C2.5 17 5.4 14.75 9.5 14.75
 l body+halo+accent O 16.5 16.5 3.25
 s line+accent M18.9 18.9 L21.5 21.5
 > l,s x 0:0 240:-6:io 420:-6 760:0:b
@@ -582,10 +582,10 @@ s line+accent M18.9 18.9 L21.5 21.5
 @user-settings Account Settings | profile preferences admin role
 : The small gear turns beside the person.
 h body O 9.5 7.5 4
-b line M2.5 20.5 C2.5 17 5.4 14.75 9.5 14.75 C10 14.75 10.6 14.8 11 14.9
-g body+accent J 17 16.75 4.75 3.5 8 0.5
-c pip O 17 16.75 1.1
-> g rot!@17,16.75 0:0 100:-12:s 420:90:b
+b line M2.5 20.5 C2.5 17 5.4 14.75 9.25 14.75
+g body+accent O 17.25 17 2.4
+> g,c rot!@17.25,17 0:0 100:-12:s 420:60:b
+c line+accent M17.25 14.60 L17.25 12.90 M19.33 15.80 L20.80 14.95 M19.33 18.20 L20.80 19.05 M17.25 19.40 L17.25 21.10 M15.17 18.20 L13.70 19.05 M15.17 15.80 L13.70 14.95
 
 @subscription Subscription | recurring renew billing plan
 : The cycle comes round and the payment lands.

@@ -40,9 +40,9 @@ a4 line+accent M20 10 V5.75
 
 @rock-on Rock On | horns hand metal concert
 : The horns are thrown forward to the beat.
-hand body M7.5 20.75 C5.6 19.2 5 17.2 5 14.5 V4.5~1.5 H8~1.5 V11 H15.5 V3~1.5 H18.5~1.5 V14.5 C18.5 17.6 17.5 19.6 16 20.75 Z
-fold detail M8 11 V13.4~1.6 H15.5~1.6 V11
-thumb detail+accent M11.75 11 V13.4
+hand body M7.5 20.75 C5.6 19.2 5 17.2 5 14.5 V4.5~1.5 H8~1.5 V10.5 H15.5 V3~1.5 H18.5~1.5 V14.5 C18.5 17.6 17.5 19.6 16 20.75 Z
+fold detail M8 10.5 V14.25~1.6 H15.5~1.6 V10.5
+thumb detail+accent M11.75 10.5 V14.25
 > hand,fold,thumb rot@12,21 0:0 160:9:s 320:-7:i 500:5:s 640:-4:i 820:0:s
 
 @party-popper Party Popper | confetti celebrate congratulations
@@ -80,7 +80,7 @@ a line+accent M6 4 L8.5 6.5
 b line M16.5 3.5 C15.5 5 17.5 6 16.5 7.75
 c line+accent M4 12.5 C5.5 11.5 6.5 13.5 8 12.5
 d body+accent R 13.5 11 3.5 3.5 0.9
-e line M20 10.5 L18.75 13
+e line M21.5 9.5 L20.25 12
 f line M8.5 17.5 L6.5 20
 g line+accent M14 18.5 C15.5 17.5 16.5 19.5 18 18.5
 p1 dot O 11.75 8.5 1
@@ -110,8 +110,8 @@ base body M8.5 17.5~1.5 H15.5~1.5 V21~1.5 H8.5~1.5 Z
 b1 line+accent M10 14.5 L5 3.5
 b2 line+accent M12 14 V3
 b3 line+accent M14 14.5 L19 3.5
-b4 line+accent M8.4 15.4 L2.75 8.5
-b5 line+accent M15.6 15.4 L21.25 8.5
+b4 line+accent M7 16.4 L2.25 10.75
+b5 line+accent M17 16.4 L21.75 10.75
 > b1 rot@12,17.5 0:0 240:20:io 520:-8:io 800:0:s
 > b3 rot@12,17.5 0:0 240:-20:io 520:8:io 800:0:s
 > b4 rot@12,17.5 0:0 240:34:io 520:-8:io 800:0:s
@@ -148,8 +148,8 @@ bodyb body M2.75 7.5~3 V5~3 H18 C20 5 21.25 8.6 21.25 12 V17.5~1.5 H2.75~1.5 Z
 win detail M2.75 11.5 H21
 div detail M9 5 V11.5
 div2 detail M15 5 V11.5
-w1 body+halo+accent O 7.25 18 2.1
-w2 body+halo+accent O 16.75 18 2.1
+w1 body+halo+accent O 6.75 18 2.1
+w2 body+halo+accent O 17.25 18 2.1
 > w2 y 0:0 120:-1.5:o 280:0:i
 > w1 y 0:0 200:0 320:-1.5:o 480:0:i
 > bodyb,win,div,div2 rot@12,18 0:0 130:-2.5:o 330:2.5:s 520:-0.8:s 680:0:s

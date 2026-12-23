@@ -28,11 +28,11 @@ c2 line M7.1 18 L7.9 14.4~0.4 L4.3 13.2
 
 @partly-cloudy Partly Cloudy | sun cloud forecast weather
 : The cloud slides across the sun.
-s line+accent M8.4 12.2 A4.25 1 1 13.9 7.1
-r1 line+accent M9.5 3.5 V2.25
-r2 line+accent M4.6 5.4 L3.7 4.5
-r3 line+accent M3 10 H1.75
-r4 line+accent M14.4 5.4 L15.3 4.5
+s line+accent G 9.5 9 3.75 -150 80
+r1 line+accent M9.5 3 V2.1
+r2 line+accent M5.25 4.75 L4.6 4.1
+r3 line+accent M3.5 9 H2.6
+r4 line+accent M13.75 4.75 L14.4 4.1
 c body+halo M8.5 20.5 C6.4 20.5 4.75 19 4.75 17 C4.75 15.1 6.2 13.6 8.1 13.5 C8.6 11.1 10.8 9.5 13.2 9.5 C15.8 9.5 17.9 11.4 18.2 13.8 C20 14 21.25 15.4 21.25 17.1 C21.25 19 19.7 20.5 17.8 20.5 Z
 > c x 0:0 340:-1.6:io 760:0:io
 > r1,r2,r3,r4 o 0:1 340:0.25:s 760:1:s
@@ -140,7 +140,7 @@ s detail+accent M7.25 14.5 C7.25 16.2 8.2 17.5 9.5 17.75
 t body M6 13.6 V5.25~2.5 V2.75~2.5 H11~2.5 V13.6 C12.3 14.4 13 15.7 13 17.1 C13 19.5 11 21.25 8.5 21.25 C6 21.25 4 19.5 4 17.1 C4 15.7 4.7 14.4 6 13.6 Z
 b pip+accent O 8.5 17 1.8
 l detail+accent M8.5 17 V7
-s line+accent G 15.5 8 3.4 0 180
+s line+accent G 15.5 8 2.9 0 180
 r1 line+accent M18.6 3.4 L19.6 2.4
 r2 line+accent M20.6 8 H22
 r3 line+accent M18.6 12.6 L19.6 13.6

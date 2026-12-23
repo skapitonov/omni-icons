@@ -44,10 +44,10 @@ c4 pip+accent O 17.75 10.75 1.35
 
 @eyedropper Eyedropper | color picker sample pipette
 : Color is drawn up into the glass.
-bulb body M14.4 6.2 L17 3.6 C18 2.6 19.4 2.6 20.4 3.6 C21.4 4.6 21.4 6 20.4 7 L17.8 9.6 Z
-collar line M12.4 5.4 L18.6 11.6
-tube body M13.6 6.6~0.3 L17.4 10.4~0.3 L8.6 19.2~1.6 L4.4 19.6~1 L4.8 15.4~1.6 Z
-level detail+accent M8.8 11.4 L12.6 15.2
+bulb body M14.7 6.5 L17 3.6 C18 2.6 19.4 2.6 20.4 3.6 C21.4 4.6 21.4 6 20.4 7 L17.5 9.3 Z
+collar line M13 4.8 L19.2 11
+tube body M14.2 6~0.2 L18 9.8~0.2 L8.8 19~1.6 L4.4 19.6~1 L5 15.2~1.6 Z
+level detail+accent M9.4 10.8 L13.2 14.6
 drop dot+accent O 3.4 20.8 1
 > level x 0:0 200:-2.4:io 560:0:o
 > level y 0:0 200:2.4:io 560:0:o
@@ -109,8 +109,8 @@ b body+accent R 6.75 14 8.5 5 1.5
 @align-center Align Center | text layout arrange objects middle
 : Both blocks find the centre line from opposite sides.
 guide line M12 2.5 V21.5
-a body+halo+accent R 4.5 5 15 5 1.5
-b body+halo+accent R 7 14 10 5 1.5
+a body+halo+accent R 4.5 5.75 15 4.5 1.5
+b body+halo+accent R 7 13.75 10 4.5 1.5
 > a x 0:-3 360:0:b
 > b x 0:4 420:0:b
 > a,b o 0:0 80:1:l
@@ -133,7 +133,7 @@ ci body+accent O 17.25 17.25 3.6
 
 @bezier-curve Bézier Curve | vector path handles spline
 : The handles are pulled and the curve follows.
-curve line+accent M4.5 18.5 C4.5 10.5 8 7.5 12 7.5 C16 7.5 19.5 10.5 19.5 18.5
+curve line+accent M4.5 16.7 C4.5 13.4 6.6 10.6 10.1 9.3 M19.5 16.7 C19.5 13.4 17.4 10.6 13.9 9.3
 arm line M4.5 7.5 H19.5
 mid body+halo R 10.1 5.6 3.8 3.8 0.9
 e1 body+halo R 2.6 16.7 3.8 3.8 0.9
@@ -169,10 +169,10 @@ l body N 6 12 3.4 4 0 0.9
 
 @typography Typography | font type text letter
 : The big letter is set first, then the small one is kerned to it.
-big line M3 19.5 L8.5 4.5~0.8 L14 19.5
-bbar line M5 14.5 H12
-sm line+accent O 17.75 16.25 3.1
-stem line+accent M20.9 12.75 V19.5
+big line M2.5 19.5 L7.5 4.5~0.8 L12.5 19.5
+bbar line M4.2 14.5 H10.8
+sm line+accent O 17.5 16.4 3
+stem line+accent M20.5 13 V19.4
 > sm,stem x 0:0 200:0.9:io 380:0.9 640:-0.3:io 780:0:s
 > big,bbar y 0:0 140:-0.8:o 320:0:i
 
@@ -205,9 +205,9 @@ b2 line+accent M8.2 16 L20 5.5
 
 @eraser Eraser | delete remove clean undo
 : It rubs over the line and the line is gone, then redrawn.
-block body M13.4 4.2~1.8 L19.8 10.6~1.8 L11.4 19~0.8 H8.2~1.6 L3.9 14.6~1.8 Z
-split detail M8.9 8.8 L15.3 15.2
-line line+accent M11.5 20.5 H20.5
+block body M13.4 3.7~1.8 L19.8 10.1~1.8 L11.4 18.5~0.8 H8.2~1.6 L3.9 14.1~1.8 Z
+split detail M8.9 8.3 L15.3 14.7
+line line+accent M11.5 21.1 H21
 > block,split x 0:0 160:1.8:io 320:0:io 480:1.8:io 700:0:io
 > line trim0 0:0 160:0.35:io 320:0.35 480:0.98:io 560:0.98 860:0:p
 
@@ -226,9 +226,9 @@ drop fill+accent M20.25 15.25 C21.2 16.7 22 17.7 22 18.8 C22 19.8 21.2 20.6 20.2
 box body R 2.75 4 18.5 9.5 2.75
 g1 detail M7.5 4 V13.5
 g2 detail+thin M12 4 V13.5
-track line M3 18.5 H21
-stop body+halo+accent O 8 18.5 2.4
-> stop x 0:0 340:8:io 500:8 840:0:io
+track line M2.75 18.5 H21.25
+stop body+halo+accent O 9.75 18.5 2.4
+> stop x 0:0 340:7:io 500:7 840:0:io
 > g1 x 0:0 340:2:io 500:2 840:0:io
 > g2 x 0:0 340:4.4:io 500:4.4 840:0:io
 
@@ -281,14 +281,13 @@ r line+accent M18.5 9.25 L21.25 12~0.6 L18.5 14.75
 
 @cursor Cursor | pointer select arrow click
 : The pointer presses and the click radiates from its tip.
-arrow body M6.75 6.75~1.4 L21 11.75~1.4 L14.6 14.6~0.9 L11.75 21~1.4 Z
-r1 line+accent M3.25 6.75 H2.5
-k1 line+accent M6.25 2.75 V3.75
-k2 line+accent M2.75 6.25 H3.75
-k3 line+accent M3.6 3.6 L4.3 4.3
+arrow body M7.5 7.5~1.4 L21.25 12.3~1.4 L15 15~0.9 L12.3 21.25~1.4 Z
+k1 line+accent M7.4 4 V2.1
+k2 line+accent M4 7.4 H2.1
+k3 line+accent M4.5 4.5 L3.1 3.1
 > arrow s@6.75,6.75 0:1 120:0.86:o 340:1:b
-> k1,k2,k3,r1 s@7,7 0:0.5 110:0.5 340:1.12:o 560:1:s
-> k1,k2,k3,r1 o 0:0 110:0 200:1:l
+> k1,k2,k3 s@7.5,7.5 0:0.5 110:0.5 340:1.12:o 560:1:s
+> k1,k2,k3 o 0:0 110:0 200:1:l
 
 @hand Hand | grab pan drag touch
 : The fingers curl to grab, then let go.
@@ -318,8 +317,8 @@ h detail+accent M7.5 10.5 H13.5
 @drafting-compass Drafting Compass | circle geometry architecture
 : One leg stays planted while the other draws the arc.
 knob body O 12 4.75 2
-l1 line M11.1 6.6 L6 19
-l2 line+accent M12.9 6.6 L18 19
+l1 line M12 6.75 L6 19
+l2 line+accent M12 6.75 L18 19
 arc line+accent G 12 4.75 13 215 145
 > l2 rot@12,4.75 0:0 220:22:io 640:0:p
 > arc trim 0:0 220:0 640:1:p
@@ -402,8 +401,8 @@ b body+accent R 14 8.75 5 8.5 1.5
 @align-middle Align Middle | layout arrange objects vertical center
 : Both blocks settle on the centre line.
 g line M2.5 12 H21.5
-a body+halo+accent R 5 4.5 5 15 1.5
-b body+halo+accent R 14 7 5 10 1.5
+a body+halo+accent R 5.75 4.5 4.5 15 1.5
+b body+halo+accent R 13.75 7 4.5 10 1.5
 > a y 0:-3 380:0:b
 > b y 0:4 440:0:b
 > a,b o 0:0 90:1:l
@@ -419,8 +418,8 @@ f line+accent M3 6.5 V3 H6.5 M17.5 3 H21 V6.5 M21 17.5 V21 H17.5 M6.5 21 H3 V17.
 
 @ungroup Ungroup | separate detach objects
 : The two shapes come free of each other.
-a body+accent R 3 3 9 9 2
-b body+halo+accent R 12 12 9 9 2
+a body+accent R 3 3 8 8 2
+b body+accent R 13 13 8 8 2
 > a x 0:1.75 420:0:b
 > a y 0:1.75 420:0:b
 > b x 0:-1.75 420:0:b
@@ -607,7 +606,7 @@ c line M14.5 21 H20
 @component-set Variants | component states design system
 : The property switches between its variants.
 f line M9 2.75 H6~3 H2.75~3 V6 M2.75 9.5 V14.5 M2.75 18 V21.25~3 H6 M9.5 21.25 H14.5 M18 21.25 H21.25~3 V18 M21.25 14.5 V9.5 M21.25 6 V2.75~3 H18 M14.5 2.75 H12.5
-a body+accent N 8.25 12 3.4 4 0 0.7
-b body N 15.75 12 3.4 4 0 0.7
-> a x 0:0 360:7.5:io 361:0:h 640:0
-> b x 0:0 360:-7.5:io 361:0:h 640:0
+a body+accent N 8 12 2.7 4 0 0.6
+b body N 16 12 2.7 4 0 0.6
+> a x 0:0 360:8:io 361:0:h 640:0
+> b x 0:0 360:-8:io 361:0:h 640:0

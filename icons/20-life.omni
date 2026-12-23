@@ -109,7 +109,7 @@ g2 line+accent+hidden M10 14.5 V17
 : The door swings on its hinges.
 = door-closed door-open
 f line M5 21.25 V5.5~2.75 V2.75~2.75 H19~2.75 V21.25
-d body+accent M7.75 21.25~0 V5.5~0.6 H16.25~0.6 V21.25~0 Z || M7.75 21.25~0 V5.5~0.6 L13 7.5~0.6 V22.2~0 Z
+d body+accent M7.75 21.25~0 V5.5~0.6 H16.25~0.6 V21.25~0 Z || M7.75 21.25~0 V5.5~0.6 L13.25 7.4~0.6 V21.25~0 Z
 k pip+accent O 13.75 13.5 1 || O 11.25 14.5 0.9
 l line M2.75 21.25 H21.25
 > d,k d 0-400:io
@@ -187,20 +187,20 @@ b body R 3.25 3 17.5 18 3
 l detail M3.25 8 H20.75
 k1 pip O 7 5.5 0.85
 k2 pip O 10 5.5 0.85
-w detail R 7 11.25 10 6.5 1.3
-h1 detail+accent M10.25 13 C9.6 14 10.9 15 10.25 16
-h2 detail+accent M13.75 13 C13.1 14 14.4 15 13.75 16
+w detail R 6.5 11 11 7 1.4
+h1 detail+accent M10.25 13.4 C9.7 14.1 10.8 14.9 10.25 15.6
+h2 detail+accent M13.75 13.4 C13.2 14.1 14.3 14.9 13.75 15.6
 > h1 trim 0:0 340:1:o
 > h2 trim 0:0 180:0 520:1:o
 > h1,h2 y 0:0.8 520:0:o
 
 @fan Fan | cooling air ventilation summer
 : The blades run up to speed and coast.
-c line O 12 10 7.25
+c line O 12 10 7.75
 a body+accent M12 10 C10.4 8 10.2 5.8 11.4 4.4 C12.8 5 13.4 7.4 12 10 Z
 b body+accent M12 10 C14.5 9.6 16.5 10.5 17.1 12.3 C15.9 13.2 13.4 12.5 12 10 Z
 d body+accent M12 10 C11.1 12.4 9.3 13.7 7.5 13.3 C7.3 11.8 9.2 10.1 12 10 Z
-s line M12 17.25 V21.25 M8 21.25 H16
+s line M12 17.75 V21.25 M8 21.25 H16
 > a,b,d rot!@12,10 0:0 900:720:s
 
 @candle Candle | light flame wax scent

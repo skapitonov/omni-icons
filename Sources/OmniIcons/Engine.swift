@@ -268,8 +268,9 @@ enum Engine {
             }
             let closed = p.role != .line && p.role != .detail
             if p.halo != nil {
+                // A closed shape simply covers what is behind it. Only the solid variant, where both are one color, needs a gap.
                 if closed { fill(erase: true) }
-                stroke(width: (p.role == .body || !closed ? w : 0) + cfg.gap * 2 * st.grow, erase: true)
+                if !closed || solid { stroke(width: (p.role == .body || !closed ? w : 0) + cfg.gap * 2 * st.grow, erase: true) }
             }
             switch p.role {
             case .body:

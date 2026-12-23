@@ -159,3 +159,32 @@ private func text(_ ops: [PaintOp]) -> String {
         return Array(UnsafeBufferPointer(start: ctx.data!.assumingMemoryBound(to: UInt8.self), count: s * s))
     }
 }
+
+/// Nothing in a drawing may look like a mistake: no doubled strokes, stubs, specks, pinholes or hairline gaps.
+@Suite struct Drawing {
+    /// Joins that measure as flaws but are drawn on purpose.
+    static let intended: Set<String> = [
+        "butterfly doubled", "door-closed doubled", "eyedropper doubled", "tent doubled", "typography doubled", // parts that share an edge
+        "guitar stub", "flower stub",                                                                          // the neck runs into the sound hole, the stem passes its leaf
+        "speaker speck", "language speck",                                                                     // a small tweeter, the counter of the A
+        "neural-network hairline",                                                                             // edges that meet in a node
+    ]
+
+    @Test(arguments: library.categories.map(\.id), [OmniConfig.Variant.outline, .solid]) func isClean(_ category: String, _ variant: OmniConfig.Variant) {
+        let config = OmniConfig { $0.variant = variant }
+        for icon in library.icons where icon.cat == category { for state in 0..<(icon.states?.count ?? 1) {
+            var audit = Audit(icon: icon, state: state, config: config)
+            for f in audit.run() where !Self.intended.contains("\(f.glyph) \(f.kind)") {
+                if f.kind == "hairline", let gap = f.detail.split(separator: " ").last.flatMap({ Double($0) }), gap >= 0.2 { continue }
+                Issue.record("\(f.glyph): \(f.kind), \(f.detail)")
+            }
+        } }
+    }
+
+    /// The detector has to be able to fail. This is the cursor as it shipped in 1.1, with one click mark on top of another.
+    @Test func catchesADoubledStroke() throws {
+        let json = #"{"id":"x","title":"","cat":"","tags":[],"about":"","dur":1,"tracks":[],"parts":[{"id":"a","role":"line","g":[{"v":[[3.25,6.75,0],[2.5,6.75,0]]}]},{"id":"b","role":"line","g":[{"v":[[2.75,6.25,0],[3.75,6.25,0]]}]}]}"#
+        var audit = Audit(icon: try JSONDecoder().decode(OmniIconData.self, from: Data(json.utf8)), state: 0, config: .init())
+        #expect(audit.run().contains { $0.kind == "doubled" })
+    }
+}

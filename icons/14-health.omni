@@ -34,7 +34,7 @@ s detail+accent M9.24 9.24 L14.76 14.76
 @syringe Syringe | vaccine injection medical shot
 : The plunger goes down and a drop forms at the needle.
 b body M9 7.6~0.6 L16.4 15~0.6 L11.6 19.8~2 L4.2 12.4~0.6 Z
-n line M6.6 17.4 L2.75 21.25
+n line M7.9 16.1 L2.75 21.25
 p line+accent M12.7 11.3 L19 5
 h line+accent M16.8 2.8 L21.2 7.2
 t line M7 5.6 L18.4 17
@@ -91,11 +91,11 @@ d detail M9.5 21 V16.75~0.8 H14.5~0.8 V21
 : The beacon flashes twice on the way.
 b body M2 7.5~2 H13.5 V17.5 H2~2 Z
 c body M13.5 10 H18~1.4 L22 13.75~1 V17.5~1.4 H13.5 Z
-v detail M7.75 9.75 V14.25
-h detail M5.5 12 H10
+v detail M7.5 9.9 V13.4
+h detail M5.75 11.65 H9.25
 l line+accent M6.5 4.75 H9
 w1 body+halo O 6.5 17.75 2
-w2 body+halo O 17.25 17.75 2
+w2 body+halo O 17.5 17.75 2
 > l o 0:1 100:0.15:h 220:1:h 340:0.15:h 460:1:h 580:0.15:h 700:1:h 840:1
 > b,c,v,h,l y 0:0 200:-0.5:s 400:0.3:s 640:0:s
 
@@ -155,7 +155,7 @@ l line M4.5 21 C8 17.6 16 17.6 19.5 21
 : The Zs drift up one after another.
 a line+accent M3.5 12.5 H11~0.6 L3.5 21~0.6 H11
 b line+accent M13 7.5 H18~0.6 L13 13~0.6 H18
-c line+accent M18.5 2.75 H21.5~0.4 L18.5 6~0.4 H21.5
+c line+accent M19 2.5 H21.75~0.4 L19 5.5~0.4 H21.75
 > a o 0:1 80:0.2:l 200:0.2 360:1:l
 > b o 0:1 80:0.2:l 340:0.2 500:1:l
 > c o 0:1 80:0.2:l 480:0.2 640:1:l

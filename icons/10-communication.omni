@@ -24,8 +24,8 @@ d3 pip+accent O 16 10.4 1.25
 
 @chats Chats | conversation discussion messages group
 : One speaks, the other answers.
-a line+accent M17.25 8.75 H21.5~3 V18~3 H19.5 V20.75~0.8 L16.4 18~0.6 H10.5~3 V16.5
-b body M2.5 3.25~3 H15.25~3 V12.75~3 H8.6 L5.5 15.5~0.8 V12.75~0.6 H2.5~3 Z
+a body+accent M10 8.75~2.5 H21.5~3 V18~3 H19.5 V20.75~0.8 L16.4 18~0.6 H10~2.5 Z
+b body+halo M2.5 3.25~3 H15.25~3 V12.75~3 H8.6 L5.5 15.5~0.8 V12.75~0.6 H2.5~3 Z
 > b s@5.5,15.5 0:1 120:1.07:o 320:1:s
 > a s@19.5,20.75 0:1 300:1 420:1.09:o 640:1:s
 
@@ -169,9 +169,9 @@ s2 detail+accent M17.5 11.5 V9.5
 f body O 12 12 9.25
 e1 pip O 8.75 9.75 1.2
 e2 pip O 15.25 9.75 1.2
-m detail M8 16.5 C9 15.1 10.4 14.4 12 14.4 C13.6 14.4 15 15.1 16 16.5
-t line+accent+halo M17.75 12 V13.5
-> t y 0:0 440:5:i 441:0:h 700:0
+m detail M8.5 16.5 C9.4 15.2 10.6 14.6 12 14.6 C13.4 14.6 14.6 15.2 15.5 16.5
+t detail+accent M17 12.25 V13.5
+> t y 0:0 440:4:i 441:0:h 700:0
 > t o 0:1 320:1 430:0:l 460:0 680:1:l
 > e1,e2 sy@12,9.75 0:1 160:0.6:s 520:0.6 700:1:s
 
@@ -258,7 +258,7 @@ t detail+accent M8.5 11.5 L11 14~0.6 L15.75 8.75
 @language Language | speech a z letters locale
 : The two letters pass each other.
 b body O 12 12 9.25
-a detail+accent M6.75 14.5 L9 8.5~0.4 L11.25 14.5 M7.5 12.75 H10.5
-z detail+accent M13.5 9.5 H17.25~0.3 L13.5 14.5~0.3 H17.25
+a detail+accent M5.9 15 L8.4 8.4~0.4 L10.9 15 M6.8 12.9 H10
+z detail+accent M13.9 9 H17.5~0.3 L13.9 15~0.3 H17.75
 > a y 0:0 220:-0.9:io 520:0.5:io 740:0:s
 > z y 0:0 220:0.9:io 520:-0.5:io 740:0:s

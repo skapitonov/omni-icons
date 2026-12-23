@@ -3,7 +3,7 @@
 @coffee Coffee | cup drink break cafe hot
 : Steam rises from the cup in turn.
 c body M3.75 9.5~0.6 H17.25~0.6 V15.5~4.5 V20.5~4.5 H3.75~4.5 Z
-h line M17.25 11.25 H18.5 C20.2 11.25 21.5 12.5 21.5 14.1 C21.5 15.8 20.2 17 18.5 17 H16.9
+h line M17.25 11.25 H18.5 C20.2 11.25 21.5 12.5 21.5 14.1 C21.5 15.8 20.2 17 18.5 17 H17.2
 s1 line+accent M7.25 6.5 C6.3 5.2 8.2 4.3 7.25 3
 s2 line+accent M10.5 6.5 C9.55 5.2 11.45 4.3 10.5 3
 s3 line+accent M13.75 6.5 C12.8 5.2 14.7 4.3 13.75 3
@@ -55,8 +55,7 @@ box body M5 9.5 C7 11.8 17 11.8 19 9.5 L17.75 21~1.6 H6.25~1.6 Z
 : The scoop softens into the cone and lifts again.
 sc body+accent M5.25 11.5 C5.25 6.6 8.2 2.75 12 2.75 C15.8 2.75 18.75 6.6 18.75 11.5 Z
 cone body M6 11.5 H18 L12 21.5~1.2 Z
-w1 detail M8.4 15.6 L12.5 11.5
-w2 detail M10.6 19.2 L16.4 13.6
+w1 detail M9.2 16.8 L15.2 11.5
 > sc sy@12,11.5 0:1 260:0.9:s 460:1.03:s 660:1:s
 > sc sx@12,11.5 0:1 260:1.05:s 460:0.99:s 660:1:s
 
@@ -97,10 +96,9 @@ k2 dot+accent O 20.5 6.75 0.9
 
 @candy Candy | sweet treat wrapper sugar
 : The wrapper twists at both ends.
-b body O 12 12 4.75
-s detail M9 14.75 L14.75 9
-l body+accent M8 14 L7.4 18.6~0.8 L5.6 16.4~0.6 L3 16.2~0.8 Z
-r body+accent M16 10 L16.6 5.4~0.8 L18.4 7.6~0.6 L21 7.8~0.8 Z
+b body O 12 12 4.1
+l body+accent M9.1 14.9~0.2 L8.7 21~1 L3 15.3~1 Z
+r body+accent M14.9 9.1~0.2 L15.3 3~1 L21 8.7~1 Z
 > l rot@8,15 0:0 160:-22:io 380:14:io 600:0:s
 > r rot@16,9 0:0 160:-22:io 380:14:io 600:0:s
 
@@ -134,8 +132,8 @@ c detail+accent M17.63 8.75 L6.37 15.25
 @carrot Carrot | vegetable healthy vegan
 : The tops are tugged and the carrot stays put.
 b body M14.6 9.4 C16.4 11.2 16.2 13.4 14.6 14.8 L4.6 21 C3.6 21.6 2.4 20.4 3 19.4 L9.2 9.4 C10.6 7.8 12.8 7.6 14.6 9.4 Z
-r1 detail M9.4 12.4 L11.4 14.4
-r2 detail M7.4 16 L9 17.6
+r1 detail M10.3 11.6 L12.2 13.5
+r2 detail M7.6 15.4 L9.2 17
 t1 line+accent M14.8 9.2 C15 6.6 16 4.6 18 3
 t2 line+accent M14.8 9.2 C17.4 9 19.4 8 21 6
 > t1 rot@14.8,9.2 0:0 160:-14:o 340:9:s 540:0:s
@@ -167,8 +165,8 @@ s2 detail+accent M12.5 6.4 L14.5 13
 @noodles Noodles | ramen bowl soup asian
 : The noodles are lifted and lowered into the bowl.
 b body M2.75 12 H21.25 C21.25 16.6 17.8 20.25 14.5 20.25 H9.5 C6.2 20.25 2.75 16.6 2.75 12 Z
-n1 line+accent M8 12 V4
-n2 line+accent M11 12 V3.4
+n1 line+accent M8 12 V4.29
+n2 line+accent M11 12 V3.86
 s1 line M3 5 L20.5 2.5
 s2 line M3 8.25 L20.5 7
 > n1,n2 y 0:0 260:-1.4:io 520:0:io 780:0
@@ -200,16 +198,16 @@ b2 detail M12 12.5 V17
 g body M3.25 4 H20.75~0.8 L12 13.5~0.8 Z
 st line M12 13.5 V21
 bs line M8 21.25 H16
-s line+halo+accent M11 9.5 L17 2.5
+s line+accent M11 9.25 L17 2.5
 o dot+accent O 11 9.25 1.7
 > s,o rot@13,6.5 0:0 220:16:io 480:-14:io 740:0:s
 
 @tea Tea | cup teabag drink hot
 : The bag is dipped twice.
 c body M4 9 H17 V15.5~5 V20.5~5 H4~5 Z
-h line M17 11 H18.25 C20 11 21.25 12.2 21.25 13.8 C21.25 15.4 20 16.75 18.25 16.75 H16.6
-t line+accent M10.5 3 V9
-tg body+halo+accent R 8.5 11 4 4.5 1
+h line M17 11 H18.25 C20 11 21.25 12.2 21.25 13.8 C21.25 15.4 20 16.75 18.25 16.75 H16.95
+t line+accent M10.5 3 V11.75
+tg detail+accent R 8.5 11.75 4 4.25 1
 > t,tg y 0:0 160:-1.6:o 320:0.6:i 480:-1:o 640:0:i
 
 @bottle Water Bottle | drink hydration plastic

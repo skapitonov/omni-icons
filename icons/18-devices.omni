@@ -129,13 +129,11 @@ c pip O 12 12.5 1
 : The fans spin up.
 b body R 4.5 6 17 11 2.4
 br line M2.5 4 V20
-f1 detail O 9.75 11.5 2.75
-f2 detail O 16.25 11.5 2.75
-s1 detail+accent M9.75 11.5 V8.75
-s2 detail+accent M16.25 11.5 V8.75
+f1 detail+accent G 9.4 11.5 2.3 40 320
+f2 detail+accent G 16.6 11.5 2.3 40 320
 p line M8 17 V19.5 H14 V17
-> s1 rot!@9.75,11.5 0:0 860:720:s
-> s2 rot!@16.25,11.5 0:0 860:-720:s
+> f1 rot!@9.4,11.5 0:0 860:720:s
+> f2 rot!@16.6,11.5 0:0 860:-720:s
 
 @calculator Calculator | math numbers finance count
 : Two keys are pressed and the sum appears.

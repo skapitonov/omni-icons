@@ -62,7 +62,7 @@ l1 line M3 6.5 H21
 l2 line M3 12 H21
 l3 line M3 17.5 H21
 k1 body+halo+accent O 15.5 6.5 2
-k2 body+halo+accent O 8 12 2
+k2 body+halo+accent O 8.5 12 2
 k3 body+halo+accent O 13.5 17.5 2
 > k1 x 0:0 280:-6:io 640:0:io
 > k2 x 0:0 80:0 360:7:io 720:0:io
@@ -399,7 +399,7 @@ needle line M12 15.25 V21
 
 @flag Flag | report mark milestone country
 : The cloth swells and falls back against the pole.
-pole line M5 21.25 V3.25
+pole line M5 21.25 V4.25
 cloth body+accent M5 4.25 C7.5 2.75 10 3 12.25 4.25 C14.5 5.5 17 5.75 19.5 4.25 V13.75 C17 15.25 14.5 15 12.25 13.75 C10 12.5 7.5 12.25 5 13.75 Z
 > cloth sx@5,9 0:1 180:0.86:s 360:1.05:s 540:0.93:s 760:1:s
 > cloth rot@5,9 0:0 180:3:s 360:-3:s 540:2:s 760:0:s
@@ -613,8 +613,8 @@ l2 detail M8 15 H13
 
 @history History | recent past undo time log
 : The hands wind back.
-a line M4 12.5 A8.25 1 1 6.6 18
-t line M1.75 9.75 L4 12.25~0.4 L6.75 10
+a line M4 12.25 A8.25 1 1 6.6 17.9
+t line M1.75 9.6 L4 12.25~0 L6.75 10
 h line+accent M12.5 7.5 V12.25~0.4 L15.75 14.25
 > h rot!@12.5,12.25 0:0 640:-360:s
 > a rot@12.3,12.25 0:0 240:-14:s 640:0:s
@@ -650,7 +650,7 @@ k detail+accent M17.25 10 V14
 
 @incognito Private | incognito anonymous hidden browsing
 : The hat is tipped.
-h body+accent M6 9.5 L7.6 4.4 C7.9 3.4 8.9 3 9.9 3.3 L12 4 L14.1 3.3 C15.1 3 16.1 3.4 16.4 4.4 L18 9.5 Z
+h body+accent M6 9.75 L7.6 4.4 C7.9 3.4 8.9 3 9.9 3.3 L12 4 L14.1 3.3 C15.1 3 16.1 3.4 16.4 4.4 L18 9.75 Z
 b line+accent M2.75 9.75 H21.25
 l body O 7 16.75 3.25
 r body O 17 16.75 3.25
@@ -663,7 +663,7 @@ c line M10.25 16 C11 15.2 13 15.2 13.75 16
 h body O 8.5 7.5 4
 b line M2.5 20 C2.5 16.6 5 14.5 8.5 14.5 C9.6 14.5 10.6 14.7 11.4 15.1
 k body+accent O 17.5 11.5 3
-s line+accent M17.5 14.5 V21~0.4 L19.5 19.2 M17.5 17.75 H19.25
+s line+accent M17.5 14.5 V21.25 M17.5 18 H20 M17.5 21.25 H19.5
 > k,s rot@17.5,11.5 0:0 160:-14:s 420:24:io 560:24 780:0:io
 
 @drag-handle Drag Handle | reorder grip move sort
@@ -704,7 +704,7 @@ b body M13.5 4 H21.25~3 V20~3 H13.5 Z
 : The body drops down out of its header.
 = row-collapsed row-expanded
 h body R 2.75 8.5 18.5 7 2.5 || R 2.75 3 18.5 7 2.5
-b line+accent M4 15.5 H20 V15.6 H4 Z || M4 12.5~2 H20~2 V21~2 H4~2 Z
+b body+accent M4 15.5 H20 V15.6 H4 Z || M4 12.5~2 H20~2 V21~2 H4~2 Z
 c detail+accent M15 11.25 L16.75 13~0.5 L18.5 11.25 || M15 7.4 L16.75 5.65~0.5 L18.5 7.4
 > h,b,c d 0-340:io
 > b o 0|1 60-200:l
@@ -728,7 +728,7 @@ s line+halo M3.5 3.5 L20.5 20.5
 @rating-half Half Star | review rating partial
 : The second half fills in, then drains.
 s body S 12 12.6 9.6 4.5 5 1
-f glyph+accent+clip:1,1,11,22 S 12 12.6 7.4 3.5 5 0.8
+f fill+accent+clip:1,1,11,22 S 12 12.6 9.6 4.5 5 1
 > f o 0:1 120:0.2:l 460:1:o
 > f sy@12,21 0:1 120:0.3:i 460:1:o
 > s s@12,12.6 0:1 400:1 500:1.05:o 700:1:s

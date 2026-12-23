@@ -6,7 +6,7 @@ Icons live in `icons/*.omni`, one file per category. Add or edit a block, then:
 python3 tools/build.py          # validates, then writes the JSON, JS and Swift names
 swift build && .build/debug/omni strip --out strip.png my-icon   # look at every frame
 swift build && .build/debug/omni sheet --out sheet.png my-icon   # outline, duotone, solid
-swift test                      # both engines agree, gestures land on rest
+swift test                      # engines agree, gestures land on rest, drawings have no stray marks
 .build/debug/omni svg --out svg # refresh the static files
 ```
 
@@ -44,7 +44,7 @@ clapper line+accent M9.75 19.75 C10.2 20.7 11 21.25 12 21.25 C13 21.25 13.8 20.7
 
 `dot` and `pip` take only `O x y r`; they grow with stroke width and turn square at roundness 0.
 
-Flags: `accent` (the part that moves; every icon has one), `halo` (clears a gap around the part), `hidden` (invisible at rest, for sparks and ripples), `thin` (follows the detail weight), `clip:partId` or `clip:x,y,w,h`.
+Flags: `accent` (the part that moves; every icon has one), `halo` (covers what is behind the part, with a clear gap around strokes and in solid), `hidden` (invisible at rest, for sparks and ripples), `thin` (follows the detail weight), `clip:partId` or `clip:x,y,w,h`.
 
 ## Paths
 

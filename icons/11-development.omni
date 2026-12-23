@@ -92,11 +92,9 @@ t line+accent M8.75 14.75 L12 11.5~0.6 L15.25 14.75
 @cloud-sync Cloud Sync | refresh update backup storage
 : The arrows go half a turn inside the cloud and land on each other.
 c body M7 19.25 C4.4 19.25 2.5 17.3 2.5 14.9 C2.5 12.6 4.2 10.8 6.4 10.6 C6.8 7.4 9.3 5 12.5 5 C15.6 5 18.1 7.2 18.6 10.2 C20.5 10.6 21.75 12.3 21.75 14.4 C21.75 17.1 19.7 19.25 17.1 19.25 Z
-a detail+accent G 12 13.25 3.2 285 400
-at detail+accent M14.9 8.9 V11.2~0.4 H12.6
-b detail+accent G 12 13.25 3.2 105 220
-bt detail+accent M9.1 17.6 V15.3~0.4 H11.4
-> a,b,at,bt rot!@12,13.25 0:0 520:180:io 600:180
+a detail+accent G 12 13.1 3.3 92 420
+at detail+accent M15.15 9.3 V11.5~0.4 H12.95
+> a,at rot!@12,13.1 0:0 120:-20:s 680:360:p
 
 @api API | braces json object endpoint
 : A request goes in, the response comes out.
@@ -112,9 +110,9 @@ c dot+accent O 15 12 1.15
 
 @webhook Webhook | event callback trigger integration
 : An event at one node sets off the next, round the triangle.
-a line+accent M12 7 L7.4 15.4
-b line+accent M9.25 17.75 H15.6
-c line+accent M16.6 15.4 L13.4 9.4
+a line+accent M10.79 7.97 L7.21 15.28
+b line+accent M8.75 17.75 H15.25
+c line+accent M16.79 15.28 L13.21 7.97
 n1 body O 12 5.5 2.75
 n2 body O 6 17.75 2.75
 n3 body O 18 17.75 2.75
