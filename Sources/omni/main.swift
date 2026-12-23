@@ -25,13 +25,18 @@ let icons = lib.icons.filter { ids.isEmpty ? cats?.contains($0.cat) ?? true : id
 if icons.isEmpty { print("no matching icons"); exit(1) }
 
 @MainActor func png(_ w: Int, _ h: Int, _ draw: (CGContext) -> Void) {
-    let ctx = CGContext(data: nil, width: w, height: h, bitsPerComponent: 8, bytesPerRow: 0, space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+    guard w > 0, h > 0, let ctx = CGContext(data: nil, width: w, height: h, bitsPerComponent: 8, bytesPerRow: 0, space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)
+    else { print("cannot make an image of \(w)x\(h)"); exit(1) }
     ctx.setFillColor(.white); ctx.fill(CGRect(x: 0, y: 0, width: w, height: h))
     ctx.translateBy(x: 0, y: CGFloat(h)); ctx.scaleBy(x: 1, y: -1)
     draw(ctx)
     let rep = NSBitmapImageRep(cgImage: ctx.makeImage()!)
     let out = opts["out"] ?? "\(command).png"
-    try! rep.representation(using: .png, properties: [:])!.write(to: URL(fileURLWithPath: out))
+    let url = URL(fileURLWithPath: out)
+    do {
+        try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
+        try rep.representation(using: .png, properties: [:])!.write(to: url)
+    } catch { print("cannot write \(out): \(error.localizedDescription)"); exit(1) }
     print("\(out)  \(w)x\(h)")
 }
 func label(_ s: String, _ x: Double, _ y: Double, _ ctx: CGContext) {
