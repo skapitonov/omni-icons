@@ -21,12 +21,23 @@ export function configure(config) { Object.assign(defaults, config); mounted.for
 /** { icon, state } for an icon id ("play-pause") or a state name ("pause"); undefined if unknown. */
 export const find = (name) => byName.get(name);
 
+/** Best matches first: a whole word in the name, then the start of one, then search words. */
 export function search(query) {
-  const words = query.toLowerCase().split(/\s+/).filter(Boolean);
-  return lib.icons.filter((i) => {
-    const hay = [i.id, i.title, i.cat, ...i.tags, ...(i.states || [])].join(" ").toLowerCase();
-    return words.every((w) => hay.includes(w));
-  });
+  const tokens = (s) => s.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean), words = tokens(query);
+  if (!words.length) return lib.icons;
+  return lib.icons.map((icon) => {
+    const names = tokens([icon.id, icon.title, ...(icon.states || [])].join(" ")), tags = tokens(icon.tags.join(" ") + " " + icon.cat);
+    let score = 0;
+    for (const w of words) {
+      if (names.includes(w)) score += names[0] === w ? 0 : 1;
+      else if (names.some((n) => n.startsWith(w))) score += 2;
+      else if (tags.includes(w)) score += 3;
+      else if (tags.some((n) => n.startsWith(w))) score += 4;
+      else return null;
+    }
+    if ([icon.id, ...(icon.states || [])].includes(words.join("-"))) score -= 1; // the exact name
+    return { score, icon };
+  }).filter(Boolean).sort((a, b) => a.score - b.score).map((r) => r.icon);
 }
 
 const need = (name) => { const f = byName.get(name); if (!f) throw new Error(`Omni Icons: no icon named "${name}"`); return f; };

@@ -1,6 +1,6 @@
 # Omni Icons: guide for coding agents
 
-661 parametric, animated icons (706 glyphs, 40 morph sets) in 19 categories. One source, two renderers that draw the same thing: `web/` for browsers, `Sources/OmniIcons` for Apple platforms.
+1,033 parametric, animated icons (1,105 glyphs, 55 morph sets) in 28 categories. One source, two renderers that draw the same thing: `web/` for browsers, `Sources/OmniIcons` for Apple platforms.
 
 ## Find an icon
 
@@ -8,10 +8,12 @@ Names are kebab-case on the web and camelCase in Swift (`play-pause`, `.playPaus
 
 ```bash
 grep -hiE '^@.*(money|payment)' icons/*.omni     # id, title and search tags
-grep -A3 '^@bell ' icons/08-interface.omni       # what it is and how it moves
+grep -A3 '^@bell ' icons/01-interface.omni       # what it is and how it moves
 ```
 
-In code: `search("money")` on the web, `OmniLibrary.shared.search("money")` in Swift. Both list `id`, `title`, `tags`, `about` and `states`.
+Variants follow one pattern: `document-add`, `folder-lock`, `mail-check`, `user-x`, `cloud-alert`. The endings are `add`, `remove`, `check`, `x`, `alert`, `search`, `lock`, `heart`, `star`, `download` and `upload`, on document, folder, clipboard, image, bookmark, mail, comment, bell, phone-call, calendar, shield, cloud, database, server, package, cart, bag, user, location and book. Not every pair exists, so check.
+
+In code: `search("money")` on the web, `OmniLibrary.shared.search("money")` in Swift, best match first. Both list `id`, `title`, `tags`, `about` and `states`.
 
 ## SwiftUI (iOS 17, macOS 14, tvOS 17, watchOS 10, visionOS 1)
 

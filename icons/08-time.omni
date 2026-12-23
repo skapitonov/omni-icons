@@ -1,0 +1,187 @@
+# time | Time & Calendar | Essentials
+
+@sleep-timer Sleep Timer | stop later bedtime countdown
+: The hand counts down and the moon rises.
+c line G 11 13 8.25 88 330
+h line+accent M11 8.75 V13~0.4 L14 14.75
+m body+accent M21.25 6.2 C20.6 8 18.9 9.25 17 9 C15 8.8 13.5 7.1 13.5 5.1 C13.5 3.8 14.1 2.7 15 2 C15 4.6 17.6 7 21.25 6.2 Z
+> h rot!@11,13 0:0 760:-360:s
+> m y 0:0 300:1:s 760:0:o
+
+@stopwatch Stopwatch | timer duration speed lap
+: The crown is pressed and the hand makes one lap.
+crown line+accent M9.75 2.5 H14.25
+neck line M12 2.5 V5
+face body O 12 13.25 8
+hand detail+accent M12 13.25 V9
+side line M18.3 6.2 L19.6 4.9
+> crown y 0:0 80:1:o 220:0:s
+> hand rot!@12,13.25 0:0 120:0 920:360:s
+
+@history History | recent past undo time log
+: The hands wind back.
+a line M4 12.25 A8.25 1 1 6.6 17.9
+t line M1.75 9.6 L4 12.25~0 L6.75 10
+h line+accent M12.5 7.5 V12.25~0.4 L15.75 14.25
+> h rot!@12.5,12.25 0:0 640:-360:s
+> a rot@12.3,12.25 0:0 240:-14:s 640:0:s
+> t rot@12.3,12.25 0:0 240:-14:s 640:0:s
+
+@timer Timer | countdown stopwatch time limit
+: The wedge of time runs out.
+o line G 12 13 8.25 0 360
+k line M10 2.5 H14
+n line M12 2.5 V4.75
+w fill+accent M12 13 V8.25 A4.75 0 1 16.75 13 Z
+> w rot!@12,13 0:0 760:360:s
+> k y 0:0 80:0.8:o 220:0:s 760:0
+
+@calendar Calendar | date schedule month event
+: The page is torn off and today comes up.
+box body R 3 4.5 18 16.5 3.5
+r1 line M8 2.75 V6.25
+r2 line M16 2.75 V6.25
+top detail M3 9.75 H21
+day glyph+accent R 13 13 4.5 4.5 1.2
+> day y 0:0 160:-1:s 300:3.5:i 301:-3:h 520:0:b
+> day o 0:1 180:1 280:0:l 320:0 420:1:l
+
+@clock Clock | time hour schedule history
+: The minute hand makes its round and the hour hand moves up.
+face body O 12 12 9.25
+m detail+accent M12 12 V6.75
+h detail M12 12 L15.5 14
+> m rot!@12,12 0:0 900:360:s
+> h rot@12,12 0:0 900:30:s 1100:0:io
+
+@calendar-check Booked | calendar confirm appointment scheduled
+: The day is ticked off.
+b body R 3 4.5 18 16.5 3.5
+r1 line M8 2.75 V6.25
+r2 line M16 2.75 V6.25
+t detail M3 9.75 H21
+c detail+accent M8.5 15 L11 17.5~0.6 L15.75 12.75
+> c trim 0:0 360:1:p
+> r1,r2 y 0:0 300:0 400:0.6:o 560:0:s
+
+@calendar-add Add Event | calendar new schedule plus
+: The plus lands on the day.
+b body R 3 4.5 18 16.5 3.5
+r1 line M8 2.75 V6.25
+r2 line M16 2.75 V6.25
+t detail M3 9.75 H21
+v detail+accent M12 12.25 V18.25
+h detail+accent M9 15.25 H15
+> v,h y 0:-3 260:0.5:i 400:0:s
+> v,h s@12,15.25 0:0 220:1:o
+
+@cron Scheduled Job | cron timer automation recurring task
+: The hand comes round and the job runs.
+c line G 10.5 10.5 8 160 460
+h line+accent M10.5 6 V10.5~0.4 L13 12
+p body+accent M14.75 14.5~0.9 L21.5 18.25~0.9 L14.75 22~0.9 Z
+> h rot!@10.5,10.5 0:0 520:360:s
+> p s@17,18.25 0:1 480:1 600:1.18:o 800:1:s
+
+@hourglass Hourglass | time wait loading sand
+: The sand runs out and the glass is turned.
+t line M5.5 3 H18.5
+b line M5.5 21 H18.5
+g body M7 3 V6.6 C7 9.4 10.4 10.4 10.4 12 C10.4 13.6 7 14.6 7 17.4 V21 H17 V17.4 C17 14.6 13.6 13.6 13.6 12 C13.6 10.4 17 9.4 17 6.6 V3 Z
+s1 detail+accent M9.75 7 H14.25
+s2 detail+accent M9.75 17 H14.25
+> t,b,g,s1,s2 rot!@12,12 0:0 440:0 960:180:io
+> s1 sx@12,7 0:1 400:0.3:io 960:1:io
+> s2 sx@12,17 0:1 400:1.2:io 960:1:io
+
+@alarm-clock Alarm | clock wake morning time
+: The bells ring it awake.
+c body O 12 13 7.5
+h detail M12 9 V13~0.4 L14.5 14.5
+b1 line+accent M2.75 7.5 L6.5 4
+b2 line+accent M21.25 7.5 L17.5 4
+l1 line M6.8 18.4 L5 20.75
+l2 line M17.2 18.4 L19 20.75
+> c,h,l1,l2 rot@12,13 0:0 80:-5:s 160:5:s 240:-5:s 320:5:s 400:-3:s 520:0:s
+> b1 rot@4.6,5.8 0:0 60:-16:s 140:10:s 220:-16:s 300:10:s 420:0:s 520:0
+> b2 rot@19.4,5.8 0:0 60:16:s 140:-10:s 220:16:s 300:-10:s 420:0:s 520:0
+
+@calendar-remove Calendar Remove | date schedule event day minus delete less
+: The rings lift and the minus draws away.
+b body R 3 4.5 18 16.5 3.5
+r line M8 2.75 V6.25 M16 2.75 V6.25
+c detail M3 9.75 H21
+m detail+accent M9.4 15.3 H14.6
+> r y 0:0 100:-0.7:o 270:0:i
+> m sx@14.6,15.3 0:0 170:0 480:1:o
+
+@calendar-x Calendar Cancel | date schedule event day delete close reject failed cross error
+: The rings lift and the cross turns in and settles.
+b body R 3 4.5 18 16.5 3.5
+r line M8 2.75 V6.25 M16 2.75 V6.25
+c detail M3 9.75 H21
+m detail+accent M9.97 13.27 L14.03 17.33 M14.03 13.27 L9.97 17.33
+> r y 0:0 100:-0.7:o 270:0:i
+> m rot!@12,15.3 0:-90 180:-90 490:0:b
+> m s@12,15.3 0:0 180:0 490:1:o
+
+@calendar-alert Calendar Alert | date schedule event day warning problem important exclamation
+: The rings lift and the mark drops with a knock.
+b body R 3 4.5 18 16.5 3.5
+r line M8 2.75 V6.25 M16 2.75 V6.25
+c detail M3 9.75 H21
+m detail+accent M12 12.7 V15.69
+n pip+accent O 12 17.9 0.95
+> r y 0:0 100:-0.7:o 270:0:i
+> m,n y 0:0 130:-0.9:o 250:0.5:i 500:0:s
+
+@calendar-search Calendar Search | date schedule event day find look magnify
+: The rings lift and the lens looks from side to side.
+b body R 3 4.5 18 16.5 3.5
+r line M8 2.75 V6.25 M16 2.75 V6.25
+c detail M3 9.75 H21
+m detail+accent O 11.53 14.83 1.77
+n detail+accent M12.8 16.1 L14.6 17.9
+> r y 0:0 100:-0.7:o 270:0:i
+> m,n x 0:0 110:-1:io 230:0.8:io 510:0:io
+> m,n y 0:0 110:0.5:io 230:-0.5:io 510:0:io
+
+@calendar-heart Calendar Favorite | date schedule event day love like
+: The rings lift and the heart beats once.
+b body R 3 4.5 18 16.5 3.5
+r line M8 2.75 V6.25 M16 2.75 V6.25
+c detail M3 9.75 H21
+m glyph+accent M12 17.9 C10.05 16.6 9.01 15.43 9.01 14.21 C9.01 13.17 9.71 12.57 10.54 12.57 C11.22 12.57 11.74 12.96 12 13.53 C12.26 12.96 12.78 12.57 13.46 12.57 C14.29 12.57 14.99 13.17 14.99 14.21 C14.99 15.43 13.95 16.6 12 17.9 Z
+> r y 0:0 100:-0.7:o 270:0:i
+> m s@12,15.3 0:1 120:1.25:o 240:0.95:s 520:1:s
+
+@calendar-star Calendar Starred | date schedule event day favorite featured important
+: The rings lift and the star turns into place.
+b body R 3 4.5 18 16.5 3.5
+r line M8 2.75 V6.25 M16 2.75 V6.25
+c detail M3 9.75 H21
+m glyph+accent S 12 15.43 2.99 1.4 5 0.35
+> r y 0:0 100:-0.7:o 270:0:i
+> m rot@12,15.3 0:-72 190:-72 530:0:o
+> m s@12,15.3 0:0 190:0 530:1:b
+
+@snooze Snooze | alarm sleep later delay reminder
+: The clock nods off again.
+c body O 11 13.5 7.25
+z detail+accent M8.75 10.75 H13.25~0.4 L8.75 16.25~0.4 H13.25
+a line M3.5 5.5 L6 3.5
+d line+accent M17 3 H21~0.4 L17 7.5~0.4 H21
+> z s@11,13.5 0:1 200:0.8:s 480:1.05:s 700:1:s
+> d y 0:0 160:1:s 640:0:o
+> d o 0:1 160:0.25:l 480:1:l
+
+@calendar-range Date Range | calendar period days trip booking
+: The days fill in from start to finish.
+b body R 3 4.5 18 16.5 3.5
+r line M8 2.75 V6.25 M16 2.75 V6.25
+t detail M3 9.75 H21
+l detail+accent M7.5 15.25 H16.5
+s pip+accent O 7.5 15.25 1.3
+e pip+accent O 16.5 15.25 1.3
+> l trim 0:0 80:0 400:1:io
+> e s@16.5,15.25 0:0 340:0 540:1:b

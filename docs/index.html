@@ -34,7 +34,7 @@
 <div class="app">
   <main>
     <h1>Omni Icons</h1>
-    <p>Point at an icon to see it move. Click to copy its SVG with the current settings; stateful icons also change state.</p>
+    <p>Point at an icon to see it move. Click to copy its SVG with the current settings.</p>
     <input type="search" id="q" placeholder="Search icons" aria-label="Search icons">
     <div id="out"></div>
   </main>
@@ -62,23 +62,28 @@ function set(k, v) { cfg[k] = v; configure(cfg); }
 let timer;
 function toast(text) { $("toast").textContent = text; $("toast").classList.add("on"); clearTimeout(timer); timer = setTimeout(() => $("toast").classList.remove("on"), 1400); }
 
+const glyphs = (i) => (i.states ?? [i.id]).map((name) => ({ i, name }));
+function cell({ i, name }) {
+  const icon = document.createElement("omni-icon"); icon.setAttribute("name", name);
+  const b = el("button", { title: i.about, ariaLabel: name }, icon, el("small", { textContent: name }));
+  b.onclick = async () => {
+    try { await navigator.clipboard.writeText(toSVG(name, cfg)); toast(`Copied ${name}`); } catch { toast("The browser blocked the clipboard"); }
+  };
+  if (i.states) { // point at a morphing icon to see where it goes next
+    const next = i.states[(i.states.indexOf(name) + 1) % i.states.length];
+    b.onpointerenter = () => icon.setAttribute("name", next); b.onpointerleave = () => icon.setAttribute("name", name);
+  }
+  return b;
+}
+const grid = (list) => el("div", { className: "grid" }, ...list.flatMap(glyphs).map(cell));
 function render() {
-  const found = search($("q").value);
+  const q = $("q").value.trim(), found = search(q);
+  if (!found.length) return $("out").replaceChildren(el("p", { textContent: "No icons match. Try a broader word, such as “sound” or “money”.", style: "margin-top:32px" }));
+  if (q) return $("out").replaceChildren(el("h2", { textContent: "Results" }), grid(found)); // best match first
   $("out").replaceChildren(...categories.flatMap((c) => {
     const list = found.filter((i) => i.cat === c.id);
-    if (!list.length) return [];
-    return [el("h2", { textContent: `${c.title} (${list.length})` }), el("div", { className: "grid" }, ...list.map((i) => {
-      const icon = document.createElement("omni-icon"); icon.setAttribute("name", i.id);
-      const b = el("button", { title: i.about, ariaLabel: i.title }, icon, el("small", { textContent: i.id }));
-      b.onclick = async () => {
-        if (i.states) icon.play();
-        const name = icon.state ?? i.id;
-        try { await navigator.clipboard.writeText(toSVG(name, cfg)); toast(`Copied ${name}`); } catch { toast("The browser blocked the clipboard"); }
-      };
-      return b;
-    }))];
+    return list.length ? [el("h2", { textContent: `${c.title} (${list.flatMap(glyphs).length})` }), grid(list)] : [];
   }));
-  if (!found.length) $("out").replaceChildren(el("p", { textContent: "No icons match. Try a broader word, such as “sound” or “money”.", style: "margin-top:32px" }));
 }
 $("q").oninput = render;
 configure(cfg); render();

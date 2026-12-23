@@ -1,12 +1,12 @@
 # Omni Icons
 
-661 icons you can reshape and that move for a reason. The bell swings from its crown and its clapper arrives late. Play splits into pause. The reel advances one hole at a time.
+1,033 icons you can reshape and that move for a reason. The bell swings from its crown and its clapper arrives late. Play splits into pause. The reel advances one hole at a time.
 
 - **One drawing, any style.** Thickness, roundness, corner symmetry, fill, color and motion are settings, not separate files.
-- **Morphs, not swaps.** 40 sets change between states point by point, and can reverse from any frame.
+- **Morphs, not swaps.** 55 sets change between states point by point, and can reverse from any frame.
 - **The same everywhere.** SwiftUI, UIKit, AppKit, plain HTML and React render from one source, and tests compare the two engines on every icon.
 
-Playback, music, cinema, concerts, design, animation, AI, interface, business, communication, development, food, health, sports, weather, nature, devices, travel and home.
+Interface, arrows, symbols, files, people, communication, security, time, shopping and text come first; then playback, music, cinema, concerts, design, animation, AI, business, development, devices, science, home, food, health, sports, weather, nature and travel.
 
 ## Use it
 

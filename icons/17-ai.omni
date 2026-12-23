@@ -1,0 +1,406 @@
+# ai | AI | Creative
+
+@sparkles AI | generate magic sparkle assistant
+: The large spark turns a quarter while the small ones answer.
+big body+accent K 10 13 8
+s1 body K 18.5 5.5 3.25
+dot dot O 19.5 19 1.2
+> big rot!@10,13 0:0 520:90:io
+> big s@10,13 0:1 220:0.84:s 520:1:b
+> s1 s@18.5,5.5 0:1 220:1 360:0.3:s 600:1:b
+> dot s@19.5,19 0:1 320:1 440:0.3:s 680:1:b
+
+@brain Brain | intelligence mind think model
+: A thought crosses from one half to the other.
+l body M12 5.4 C12 3.8 10.8 2.75 9.4 2.75 C7.9 2.75 6.8 3.8 6.6 5.1 C4.8 5.4 3.7 6.9 4 8.7 C2.9 9.5 2.4 10.8 2.6 12.2 C2.8 13.6 3.6 14.6 4.6 15.1 C4.4 17.2 5.9 18.9 7.8 18.9 C8.3 20.3 9.3 21.25 10.4 21.25 C11.4 21.25 12 20.4 12 19.3 Z
+r body M12 5.4 C12 3.8 13.2 2.75 14.6 2.75 C16.1 2.75 17.2 3.8 17.4 5.1 C19.2 5.4 20.3 6.9 20 8.7 C21.1 9.5 21.6 10.8 21.4 12.2 C21.2 13.6 20.4 14.6 19.4 15.1 C19.6 17.2 18.1 18.9 16.2 18.9 C15.7 20.3 14.7 21.25 13.6 21.25 C12.6 21.25 12 20.4 12 19.3 Z
+w1 detail+accent M6.6 12 H8.6 C9.9 12 9 9.5 10.2 9.5 H12
+w2 detail+accent M12 14.5 H13.6 C14.9 14.5 14 11.5 15.3 11.5 H17.4
+> w1 trim 0:0 320:1:io
+> w2 trim 0:0 300:0 640:1:io
+
+@neural-network Neural Network | deep learning model layers
+: The signal passes through the layers, node by node.
+e1 line+thin M6.12 7.35 L10.38 5.65
+e2 line+thin M6.04 8.82 L10.46 11.18
+e3 line+thin M6.04 15.18 L10.46 12.82
+e4 line+thin M6.12 16.65 L10.38 18.35
+e5 line+thin M13.26 6.22 L17.99 10.78
+e6 line+thin M13.75 12.00 L17.50 12.00
+e7 line+thin M13.26 17.78 L17.99 13.22
+i1 body O 4.5 8 1.75
+i2 body O 4.5 16 1.75
+h1 body+accent O 12 5 1.75
+h2 body+accent O 12 12 1.75
+h3 body+accent O 12 19 1.75
+o1 body O 19.25 12 1.75
+> i1,i2 s@4.5,12 0:1 90:1.1:o 300:1:s
+> h1 s@12,5 0:1 160:1 260:1.4:o 480:1:s
+> h2 s@12,12 0:1 210:1 310:1.4:o 530:1:s
+> h3 s@12,19 0:1 260:1 360:1.4:o 580:1:s
+> o1 s@19.25,12 0:1 420:1 540:1.4:o 780:1:s
+
+@robot Robot | bot assistant android automation
+: The antenna hears something and the eyes blink.
+ant line M12 7 V4.5
+tip dot+accent O 12 3.25 1.4
+head body R 4 7 16 13 3.75
+e1 pip+accent O 9 12.25 1.4
+e2 pip+accent O 15 12.25 1.4
+mouth detail M9.75 16.25 H14.25
+ear1 line M1.9 12 V15
+ear2 line M22.1 12 V15
+> tip s@12,3.25 0:1 100:1.45:o 300:1:s
+> e1,e2 sy@12,12.25 0:1 300:1 370:0.15:io 440:1:o 520:1 590:0.15:io 680:1:o
+
+@chip AI Chip | processor npu gpu hardware
+: Current arrives on every pin and the core lights.
+die body R 5.5 5.5 13 13 3
+core glyph+accent R 9.5 9.5 5 5 1.2
+t1 line M9.5 5.5 V2.5
+t2 line M14.5 5.5 V2.5
+b1 line M9.5 18.5 V21.5
+b2 line M14.5 18.5 V21.5
+l1 line M5.5 9.5 H2.5
+l2 line M5.5 14.5 H2.5
+r1 line M18.5 9.5 H21.5
+r2 line M18.5 14.5 H21.5
+> t1,t2,b1,b2,l1,l2,r1,r2 trim0 0:0 140:0.9:h 420:0:o
+> core s@12,12 0:1 160:0.8:s 380:1.16:o 620:1:s
+
+@prompt Prompt | ai input command instruction text
+: The instruction is typed and the spark replies.
+box line M12.5 4 H6~3 H2.75~3 V20~3 H21.25~3 V12.5
+chev line M6.75 9.5 L9.75 12~0.6 L6.75 14.5
+line line+accent M12 15 H16.5
+spark body+accent K 18.75 5.5 3.5
+> line trim 0:0 120:0 380:1:l
+> spark s@18.75,5.5 0:1 100:0.5:s 380:0.5 600:1:b
+> spark rot!@18.75,5.5 0:0 380:0 640:90:o
+
+@magic-wand Magic Wand | auto enhance generate ai
+: The wand flicks and the sparks jump off its tip.
+stick body M12.4 9.2~1.1 L14.8 11.6~1.1 L5.4 21~1.1 L3 18.6~1.1 Z
+s1 body+accent K 17.5 6.5 3.75
+s2 fill+accent K 8 5 2.9
+s3 fill+accent K 19.5 15.5 2.9
+> stick rot@4,20 0:0 160:-14:s 300:8:i 520:0:s
+> s1 s@17.5,6.5 0:1 140:0.4:s 280:0.4 480:1:b
+> s2 s@8,5 0:1 140:0:s 360:0 560:1:b
+> s3 s@19.5,15.5 0:1 140:0:s 440:0 640:1:b
+
+@ai-chat AI Chat | assistant conversation message bot
+: The spark gathers its thought, then settles into the bubble.
+bubble body M6 3.5 H18~3.5 H21.25~3.5 V17.25~3.5 H12.5 L8 20.75~1.2 V17.25~0.6 H2.75~3.5 V3.5~3.5 Z
+spark glyph+accent K 12 10.4 4.5
+> spark rot!@12,10.4 0:0 560:90:io
+> spark s@12,10.4 0:1 240:0.55:s 560:1:b
+
+@ai-image AI Image | generate picture text to image
+: The picture resolves out of the spark.
+frame line M12 3.75 H6~3 H2.75~3 V20.25~3 H21.25~3 V12.5
+hill line M3.2 17.4 L7.8 13~1.2 L11.4 16.4~0.8 L14.6 13.4~1.2 L20.6 18.9
+spark body+accent K 18 6 3.75
+> spark s@18,6 0:1 160:1.2:o 460:1:s
+> spark rot!@18,6 0:0 460:90:o
+> hill trim 0:0 200:0 660:1:o
+
+@ai-voice AI Voice | speech assistant text to speech
+: The bars listen, then speak back.
+b1 line M4 10.5 V13.5
+b2 line M8 8 V16
+b3 line M12 5.5 V18.5
+b4 line M16 9.5 V14.5
+spark body+accent K 19.25 5.25 3
+> b1 sy@4,12 0:1 140:0.4:s 340:1.8:s 540:1:s
+> b2 sy@8,12 0:1 200:0.35:s 400:1.25:s 600:1:s
+> b3 sy@12,12 0:1 260:0.3:s 460:1.1:s 660:1:s
+> b4 sy@16,12 0:1 320:0.4:s 520:1.5:s 720:1:s
+> spark s@19.25,5.25 0:1 260:0.6:s 460:1.15:o 700:1:s
+
+@ai-agent AI Agent | autonomous assistant task cursor
+: The agent moves the cursor by itself and picks a target.
+arrow body M5 5~1.4 L18.5 9.9~1.4 L12.6 12.6~0.9 L9.9 18.5~1.4 Z
+spark body+accent K 18.25 17.75 3.75
+> arrow x 0:0 220:-1:s 440:1.2:o 640:0:s
+> arrow y 0:0 220:-1:s 440:1.2:o 640:0:s
+> spark s@18.25,17.75 0:1 260:0.4:s 420:0.4 640:1:b
+> spark rot!@18.25,17.75 0:0 420:0 660:90:o
+
+@context-window Context Window | tokens memory length llm
+: Older lines slide out at the top as a new one enters.
+frame body R 2.75 3.5 18.5 17 3.25
+a detail+clip:3.5,5,17,14 M6.5 8 H15
+b detail+clip:3.5,5,17,14 M6.5 12 H17.5
+c detail+accent+clip:3.5,5,17,14 M6.5 16 H12.5
+n detail+hidden+clip:3.5,5,17,14 M6.5 20 H15
+> a,b,c,n y 0:0 420:-4:io 421:0:h
+> a o 0:1 200:0:l 420:0 421:1:h
+> n o 0:1 420:1 421:0:h
+> b,c sx@6.5,12 0:1 421:1
+> c trim 0:1 421:0.02:h 640:1:o
+
+@token Token | llm text unit word piece
+: The pieces close up into one word, then split again.
+a body R 2.5 7.5 5 9 1.7
+b body+accent R 9.5 7.5 5 9 1.7
+c body R 16.5 7.5 5 9 1.7
+> a x 0:0 220:1.7:io 420:1.7 620:-0.4:o 760:0:s
+> c x 0:0 220:-1.7:io 420:-1.7 620:0.4:o 760:0:s
+> b sy@12,12 0:1 220:0.94:io 420:0.94 620:1.08:o 760:1:s
+
+@training Training | fine tune learning loss model
+: The loss falls and levels off.
+axis line M3.5 3.5 V20.5~2 H20.5
+loss line+accent M6.75 5 C7.75 13.5 10.5 16.5 20 16.75
+dot dot+accent O 20 16.75 1.3
+> loss trim 0:0 620:1:o
+> dot s@20,16.75 0:0 420:0 640:1:b
+
+@dataset Dataset | data training table rows
+: A row is added at the foot of the set.
+top body E 11 6 7.5 3
+s1 line M3.5 6 V12 C3.5 13.7 6.9 15 11 15 C15.1 15 18.5 13.7 18.5 12 V6
+s2 line M3.5 12 V18 C3.5 19.7 6.9 21 11 21
+pv line+accent M18 15.5 V21.5
+ph line+accent M15 18.5 H21
+> top y 0:0 160:-0.8:o 360:0:s
+> s1 y 0:0 60:0 220:-0.5:o 420:0:s
+> pv,ph rot!@18,18.5 0:0 480:90:b
+> pv,ph s@18,18.5 0:1 200:0.6:s 480:1:b
+
+@embedding Embedding | vector space similarity search
+: The query lands and its nearest neighbours light up.
+axis line M3.5 3.5 V20.5~2 H20.5
+p1 dot O 8 8 1.1
+p2 dot O 18.5 16 1.1
+q dot+accent O 14.5 9 1.7
+n1 dot+accent O 11.25 12 1.1
+n2 dot+accent O 18 6.25 1.1
+ring line+thin+hidden+accent O 14.5 9 5
+> q y 0:-4 220:0:i
+> q o 0:0 60:1:l
+> ring s@14.5,9 0:0.2 200:0.2 620:1:o
+> ring o 0:0 200:0 220:0.8:l 620:0:l
+> n1 s@11.25,12 0:1 320:1 420:1.6:o 660:1:s
+> n2 s@18,6.25 0:1 360:1 460:1.6:o 700:1:s
+
+@temperature Temperature | creativity randomness parameter llm
+: The level rises and the output gets looser.
+tube body M9.5 13.4 V5.25~2.5 V2.75~2.5 H14.5~2.5 V13.4 C16 14.3 16.75 15.6 16.75 17 C16.75 19.5 14.6 21.5 12 21.5 C9.4 21.5 7.25 19.5 7.25 17 C7.25 15.6 8 14.3 9.5 13.4 Z
+bulb pip+accent O 12 17 1.9
+rise detail+accent M12 17 V9.5
+t1 line M18 6 H20.5
+t2 line M18 10 H20
+> rise sy@12,17 0:1 180:0.45:io 520:1.35:io 800:1:s
+> bulb s@12,17 0:1 180:0.85:s 520:1.12:s 800:1:s
+
+@attention Attention | transformer focus weights llm
+: One word looks at the others; the strongest link holds.
+w1 body R 2.75 15.5 4.5 4.5 1.3
+w2 body R 9.75 15.5 4.5 4.5 1.3
+w3 body+accent R 16.75 15.5 4.5 4.5 1.3
+a1 line+accent M19 12.75 C19 2.5 5 2.5 5 12.75
+a2 line+thin+accent M19 12.75 C19 8.25 12 8.25 12 12.75
+> a2 trim 0:0 260:1:p
+> a1 trim 0:0 180:0 600:1:p
+> w1 s@5,17.75 0:1 540:1 640:1.14:o 840:1:s
+
+@tool-call Tool Call | function agent action wrench
+: The wrench turns the job and the spark says done.
+key body M20.1 6.2 L16.9 9.4~0.8 L14.6 7.1~0.8 L17.8 3.9 C15.5 3 12.8 3.9 11.6 6 C10.9 7.4 10.8 8.9 11.3 10.3 L3.6 18~1.6 C2.8 18.8 2.8 19.6 3.6 20.4 C4.4 21.2 5.2 21.2 6 20.4 L13.7 12.7 C15.1 13.2 16.6 13.1 18 12.4 C20.1 11.2 21 8.5 20.1 6.2 Z
+spark body+accent K 18.75 18.25 3
+> key rot@16,8 0:0 180:-13:s 360:9:i 560:0:s
+> spark s@18.75,18.25 0:1 160:0:s 400:0 620:1:b
+
+@workflow Workflow | automation pipeline nodes steps
+: Work leaves the first node, branches, and arrives.
+n1 body+accent R 2.75 9.25 5.5 5.5 1.6
+n2 body R 15.75 3.25 5.5 5.5 1.6
+n3 body R 15.75 15.25 5.5 5.5 1.6
+c1 line+accent M8.25 12 H12~2 V6~2 H15.75
+c2 line+accent M8.25 12 H12~2 V18~2 H15.75
+> n1 s@5.5,12 0:1 100:0.88:o 280:1:s
+> c1 trim 0:0 120:0 420:1:io
+> c2 trim 0:0 200:0 500:1:io
+> n2 s@18.5,6 0:1 400:1 500:1.12:o 700:1:s
+> n3 s@18.5,18 0:1 480:1 580:1.12:o 780:1:s
+
+@generate Generate | regenerate create ai refresh
+: The ring completes and the spark is made.
+ring line G 12 12 8.75 92 420
+tip line M20.25 3.25 V7.75~0.6 H15.75
+spark body+accent K 12 12 5
+> ring trim 0:0 520:1:io
+> spark s@12,12 0:1 140:0.3:s 320:0.3 640:1:b
+> spark rot!@12,12 0:0 620:90:o
+
+@knowledge Knowledge Base | rag documents retrieval memory
+: A page is pulled from the shelf and pushed back.
+b1 body R 3 4 5 16.5 1.6
+b2 body+accent R 8 4 5 16.5 1.6
+b3 body M13.6 5.9~1.4 L18 4.6~1.4 L21.6 18.8~1.4 L17.2 20.1~1.4 Z
+l1 detail M5.5 8 V10
+l2 detail+accent M10.5 8 V10
+> b2,l2 y 0:0 220:-2.2:o 440:-2.2 620:0:i 700:-0.3:o 800:0:s
+
+@vision Computer Vision | detect recognize scan image
+: The brackets lock on to what they see.
+tl line+accent M3 8 V3~2.75 H8
+tr line+accent M16 3 H21~2.75 V8
+br line+accent M21 16 V21~2.75 H16
+bl line+accent M8 21 H3~2.75 V16
+eye body M5.5 12 C7 9.2 9.3 7.75 12 7.75 C14.7 7.75 17 9.2 18.5 12 C17 14.8 14.7 16.25 12 16.25 C9.3 16.25 7 14.8 5.5 12 Z
+iris pip O 12 12 1.7
+> tl,tr,br,bl s@12,12 0:1 200:0.84:io 340:0.84 460:0.96:o 640:1:s
+> iris x 0:0 160:-1.6:io 340:1.6:io 520:0:io
+
+@multimodal Multimodal | text image audio model
+: Text, image and sound arrive at one point.
+spark body+accent K 12 12 4
+t line M3 4 H8
+t2 line M5.5 4 V8.5
+im body R 16 3 5 5 1.4
+au line M3.5 17.75 V19.25
+au2 line M6.75 15.75 V21.25
+do body O 18.5 18.5 2.6
+> t,t2 x 0:0 260:1.2:io 560:0:io
+> t,t2 y 0:0 260:1.2:io 560:0:io
+> im x 0:0 260:-1.2:io 560:0:io
+> im y 0:0 260:1.2:io 560:0:io
+> au,au2 x 0:0 260:1.2:io 560:0:io
+> au,au2 y 0:0 260:-1.2:io 560:0:io
+> do x 0:0 260:-1.2:io 560:0:io
+> do y 0:0 260:-1.2:io 560:0:io
+> spark s@12,12 0:1 240:0.8:s 440:1.2:o 680:1:s
+
+@ai-code AI Code | copilot generate programming assistant
+: The brackets part and the spark drops in the answer.
+l line M7.5 8 L3.25 13~0.8 L7.5 18
+r line M16.5 13 L19.5 15.5~0.8 L16.5 18
+s line M13.25 7 L10.5 19.5
+k body+accent K 18.5 6 3.5
+> l x 0:0 200:-0.8:o 480:0:s
+> s trim 0:0 160:0 460:1:p
+> k s@18.5,6 0:1 140:0.4:s 420:0.4 660:1:b
+> k rot!@18.5,6 0:0 420:0 700:90:o
+
+@ai-search AI Search | semantic find ask answer
+: The lens sweeps and the answer lights up inside it.
+c line G 10.5 11 7.25 40 350
+h line M15.8 16.3 L20.75 21.25
+k body+accent K 10.5 11 3.6
+s dot O 17.5 4.25 1.2
+> k s@10.5,11 0:1 180:0.3:s 340:0.3 620:1:b
+> k rot!@10.5,11 0:0 340:0 660:90:o
+> c rot@10.5,11 0:0 360:30:io 700:0:io
+> s s@17.5,4.25 0:1 420:1 540:1.5:o 740:1:s
+
+@ai-video AI Video | generate film clip text to video
+: The clip rolls out of the spark.
+b line M12 4.5 H6~3 H2.5~3 V19.5~3 H16~3 V12.5
+l line M16 14.5 L21.5 17.5~1 V10.75~1 L18.5 12.4
+k body+accent K 18 5.25 3.25
+p body+accent M7.75 9.6~0.7 L12 12.25~0.7 L7.75 14.9~0.7 Z
+> k s@18,5.25 0:1 160:1.25:o 480:1:s
+> k rot!@18,5.25 0:0 480:90:o
+> p x 0:-2.5 200:-2.5 480:0:o
+> p o 0:0 200:0 360:1:l
+
+@ai-music AI Music | generate song audio compose
+: The spark strikes the note.
+s line M8.5 18 V6~1 L14 4.75
+h body+accent O 6 18 2.5
+k body+accent K 17.5 13 4.25
+> h,s rot@6,20.5 0:0 220:0 360:-7:o 560:4:s 760:0:s
+> k x 0:0 160:1.2:s 300:-1.2:i 520:0:o
+> k rot!@17.5,13 0:0 300:0 640:90:o
+
+@summarize Summarize | tldr shorten condense text ai
+: Four lines are folded into two.
+a line M3.5 5 H20.5
+b line+accent M3.5 9.5 H20.5
+c line M3.5 14 H12
+d line+accent M3.5 18.5 H9.5
+k body+accent K 17.5 17 3.75
+> b y 0:0 240:-4.5:io 440:-4.5 720:0:io
+> d y 0:0 240:-4.5:io 440:-4.5 720:0:io
+> k s@17.5,17 0:1 240:0.6:s 460:1.15:o 700:1:s
+
+@reasoning Reasoning | chain of thought steps logic think
+: Each step leads to the next.
+a dot+accent O 5 18.5 1.8
+b dot+accent O 9.75 13 1.8
+c dot+accent O 14.5 8.25 1.8
+k body+accent K 19 4.75 2.75
+l1 line+thin M6.4 16.9 L8.4 14.6
+l2 line+thin M11.2 11.6 L13.1 9.7
+> a s@5,18.5 0:1 100:1.35:o 300:1:s
+> l1 trim 0:0 120:0 260:1:o
+> b s@9.75,13 0:1 160:1 260:1.35:o 460:1:s
+> l2 trim 0:0 280:0 420:1:o
+> c s@14.5,8.25 0:1 320:1 420:1.35:o 620:1:s
+> k s@19,4.75 0:0.5 440:0.5 700:1:b
+> k o 0:0 440:0 520:1:l
+
+@classify Classify | label sort categories tagging ai
+: The item is weighed up and dropped in its class.
+q dot+accent O 12 4.5 1.9
+a body R 2.75 14 8 6.75 1.8
+b body R 13.25 14 8 6.75 1.8
+l line M12 8 V10.5 M12 10.5 H6.75~1.2 V14 M12 10.5 H17.25~1.2 V14
+> q x 0:0 180:-1.4:s 400:1.4:s 580:0:s
+> b s@17.25,17.4 0:1 560:1 660:1.08:o 840:1:s
+> q s@12,4.5 0:1 580:1 680:0.7:o 860:1:b
+
+@benchmark Benchmark | evaluate compare model score eval
+: Two models race to their scores.
+l line M3.5 3.5 V20.5
+a body R 3.5 5.5 11.5 5 1.4
+b body+accent R 3.5 13.5 17 5 1.4
+> a sx@3.5,8 0:0 520:1:o
+> b sx@3.5,16 0:0 80:0 660:1:o
+
+@feedback-ai Human Feedback | rlhf rate thumbs train preference
+: One answer is preferred and moves up.
+a body R 2.75 3.5 12 6.5 2
+b body+accent R 2.75 14 12 6.5 2
+t line+accent M17.75 17.25 L19.25 18.75~0.4 L22 15.5
+x line M18 5.25 L21 8.25 M21 5.25 L18 8.25
+> t trim 0:0 180:0 440:1:p
+> b y 0:0 160:-1:o 440:0:s
+> x s@19.5,6.75 0:1 260:0.6:s 520:1:b
+
+@vector-database Vector Database | embeddings store index rag
+: A point is matched to its neighbor in the store.
+t body E 9 5.5 6.5 2.75
+s1 line M2.5 5.5 V12 C2.5 13.6 5.4 14.75 9 14.75
+s2 line M2.5 12 V18.5 C2.5 20.1 5.4 21.25 9 21.25
+s3 line M15.5 5.5 V8
+a dot+accent O 13 17 1.6
+b dot+accent O 20 12.5 1.6
+c dot O 19.5 19.5 1.2
+l line+accent+thin M14.4 16.1 L18.6 13.4
+> l trim 0:0 120:0 420:1:io
+> a s@13,17 0:1 130:1.35:o 340:1:s
+> b s@20,12.5 0:1 360:1 480:1.4:o 700:1:s
+
+@inference Inference | run model predict output latency
+: A signal goes in, the model fires, the answer comes out.
+i line M2.5 12 H6.5
+b body R 6.5 6.5 11 11 2.8
+o line+accent M17.5 12 H21.5
+k glyph+accent M12.8 8.4~0.4 L9.6 12.6~0.4 H11.8 L11.2 15.6~0.4 L14.4 11.4~0.4 H12.2 Z
+> i trim0 0:0 220:0.9:i 221:0:h 640:0
+> k s@12,12 0:1 200:0.7:s 380:1.25:o 600:1:s
+> o trim 0:0 360:0 580:1:o
+
+@hallucination Uncertain | hallucination error confidence ai check
+: The spark flickers, not quite sure.
+k body K 10 12.5 7
+q line+accent M17 5.5 C17 4.2 17.9 3.25 19.2 3.25 C20.5 3.25 21.5 4.1 21.5 5.3 C21.5 7 19.25 7.1 19.25 8.9
+d dot+accent O 19.25 11.5 1
+> k o 0:1 120:0.35:l 220:0.9:l 320:0.3:l 460:1:l
+> k x 0:0 120:-0.5:s 220:0.5:s 320:-0.3:s 460:0:s
+> q trim 0:0 300:0 640:1:p
+> d s@19.25,11.5 0:0 600:0 780:1:b

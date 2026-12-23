@@ -1,6 +1,6 @@
 # Drawing an icon
 
-Icons live in `icons/*.omni`, one file per category. Add or edit a block, then:
+Icons live in `icons/*.omni`, one file per category. The first line is `# id | Title | Group`, and the group is Essentials, Creative, Work or World. Add or edit a block, then:
 
 ```bash
 python3 tools/build.py          # validates, then writes the JSON, JS and Swift names

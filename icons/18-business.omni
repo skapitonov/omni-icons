@@ -1,0 +1,331 @@
+# business | Business | Work
+
+@briefcase Briefcase | work job business portfolio
+: The clasp clicks open and the case breathes out.
+grip line M8.5 7 V6~2.75 V3.5~2.75 H15.5~2.75 V7
+box body R 2.75 7 18.5 13.5 3.25
+seam detail M2.75 12.75 C8.5 15 15.5 15 21.25 12.75
+clasp pip+accent O 12 14.4 1.3
+> clasp y 0:0 120:-0.9:o 300:0:b
+> clasp s@12,14.4 0:1 120:1.4:o 300:1:s
+> grip y 0:0 120:0 260:-0.9:o 480:0:s
+
+@office Office | building company headquarters enterprise
+: The lights come on floor by floor.
+b body R 4.75 2.75 14.5 18.5 2.75
+door detail M10 21.25 V17.25~0.8 H14~0.8 V21.25
+w1 pip+accent O 9 7 1.05
+w2 pip+accent O 15 7 1.05
+w3 pip+accent O 9 12 1.05
+w4 pip+accent O 15 12 1.05
+> w3 o 0:1 80:0.12:l 200:0.12 230:1:h
+> w4 o 0:1 80:0.12:l 340:0.12 370:1:h
+> w2 o 0:1 80:0.12:l 480:0.12 510:1:h
+> w1 o 0:1 80:0.12:l 640:0.12 670:1:h 800:1
+
+@chart-bar Bar Chart | analytics statistics report data
+: Each bar grows from the axis to its value.
+axis line M3 20.75 H21
+a body R 3.6 13 3.8 7.75 1.2
+b body R 10.1 9 3.8 11.75 1.2
+c body+accent R 16.6 4 3.8 16.75 1.2
+> a sy@5.5,20.75 0:0 340:1:b
+> b sy@12,20.75 0:0 110:0 470:1:b
+> c sy@18.5,20.75 0:0 220:0 620:1:b
+
+@chart-line Line Chart | analytics trend report data
+: The trend is plotted and its last point marked.
+axis line M3.5 3.5 V20.5~2 H20.5
+ln line+accent M7 15.5 L11 10.5~0.8 L14.5 13.25~0.8 L19.5 6.5
+dot dot+accent O 19.5 6.5 1.5
+> ln trim 0:0 480:1:io
+> dot s@19.5,6.5 0:0 420:0 640:1:b
+
+@chart-pie Pie Chart | analytics share segment data
+: One slice is pulled out to be looked at.
+pie body M10.75 4 A8.6 1 0 20 13.25 H10.75~1.5 Z
+slice body+accent M14.25 2.75~0.8 C18 3 21 6 21.25 9.75 H14.25~1.5 Z
+> slice x 0:0 220:1:o 460:1 680:0:io
+> slice y 0:0 220:-1:o 460:-1 680:0:io
+
+@trending-up Growth | trend increase profit up arrow
+: The line climbs, dips, and breaks higher.
+ln line+accent M2.75 17 L8.75 11~0.8 L12.75 15~0.8 L21 6.75
+tip line+accent M15 6.5 H21.25~0.8 V12.75
+> ln trim 0:0 420:1:io
+> tip x 0:-1.5 360:-1.5 560:0:b
+> tip y 0:1.5 360:1.5 560:0:b
+> tip o 0:0 360:0 430:1:l
+
+@presentation Presentation | slides pitch meeting keynote
+: The screen is pulled down and the chart appears on it.
+bar line M2.75 4 H21.25
+board body M4.5 4 V16~2.5 H19.5~2.5 V4 Z
+legs line M8 21 L12 16.5 L16 21
+g detail+accent M8.25 12 L11 9.25~0.5 L13 11.25~0.5 L15.75 8.25
+> board sy@12,4 0:1 60:0.12:h 320:1:b
+> g trim 0:0 300:0 620:1:p
+
+@mail-state Mail / Open Mail | email envelope read message
+: The flap lifts and the letter shows.
+= mail mail-open
+env body M2.75 5~0 H21.25~0 V19.5~3 H2.75~3 Z || M2.75 10~0 H21.25~0 V20.75~3 H2.75~3 Z
+flap line+accent M2.75 5 L12 12.75~1.6 L21.25 5 || M2.75 10 L12 3~1.6 L21.25 10
+fold detail M2.75 5 L12 12.75~1.6 L21.25 5 || M2.75 10 L12 16~1.6 L21.25 10
+> env,flap,fold d 0-360:io
+
+@printer Printer | print paper office
+: The page comes out line by line.
+top line M7 8 V3.25~1.2 H17~1.2 V8
+bodyp body R 2.75 8 18.5 9.5 3
+led pip O 17.75 11.5 0.9
+paper body+halo+accent R 7 14 10 7.25 1.4
+> paper sy@12,14 0:1 40:0.12:h 160:0.4:o 260:0.4 400:0.7:o 500:0.7 660:1:o
+> paper o 0:1 660:1
+> led o 0:1 80:0.1:h 160:1:h 260:0.1:h 340:1:h 440:0.1:h 520:1:h 660:1
+
+@bank Bank | finance institution government museum
+: The columns rise and the roof is set on them.
+roof body+accent M12 2.75~1 L21 8~1 V9.75~0.8 H3~0.8 V8~1 Z
+c1 line M6.5 13 V17
+c2 line M12 13 V17
+c3 line M17.5 13 V17
+base line M3.5 20.75 H20.5
+> c1 sy@6.5,17 0:0 220:1:o
+> c2 sy@12,17 0:0 90:0 310:1:o
+> c3 sy@17.5,17 0:0 180:0 400:1:o
+> roof y 0:0 90:-1.6:o 360:-1.6 520:0:i
+
+@target Target | goal objective aim focus
+: The arrow lands in the centre and the rings answer.
+r1 body O 11 13 8.25
+r2 detail O 11 13 3.75
+sh line+halo+accent M11 13 L20.75 3.25
+f line+accent M17.25 6.75 L17.75 3.5 M17.25 6.75 L20.5 6.25
+> sh,f x 0:4 200:-0.4:i 320:0:s
+> sh,f y 0:-4 200:0.4:i 320:0:s
+> sh,f o 0:0 80:1:l
+> r2 s@11,13 0:1 190:1 290:1.16:o 520:1:s
+> r1 s@11,13 0:1 240:1 350:1.05:o 600:1:s
+
+@kanban Kanban | board project tasks agile
+: A card moves on to the next column.
+c1 body R 2.75 3.5 4.5 17 1.6
+c2 body R 9.75 3.5 4.5 11 1.6
+c3 body+accent R 16.75 3.5 4.5 7 1.6
+> c1 sy@5,3.5 0:1 320:0.76:io 560:0.76 820:1:io
+> c3 sy@19,3.5 0:1 120:1 440:1.7:io 560:1.7 820:1:io
+> c2 sy@12,3.5 0:1 60:1 220:1.12:s 440:1:s
+
+@stamp Approval Stamp | approve authorize sign off official
+: The stamp comes down and leaves its line.
+h body+accent M9.5 5.4 C9.5 3.8 10.6 2.75 12 2.75 C13.4 2.75 14.5 3.8 14.5 5.4 C14.5 7.2 13.5 8.4 13.75 11.5 H18 C19.8 11.5 20.75 12.6 20.75 14.2 V16.75~1 H3.25~1 V14.2 C3.25 12.6 4.2 11.5 6 11.5 H10.25 C10.5 8.4 9.5 7.2 9.5 5.4 Z
+ln line M4.5 20.75 H19.5
+> h y 0:0 180:-1.5:s 300:1.6:i 420:1.6 620:0:s
+> ln sx@12,20.75 0:1 60:0:l 300:0 440:1:o
+
+@gauge Gauge | kpi performance dashboard speed meter
+: The needle climbs to the red and drops back.
+arc line M5.2 18.5 C3.7 16.9 2.75 14.8 2.75 12.5 A9.25 0 1 21.25 12.5 C21.25 14.8 20.3 16.9 18.8 18.5
+hub dot O 12 14 1.7
+n line+accent M12 14 L7.75 9.75
+> n rot@12,14 0:0 360:105:io 440:96:s 520:105:s 860:0:io
+
+@globe Globe | world web international language
+: The meridians roll round the sphere.
+g body O 12 12 9.25
+eq detail M2.75 12 H21.25
+m detail+accent M12 2.75 C6.9 7.3 6.9 16.7 12 21.25 C17.1 16.7 17.1 7.3 12 2.75 Z
+> m sx@12,12 0:1 240:0.02:i 480:1:o
+> m x 0:0 240:0 480:0
+
+@headset Support | headset customer service help desk
+: The mic boom swings round to speak.
+band line M4.75 13 V12 A7.25 0 1 19.25 12 V13
+l body R 2.75 13 4 6 1.7
+r body R 17.25 13 4 6 1.7
+boom line+accent M19.25 19 C19.25 20.5 18 21.5 16 21.5 H13
+> boom trim 0:0 420:1:p
+> l x 0:0 400:0 480:-0.5:o 640:0:s
+> r x 0:0 400:0 480:0.5:o 640:0:s
+
+@scales Legal | law justice balance compliance
+: The pans weigh one side, then the other, then agree.
+post line M12 3 V20.75
+base line M8 20.75 H16
+beam line+accent M4.5 6.5 H19.5
+p1 body+accent M4.5 6.5~0 L7.4 13.5~0.6 C7.4 15.1 6.1 16.25 4.5 16.25 C2.9 16.25 1.6 15.1 1.6 13.5 Z
+p2 body+accent M19.5 6.5~0 L22.4 13.5~0.6 C22.4 15.1 21.1 16.25 19.5 16.25 C17.9 16.25 16.6 15.1 16.6 13.5 Z
+> beam rot@12,6.5 0:0 220:-9:s 480:7:s 700:-3:s 880:0:s
+> p1 y 0:0 220:1.2:s 480:-0.9:s 700:0.4:s 880:0:s
+> p2 y 0:0 220:-1.2:s 480:0.9:s 700:-0.4:s 880:0:s
+
+@integration Integration | partnership plugin puzzle connect merge
+: The two pieces slide home and hold.
+l body M2.75 6.5~2.25 H10 V9.2 A2.8 1 0 10 14.8 V17.5 H2.75~2.25 Z
+r body+accent M21.25 6.5~2.25 H13.25 V10.9 A1.4 1 0 13.25 13.1 V17.5 H21.25~2.25 Z
+> l x 0:0 160:-0.8:s 360:0.4:i 560:0.4 780:0:io
+> r x 0:0 160:0.8:s 360:-0.4:i 560:-0.4 780:0:io
+
+@factory Factory | industry manufacturing plant production
+: Smoke puffs from the stack.
+b body M2.75 21~1 V11.5~0.8 L8.5 14.5~0.4 V11.5~0.8 L14.25 14.5~0.4 L15 7.5~0.8 H19~0.8 L20.75 21~1 Z
+w1 pip O 7.5 17.5 0.9
+w2 pip O 11.75 17.5 0.9
+w3 pip O 16 17.5 0.9
+s1 line+accent M15.5 4.5 C16.4 3.4 17.6 5.2 18.75 4
+s2 line+accent+hidden M15.5 2.5 C16.4 1.4 17.6 3.2 18.75 2
+> s1 y 0:0 280:-1.8:o 281:1.6:h 640:0:o
+> s1 o 0:1 160:1 270:0:l 300:0 440:1:l
+
+@warehouse Warehouse | storage inventory stock logistics
+: The shutter rolls up on the stock.
+b body M2.75 21 V9.5~1.6 L12 3.25~1.2 L21.25 9.5~1.6 V21 Z
+f detail M7 21 V12.5 H17 V21
+a detail+accent M7 15.25 H17
+c detail+accent M7 18 H17
+> a y 0:0 260:-2:io 460:-2 740:0:io
+> c y 0:0 260:-3.6:io 460:-3.6 740:0:io
+
+@hard-hat Construction | hard hat safety worker builder
+: The hat is tapped down into place.
+h body+accent M4.5 16 V14.5 C4.5 10 7.8 6.5 12 6.5 C16.2 6.5 19.5 10 19.5 14.5 V16 Z
+r detail+accent M9.5 11.5 V7
+r2 detail+accent M14.5 11.5 V7
+b line M2.5 18.5 H21.5
+> h,r,r2 y 0:0 160:-2:o 300:0.6:i 420:0:s
+> b sx@12,18.5 0:1 290:1 360:1.05:o 520:1:s
+
+@certificate Certificate | diploma award qualification achievement
+: The seal is pressed on and its ribbons fall.
+p body M9.5 17 H5~2.75 H2.75~2.75 V3.75~2.75 H21.25~2.75 V13
+l1 detail M6.5 8 H14.5
+l2 detail M6.5 12 H10.5
+s body+halo+accent O 15.75 14.5 3.5
+r line+accent M13.75 17.75 V21.75~0.4 L15.75 20.5~0.4 L17.75 21.75~0.4 V17.75
+> s s@15.75,14.5 0:1 120:1.3:s 260:0.92:i 420:1:s
+> r sy@15.75,17.75 0:1 120:0:i 260:0 500:1:b
+
+@trending-down Decline | trend decrease loss down arrow
+: The line slides, rallies, and gives way.
+l line+accent M2.75 7 L8.75 13~0.8 L12.75 9~0.8 L21 17.25
+t line+accent M15 17.5 H21.25~0.8 V11.25
+> l trim 0:0 460:1:i
+> t y 0:-1.5 420:-1.5 580:0:i
+> t x 0:-1.5 420:-1.5 580:0:i
+> t o 0:0 420:0 490:1:l
+
+@area-chart Area Chart | analytics volume trend data
+: The area fills up behind the line.
+x line M3.5 3.5 V20.5~2 H20.5
+a body+accent M7 16.5 V12.5~0.4 L10.5 8.5~0.8 L14 11~0.8 L19.5 6~0.4 V16.5 Z
+> a sy@13,16.5 0:0 460:1.05:o 640:1:s
+
+@pulse Activity | pulse monitor health status live
+: One beat runs along the line.
+f body R 2.75 3.5 18.5 17 3.5
+p detail+accent M5.75 12.5 H8.5~0.4 L10.5 7.75~0.4 L13.5 16.5~0.4 L15.25 12.5~0.4 H18.25
+> p trim 0:1 40:0:h 520:1:io
+> p y 0:0 520:0
+
+@ballot Vote | ballot election poll decision
+: The paper drops into the box.
+p body+accent M7.5 12.5 V3~1.4 H16.5~1.4 V12.5
+t detail+accent M10 7.5 L11.5 9~0.4 L14.25 6
+b body+halo M5 12.5 H19~1 L21 16.5~0.8 V21~2 H3~2 V16.5~0.8 Z
+s detail M8 15.75 H16
+> p,t y 0:0 180:-1:o 460:5:i 461:-3:h 760:0:o
+> p,t o 0:1 380:1 455:0:l 480:0 640:1:l
+
+@whiteboard Whiteboard | brainstorm board plan workshop
+: An idea is sketched on the board.
+b body R 2.75 3.5 18.5 13 2.4
+l line M8 16.5 L6.5 21 M16 16.5 L17.5 21
+s detail+accent M6.75 12 C8.5 7 10 7 10.75 10 C11.5 13 13 13 14 10 L17.25 7.5
+> s trim 0:0 300:0.5:p 400:0.5 720:1:p
+
+@pen-sign E-Signature | digital sign document approve
+: The pen signs along the line.
+l line M3 20.75 H21
+s line+accent M4 16 C5.6 11.6 7.4 11.6 7.4 14 C7.4 16.6 9 16.4 10 15
+p body M18.4 3.4~1.2 L21 6~1.2 L14.6 12.4~0.6 L11.4 13.4~0.6 L12.2 10~0.6 Z
+> s trim 0:0 480:1:p
+> p x 0:-6.5 480:0:p
+> p y 0:2 160:0:s 320:2:s 480:0:s
+> p o 0:0 60:1:l
+
+@chart-donut Donut Chart | analytics share percent data ring
+: The share sweeps round the ring.
+a line+accent G 12 12 8 4 150
+b line G 12 12 8 172 252
+c line G 12 12 8 274 338
+> a trim 0:0 300:1:io
+> b trim 0:0 240:0 440:1:io
+> c trim 0:0 380:0 540:1:io
+
+@chart-scatter Scatter Plot | analytics correlation data points
+: The points land in order of size.
+x line M3.5 3.5 V20.5~2 H20.5
+a dot+accent O 8 15.5 1.3
+b dot+accent O 11 11 1.3
+c dot+accent O 14.5 13.5 1.3
+d dot+accent O 16.5 7.5 1.3
+e dot O 9 6.5 1.3
+> a s@8,15.5 0:0 200:1:b
+> b s@11,11 0:0 90:0 290:1:b
+> c s@14.5,13.5 0:0 180:0 380:1:b
+> d s@16.5,7.5 0:0 270:0 470:1:b
+> e s@9,6.5 0:0 360:0 560:1:b
+
+@chart-candlestick Candlestick Chart | trading stocks market finance
+: The candles open and close with the market.
+a line M6 4.5 V19.5
+b line M12 2 V17
+c line M18 7 V21
+ab body+halo+accent R 4 8.5 4 7 1
+bb body+halo R 10 6 4 6.5 1
+cb body+halo+accent R 16 10.5 4 7 1
+> ab sy@6,15.5 0:1 160:0.3:i 420:1:b
+> bb sy@12,6 0:1 80:1 240:0.3:i 500:1:b
+> cb sy@18,17.5 0:1 160:1 320:0.3:i 580:1:b
+
+@chart-gantt Gantt Chart | timeline project plan schedule
+: The bars roll out along the plan.
+x line M3.5 3.5 V20.5
+a body+accent R 6.5 4.25 8 3.75 1.2
+b body R 10 10.1 9 3.75 1.2
+c body+accent R 13 16 7.5 3.75 1.2
+> a sx@6.5,6 0:0 280:1:o
+> b sx@10,12 0:0 160:0 440:1:o
+> c sx@13,18 0:0 320:0 600:1:o
+
+@chart-radar Radar Chart | analytics skills compare spider
+: The shape stretches to each score.
+o line+thin N 12 12.5 9.5 5 0 0.6
+a body+accent M12 6.5~0.6 L17 11~0.6 L14.8 16.5~0.6 L8.8 17~0.6 L6 10.6~0.6 Z
+> a s@12,12.5 0:0.2 140:0.2 480:1.06:o 660:1:s
+> a o 0:0 60:1:l
+
+@gavel Verdict | gavel law judge auction court
+: The gavel comes down once.
+h body+accent M12.2 3.2~1.2 L19.4 10.4~1.2 L15.4 14.4~1.2 L8.2 7.2~1.2 Z
+s line+accent M11 11.6 L3.5 19.1
+b line M12.5 20.75 H21
+> h,s rot@3.5,19.1 0:0 180:-16:o 300:7:i 400:3:o 600:0:s
+
+@hand-coins Payment | hand give donate money charity tip
+: The coin drops into the open hand.
+c body+accent O 14.5 6.25 3.25
+h line M3 14.5 H6.5 L9 13.4 C10 13 11 13 12 13.3 L14.75 14.2 C16.4 14.8 16 17 14.2 17 H11
+k line M14.8 16.8 L19.6 14.4 C21.3 13.6 22.3 15.6 20.9 16.6 L15.4 20.4 C14.6 20.9 13.6 21 12.7 20.7 L6.5 19 H3
+> c y 0:-2.5 260:1:i 420:0:o
+> c o 0:0 90:1:l
+> h,k y 0:0 250:0 340:0.6:o 520:0:s
+
+@innovation Innovation | idea bulb gear research development
+: The gear turns and the lamp answers.
+g body M8.75 17 C8.75 15.2 6 13.6 6 10 C6 6.6 8.6 4 12 4 C15.4 4 18 6.6 18 10 C18 13.6 15.25 15.2 15.25 17 Z
+b line M9.75 20.5 H14.25
+c detail+accent O 12 10 1.8
+t detail+accent M12 8.2 V6.9 M12 11.8 V13.1 M10.44 9.1 L9.31 8.45 M13.56 10.9 L14.69 11.55 M10.44 10.9 L9.31 11.55 M13.56 9.1 L14.69 8.45
+> c,t rot!@12,10 0:0 110:-10:s 460:60:b

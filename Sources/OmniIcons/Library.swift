@@ -12,13 +12,15 @@ public struct OmniIconName: RawRepresentable, Hashable, Codable, Sendable, Expre
         let words = rawValue.split(separator: "-")
         let name = words.dropFirst().reduce(String(words.first ?? "")) { $0 + $1.prefix(1).uppercased() + $1.dropFirst() }
         if name.first?.isNumber == true { return "_" + name }
-        return ["repeat", "import", "switch", "case", "default", "return", "in", "is", "as", "self", "init", "public", "extension", "func", "protocol"].contains(name) ? "`\(name)`" : name
+        return ["repeat", "import", "switch", "case", "default", "return", "in", "is", "as", "self", "init", "public", "extension", "func", "protocol", "subscript", "operator", "where", "while", "for", "if", "else", "do", "try", "catch", "throw", "class", "struct", "enum", "let", "var", "static", "break", "continue", "guard", "defer", "true", "false", "nil", "super", "any", "some"].contains(name) ? "`\(name)`" : name
     }
 }
 
 public struct OmniCategory: Codable, Hashable, Identifiable, Sendable {
     public let id: String
     public let title: String
+    /// Essentials, Creative, Work or World.
+    public let group: String
 }
 
 /// One icon: geometry with design corner radii, plus the motion that expresses what it does.
@@ -132,12 +134,25 @@ public final class OmniLibrary: Sendable {
         index[name.rawValue].map { (icons[$0.icon], $0.state) }
     }
 
-    /// Every word must match the id, title, category, tags or state names.
+    /// Every word must match. Best matches come first: a whole word in the name, then the start of one, then search words.
     public func search(_ query: String) -> [OmniIconData] {
-        let words = query.lowercased().split(whereSeparator: \.isWhitespace)
-        return icons.filter { icon in
-            let hay = ([icon.id, icon.title, icon.cat] + icon.tags + (icon.states ?? [])).joined(separator: " ").lowercased()
-            return words.allSatisfy { hay.contains($0) }
+        let words = query.lowercased().split { !$0.isLetter && !$0.isNumber }.map(String.init)
+        if words.isEmpty { return icons }
+        return icons.enumerated().compactMap { i, icon -> (Int, Int, OmniIconData)? in
+            let names = Self.tokens(([icon.id, icon.title] + (icon.states ?? [])).joined(separator: " ")), tags = Self.tokens(icon.tags.joined(separator: " ") + " " + icon.cat)
+            var score = 0
+            for w in words {
+                if names.contains(w) { score += names.first == w ? 0 : 1 }
+                else if names.contains(where: { $0.hasPrefix(w) }) { score += 2 }
+                else if tags.contains(w) { score += 3 }
+                else if tags.contains(where: { $0.hasPrefix(w) }) { score += 4 }
+                else { return nil }
+            }
+            if ([icon.id] + (icon.states ?? [])).contains(words.joined(separator: "-")) { score -= 1 } // the exact name
+            return (score, i, icon)
         }
+        .sorted { ($0.0, $0.1) < ($1.0, $1.1) }.map(\.2)
     }
+
+    private static func tokens(_ s: String) -> [String] { s.lowercased().split { !$0.isLetter && !$0.isNumber }.map(String.init) }
 }

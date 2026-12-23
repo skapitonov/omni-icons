@@ -1,0 +1,517 @@
+# communication | Communication | Essentials
+
+@chat Chat | message conversation comment talk
+: The bubble opens from its tail and the words follow.
+b body M6 3.5 H18~3.5 H21.25~3.5 V17.25~3.5 H12.5 L8 20.75~1.2 V17.25~0.6 H2.75~3.5 V3.5~3.5 Z
+l1 detail+accent M7.5 8.5 H16.5
+l2 detail+accent M7.5 12.25 H13
+> b s@7,20 0:1 140:0.92:s 340:1:b
+> l1 trim 0:0 180:0 400:1:o
+> l2 trim 0:0 320:0 520:1:o
+
+@typing Typing | chat message writing dots
+: The dots rise one after another while someone thinks.
+b body M6 3.5 H18~3.5 H21.25~3.5 V17.25~3.5 H12.5 L8 20.75~1.2 V17.25~0.6 H2.75~3.5 V3.5~3.5 Z
+d1 pip+accent O 8 10.4 1.25
+d2 pip+accent O 12 10.4 1.25
+d3 pip+accent O 16 10.4 1.25
+> d1 y 0:0 160:-1.7:s 340:0:s 900:0
+> d2 y 0:0 130:0 290:-1.7:s 470:0:s 900:0
+> d3 y 0:0 260:0 420:-1.7:s 600:0:s 900:0
+> d1 o 0:1 160:1 340:0.4:s 760:0.4 900:1:s
+> d2 o 0:1 290:1 470:0.4:s 760:0.4 900:1:s
+> d3 o 0:1 420:1 600:0.4:s 760:0.4 900:1:s
+
+@chats Chats | conversation discussion messages group
+: One speaks, the other answers.
+a body+accent M10 8.75~2.5 H21.5~3 V18~3 H19.5 V20.75~0.8 L16.4 18~0.6 H10~2.5 Z
+b body+halo M2.5 3.25~3 H15.25~3 V12.75~3 H8.6 L5.5 15.5~0.8 V12.75~0.6 H2.5~3 Z
+> b s@5.5,15.5 0:1 120:1.07:o 320:1:s
+> a s@19.5,20.75 0:1 300:1 420:1.09:o 640:1:s
+
+@call Call / Hang Up | phone telephone end dial
+: The handset turns over and is put down.
+= phone phone-end
+h body+accent M8.4 3.6 L10.2 7.8 C10.5 8.6 10.3 9.3 9.7 9.8 L8.4 10.9 C9.4 12.9 11.1 14.6 13.1 15.6 L14.2 14.3 C14.7 13.7 15.4 13.5 16.2 13.8 L20.4 15.6 C21.1 15.9 21.5 16.6 21.4 17.4 C21 19.7 19.1 21.25 16.8 21.25 C9 21.25 2.75 15 2.75 7.2 C2.75 4.9 4.3 3 6.6 2.6 C7.4 2.5 8.1 2.9 8.4 3.6 Z
+> h rot@12,12 0|135 0-420:b
+> h y 0|3.5 0-420:io
+
+@video-call Video On / Off | camera meeting call mute
+: A stroke crosses the lens and the picture is cut.
+= video-on video-off
+b body R 2.5 5.5 13.5 13 3.25
+l body M16 10.5~0.6 L21.5 7.25~1 V16.75~1 L16 13.5~0.6 Z
+s line+halo+accent M3.25 3 L20.25 21
+> s trim 0|1 0-340:p
+
+@at-sign Mention | at email address tag
+: The tail is swept round the letter.
+a line O 12 12 3.75
+t line+accent M15.75 8.25 V13.25 C15.75 14.9 16.9 16 18.4 16 C20.1 16 21.25 14.4 21.25 12 C21.25 6.9 17.1 2.75 12 2.75 C6.9 2.75 2.75 6.9 2.75 12 C2.75 17.1 6.9 21.25 12 21.25 C14.1 21.25 16 20.6 17.5 19.4
+> t trim 0:0 140:0 680:1:p
+> a s@12,12 0:1 140:0.86:s 340:1:b
+
+@hashtag Hashtag | topic tag channel number
+: Two strokes down, two across.
+a line+accent M9.75 3.5 L7.25 20.5
+b line+accent M16.75 3.5 L14.25 20.5
+c line M4.25 8.75 H20.75
+d line M3.25 15.25 H19.75
+> a trim 0:0 160:1:o
+> b trim 0:0 110:0 270:1:o
+> c trim 0:0 220:0 380:1:o
+> d trim 0:0 330:0 490:1:o
+
+@smile Smile | emoji happy reaction face
+: A wink, and the smile widens.
+f body O 12 12 9.25
+e1 pip O 8.75 9.5 1.2
+e2 pip+accent O 15.25 9.5 1.2
+m detail+accent M7.75 14 C8.8 15.8 10.3 16.75 12 16.75 C13.7 16.75 15.2 15.8 16.25 14
+> e2 sy@15.25,9.5 0:1 120:0.12:i 280:0.12 420:1:o
+> m sx@12,14 0:1 160:1.12:o 360:1.12 600:1:s
+
+@antenna Broadcast Tower | signal transmit radio cell network
+: The mast charges and sends its waves out both sides.
+m line M12 10 L8 21.25 M12 10 L16 21.25 M9.6 17 H14.4
+d dot+accent O 12 7.75 1.9
+l1 line+accent G 12 7.75 5 230 310
+r1 line+accent G 12 7.75 5 50 130
+l2 line+accent G 12 7.75 8.75 233 307
+r2 line+accent G 12 7.75 8.75 53 127
+> d s@12,7.75 0:1 140:0.7:s 260:1.3:o 480:1:s
+> l1,r1 o 0:1 80:0:l 240:0 360:1:l
+> l2,r2 o 0:1 80:0:l 360:0 480:1:l
+> l1,r1,l2,r2 s@12,7.75 0:1 80:0.8:l 240:0.8 560:1:o
+
+@rss RSS | feed blog subscribe news
+: Two waves leave the corner in turn.
+d dot O 5.25 18.75 1.8
+a line+accent G 4 20 7.75 0 90
+b line+accent G 4 20 14.5 0 90
+> a trim 0:0 280:1:o
+> b trim 0:0 160:0 520:1:o
+
+@translate Translate | language localization international
+: One script gives way to the other.
+a line M3 5.5 H13
+a2 line M8 3 V5.5
+a3 line M10.75 5.5 C9.75 9.5 7 12.5 3.5 14
+a4 line M5.5 8.5 C6.6 11 8.6 12.9 11 13.75
+b line+accent M11.5 21 L16.5 9.5~0.6 L21.5 21
+b2 line+accent M13.2 17.25 H19.8
+> a,a2,a3,a4 y 0:0 200:-1:o 460:0:s
+> b trim 0:0 180:0 520:1:p
+> b2 trim 0:0 460:0 620:1:o
+
+@thumbs-up Like (Thumb) | approve good upvote agree
+: The thumb goes up from the wrist.
+t body+accent M7.25 10.5 L10.9 3.4 C12.7 3.2 14 4.5 13.8 6.3 L13.4 9.25 H18.4 C20.2 9.25 21.4 10.8 21 12.5 L19.6 18.4 C19.3 19.8 18.2 20.75 16.8 20.75 H7.25 Z
+c line M3.25 10.5 V20.75
+> t rot@5,20 0:0 180:9:s 360:-11:o 620:0:s
+
+@news News | newspaper article press media
+: The headline lands first, then the columns.
+p body M2.75 3.75~2 H17.25~2 V20.25 H5.25 C3.9 20.25 2.75 19.1 2.75 17.75 Z
+s line M17.25 9 H21.25~1.4 V18 C21.25 19.2 20.4 20.25 19.2 20.25 H17.25
+h detail+accent M6.5 8 H13.5
+l1 detail M6.5 12 H13.5
+l2 detail M6.5 16 H10.5
+> h sx@6.5,8 0:0 220:1:b
+> l1 trim 0:0 200:0 400:1:l
+> l2 trim 0:0 400:0 540:1:l
+
+@call-incoming Incoming Call | phone receive ring answer
+: The arrow comes in and the handset shakes.
+h body M8.4 3.6 L10.2 7.8 C10.5 8.6 10.3 9.3 9.7 9.8 L8.4 10.9 C9.4 12.9 11.1 14.6 13.1 15.6 L14.2 14.3 C14.7 13.7 15.4 13.5 16.2 13.8 L20.4 15.6 C21.1 15.9 21.5 16.6 21.4 17.4 C21 19.7 19.1 21.25 16.8 21.25 C9 21.25 2.75 15 2.75 7.2 C2.75 4.9 4.3 3 6.6 2.6 C7.4 2.5 8.1 2.9 8.4 3.6 Z
+l line+accent M20.75 3.25 L14.75 9.25
+t line+accent M14.5 4.5 V9.5~0.5 H19.5
+> l,t x 0:2.5 320:-0.4:o 480:0:s
+> l,t y 0:-2.5 320:0.4:o 480:0:s
+> l,t o 0:0 140:1:l
+> h rot@12,12 0:0 300:0 370:-5:s 450:5:s 530:-3:s 640:0:s
+
+@call-outgoing Outgoing Call | phone dial ring out
+: The arrow leaves for the other end.
+h body M8.4 3.6 L10.2 7.8 C10.5 8.6 10.3 9.3 9.7 9.8 L8.4 10.9 C9.4 12.9 11.1 14.6 13.1 15.6 L14.2 14.3 C14.7 13.7 15.4 13.5 16.2 13.8 L20.4 15.6 C21.1 15.9 21.5 16.6 21.4 17.4 C21 19.7 19.1 21.25 16.8 21.25 C9 21.25 2.75 15 2.75 7.2 C2.75 4.9 4.3 3 6.6 2.6 C7.4 2.5 8.1 2.9 8.4 3.6 Z
+l line+accent M14.75 9.25 L20.75 3.25
+t line+accent M16 3 H21~0.5 V8
+> l,t x 0:0 100:-0.8:s 280:2:i 281:-2.4:h 560:0:o
+> l,t y 0:0 100:0.8:s 280:-2:i 281:2.4:h 560:0:o
+> l,t o 0:1 180:1 275:0:l 300:0 440:1:l
+
+@voicemail Voicemail | message recording phone tape
+: The spools turn as it plays.
+a body O 6.5 11.5 4
+b body O 17.5 11.5 4
+l line M6.5 15.5 H17.5
+s1 detail+accent M6.5 11.5 V9.5
+s2 detail+accent M17.5 11.5 V9.5
+> s1 rot!@6.5,11.5 0:0 840:360:s
+> s2 rot!@17.5,11.5 0:0 840:360:s
+
+@sad Sad | emoji unhappy face disappointed
+: A tear falls.
+f body O 12 12 9.25
+e1 pip O 8.75 9.75 1.2
+e2 pip O 15.25 9.75 1.2
+m detail M8.5 16.5 C9.4 15.2 10.6 14.6 12 14.6 C13.4 14.6 14.6 15.2 15.5 16.5
+t detail+accent M17 12.25 V13.5
+> t y 0:0 440:4:i 441:0:h 700:0
+> t o 0:1 320:1 430:0:l 460:0 680:1:l
+> e1,e2 sy@12,9.75 0:1 160:0.6:s 520:0.6 700:1:s
+
+@laugh Laugh | emoji funny lol happy joy
+: It shakes with laughter.
+f body O 12 12 9.25
+e1 detail+accent M7 10.25 C7.6 9 9.4 9 10 10.25
+e2 detail+accent M14 10.25 C14.6 9 16.4 9 17 10.25
+m glyph+accent M7 13.25 H17 C17 16.2 14.8 18 12 18 C9.2 18 7 16.2 7 13.25 Z
+> f,e1,e2,m y 0:0 90:-0.8:s 180:0.4:s 270:-0.8:s 360:0.4:s 450:-0.5:s 580:0:s
+> m sy@12,13.25 0:1 180:1.15:s 450:1.15 640:1:s
+
+@wink Wink | emoji playful flirt face
+: One eye closes, slowly enough to be sure.
+f body O 12 12 9.25
+e1 pip O 8.75 9.75 1.2
+e2 detail+accent M13.75 9.9 C14.6 9.2 15.9 9.2 16.75 9.9
+m detail M7.75 14 C9.5 16.4 13.5 17 16.25 14.25
+> e2 sy@15.25,9.9 0:1 160:-0.8:io 420:-0.8 680:1:io
+> f,e1,e2,m rot@12,12 0:0 260:4:io 460:4 700:0:io
+
+@wave-hand Wave | hello hi greeting goodbye
+: The hand waves from the wrist.
+h body+accent M7.5 13.5 V6.25~1.35 H10.2~1.35 V11 V4.25~1.35 H12.9~1.35 V11 V5.25~1.35 H15.6~1.35 V11.5 V7.75~1.35 H18.3~1.35 V15.5 C18.3 19 15.8 21.25 12.7 21.25 C9.8 21.25 8.6 20 7.2 18 L4.2 13.6~1.3 L6.2 12.2~1.3 Z
+f1 detail M10.2 6.5 V11
+f2 detail M12.9 6.5 V11
+f3 detail M15.6 8.5 V11.5
+a line M20.5 3.5 C21.4 4.4 21.8 5.4 21.75 6.75
+b line M3.5 8.5 C2.8 7.4 2.6 6.4 2.75 5
+> h,f1,f2,f3 rot@12.5,21.25 0:0 140:13:s 300:-10:s 460:11:s 620:-6:s 780:0:s
+> a,b o 0:1 80:0.2:l 200:1:l 340:0.3:l 480:1:l 780:1
+
+@heart-message Love Message | chat heart like reaction
+: The heart beats inside the bubble.
+b body M6 3.5 H18~3.5 H21.25~3.5 V17.25~3.5 H12.5 L8 20.75~1.2 V17.25~0.6 H2.75~3.5 V3.5~3.5 Z
+h glyph+accent M12 14.4 C9.4 12.6 7.9 11.1 7.9 9.3 C7.9 8 8.9 7 10.1 7 C10.9 7 11.6 7.4 12 8.2 C12.4 7.4 13.1 7 13.9 7 C15.1 7 16.1 8 16.1 9.3 C16.1 11.1 14.6 12.6 12 14.4 Z
+> h s@12,10.8 0:1 100:1.2:o 220:0.96:s 320:1.16:o 520:1:s
+
+@poll Poll | survey vote results question
+: The answers overtake each other.
+a body R 3 4 18 4 1.5
+b body+accent R 3 10 12 4 1.5
+c body R 3 16 7 4 1.5
+> a sx@3,6 0:1 200:0.4:i 620:1:io
+> b sx@3,12 0:1 200:0.4:i 460:1.2:o 700:1:s
+> c sx@3,18 0:1 200:0.5:i 400:1.3:o 680:1:s
+
+@mailbox Mailbox | post mail letter delivery
+: The flag goes up: you have mail.
+b body M7 6 H17 C19.4 6 21.25 7.9 21.25 10.5 V17 H11.25 V10.25 C11.25 7.9 9.4 6 7 6 Z
+d body M7 6 C4.6 6 2.75 7.9 2.75 10.25 V17 H11.25 V10.25 C11.25 7.9 9.4 6 7 6 Z
+p line M12 17 V21.25
+f detail+accent M15.5 12 V8.75 H18.5
+l detail M5.5 10.75 H8.5
+> f rot@15.5,12 0:0 160:90:i 300:90 560:0:b
+
+@comment-add Add Comment | reply note feedback annotate
+: The plus opens inside the bubble.
+b body M12 3 C17.2 3 21.25 6.6 21.25 11.25 C21.25 15.9 17.2 19.5 12 19.5 C10.9 19.5 9.8 19.35 8.8 19 L4.5 21~0.8 L5 16.75 C3.6 15.3 2.75 13.4 2.75 11.25 C2.75 6.6 6.8 3 12 3 Z
+v detail+accent M12 8 V14.5
+h detail+accent M8.75 11.25 H15.25
+> h sx@12,11.25 0:0 80:0 300:1:b
+> v sy@12,11.25 0:0 200:0 440:1:b
+
+@comment-resolve Resolve | comment done settled approved thread
+: The thread is ticked and closes.
+b body M12 3 C17.2 3 21.25 6.6 21.25 11.25 C21.25 15.9 17.2 19.5 12 19.5 C10.9 19.5 9.8 19.35 8.8 19 L4.5 21~0.8 L5 16.75 C3.6 15.3 2.75 13.4 2.75 11.25 C2.75 6.6 6.8 3 12 3 Z
+t detail+accent M8.5 11.5 L11 14~0.6 L15.75 8.75
+> t trim 0:0 320:1:p
+> b s@12,11.25 0:1 300:1 380:0.95:o 560:1:b
+
+@language Language | speech a z letters locale
+: The two letters pass each other.
+b body O 12 12 9.25
+a detail+accent M5.9 15 L8.4 8.4~0.4 L10.9 15 M6.8 12.9 H10
+z detail+accent M13.9 9 H17.5~0.3 L13.9 15~0.3 H17.75
+> a y 0:0 220:-0.9:io 520:0.5:io 740:0:s
+> z y 0:0 220:0.9:io 520:-0.5:io 740:0:s
+
+@mail-add Mail Add | email envelope message letter new plus create
+: The flap is pressed down and the plus lands on it.
+b line M12.5 19.5 H5.5~3 H2.75~3 V5~2.4 H21.25~2.4 V11.5
+c line M3.2 5.9 L12 12.5~1.6 L20.8 5.9
+m line+accent M15.6 17.75 H21.4 M18.5 14.85 V20.65
+> c y 0:0 110:0.8:s 280:0:o
+> m s@18.5,17.75 0:0 170:0 510:1:b
+
+@mail-remove Mail Remove | email envelope message letter minus delete less
+: The flap is pressed down and the minus draws away.
+b line M12.5 19.5 H5.5~3 H2.75~3 V5~2.4 H21.25~2.4 V11.5
+c line M3.2 5.9 L12 12.5~1.6 L20.8 5.9
+m line+accent M15.6 17.75 H21.4
+> c y 0:0 110:0.8:s 280:0:o
+> m sx@21.4,17.75 0:0 180:0 520:1:o
+
+@mail-check Mail Checked | email envelope message letter done approved complete tick success
+: The flap is pressed down and the tick is written on it.
+b line M12.5 19.5 H5.5~3 H2.75~3 V5~2.4 H21.25~2.4 V11.5
+c line M3.2 5.9 L12 12.5~1.6 L20.8 5.9
+m line+accent M15.6 18.04 L17.63 20.07~0.5 L21.4 15.72
+> c y 0:0 110:0.8:s 280:0:o
+> m trim 0:0 190:0 530:1:p
+
+@mail-x Mail Cancel | email envelope message letter delete close reject failed cross error
+: The flap is pressed down and the cross turns in and settles.
+b line M12.5 19.5 H5.5~3 H2.75~3 V5~2.4 H21.25~2.4 V11.5
+c line M3.2 5.9 L12 12.5~1.6 L20.8 5.9
+m line+accent M16.24 15.49 L20.76 20.01 M20.76 15.49 L16.24 20.01
+> c y 0:0 110:0.8:s 280:0:o
+> m rot!@18.5,17.75 0:-90 170:-90 470:0:b
+> m s@18.5,17.75 0:0 170:0 470:1:o
+
+@mail-alert Mail Alert | email envelope message letter warning problem important exclamation
+: The flap is pressed down and the mark drops with a knock.
+b line M12.5 19.5 H5.5~3 H2.75~3 V5~2.4 H21.25~2.4 V11.5
+c line M3.2 5.9 L12 12.5~1.6 L20.8 5.9
+m line+accent M18.5 14.85 V18.18
+n dot+accent O 18.5 20.65 0.95
+> c y 0:0 110:0.8:s 280:0:o
+> m,n y 0:0 120:-0.9:o 240:0.5:i 480:0:s
+
+@mail-search Mail Search | email envelope message letter find look magnify
+: The flap is pressed down and the lens looks from side to side.
+b line M12.5 19.5 H5.5~3 H2.75~3 V5~2.4 H21.25~2.4 V11.5
+c line M3.2 5.9 L12 12.5~1.6 L20.8 5.9
+m line+accent O 17.98 17.23 1.97
+n line+accent M19.4 18.65 L21.4 20.65
+> c y 0:0 110:0.8:s 280:0:o
+> m,n x 0:0 130:-1:io 250:0.8:io 490:0:io
+> m,n y 0:0 130:0.5:io 250:-0.5:io 490:0:io
+
+@mail-lock Mail Locked | email envelope message letter private secure protected
+: The flap is pressed down and the shackle lifts and snaps shut.
+b line M12.5 19.5 H5.5~3 H2.75~3 V5~2.4 H21.25~2.4 V11.5
+c line M3.2 5.9 L12 12.5~1.6 L20.8 5.9
+n line+accent M16.91 17.75 V16.73 C16.91 14.27 20.09 14.27 20.09 16.73 V17.75
+m fill+accent R 15.6 17.61 5.8 3.92 0.8
+> c y 0:0 110:0.8:s 280:0:o
+> n y 0:0 110:-0.8:o 170:-0.8 500:0:b
+
+@mail-heart Mail Favorite | email envelope message letter love like
+: The flap is pressed down and the heart beats once.
+b line M12.5 19.5 H5.5~3 H2.75~3 V5~2.4 H21.25~2.4 V11.5
+c line M3.2 5.9 L12 12.5~1.6 L20.8 5.9
+m fill+accent M18.5 20.65 C16.32 19.2 15.17 17.89 15.17 16.53 C15.17 15.37 15.95 14.71 16.88 14.71 C17.63 14.71 18.21 15.14 18.5 15.78 C18.79 15.14 19.37 14.71 20.12 14.71 C21.05 14.71 21.84 15.37 21.84 16.53 C21.84 17.89 20.68 19.2 18.5 20.65 Z
+> c y 0:0 110:0.8:s 280:0:o
+> m s@18.5,17.75 0:1 120:1.25:o 240:0.95:s 510:1:s
+
+@comment-remove Comment Remove | chat message bubble feedback minus delete less
+: The bubble swells from its tail and the minus draws away.
+b body M12 3 C17.2 3 21.25 6.6 21.25 11.25 C21.25 15.9 17.2 19.5 12 19.5 C10.9 19.5 9.8 19.35 8.8 19 L4.5 21~0.8 L5 16.75 C3.6 15.3 2.75 13.4 2.75 11.25 C2.75 6.6 6.8 3 12 3 Z
+m detail+accent M9.1 11.25 H14.9
+> b s@5,20 0:1 110:0.95:s 290:1:s
+> m sx@14.9,11.25 0:0 170:0 520:1:o
+
+@comment-x Comment Cancel | chat message bubble feedback delete close reject failed cross error
+: The bubble swells from its tail and the cross turns in and settles.
+b body M12 3 C17.2 3 21.25 6.6 21.25 11.25 C21.25 15.9 17.2 19.5 12 19.5 C10.9 19.5 9.8 19.35 8.8 19 L4.5 21~0.8 L5 16.75 C3.6 15.3 2.75 13.4 2.75 11.25 C2.75 6.6 6.8 3 12 3 Z
+m detail+accent M9.74 8.99 L14.26 13.51 M14.26 8.99 L9.74 13.51
+> b s@5,20 0:1 110:0.95:s 290:1:s
+> m rot!@12,11.25 0:-90 180:-90 530:0:b
+> m s@12,11.25 0:0 180:0 530:1:o
+
+@comment-alert Comment Alert | chat message bubble feedback warning problem important exclamation
+: The bubble swells from its tail and the mark drops with a knock.
+b body M12 3 C17.2 3 21.25 6.6 21.25 11.25 C21.25 15.9 17.2 19.5 12 19.5 C10.9 19.5 9.8 19.35 8.8 19 L4.5 21~0.8 L5 16.75 C3.6 15.3 2.75 13.4 2.75 11.25 C2.75 6.6 6.8 3 12 3 Z
+m detail+accent M12 8.35 V11.69
+n pip+accent O 12 14.15 0.95
+> b s@5,20 0:1 110:0.95:s 290:1:s
+> m,n y 0:0 130:-0.9:o 250:0.5:i 470:0:s
+
+@comment-search Comment Search | chat message bubble feedback find look magnify
+: The bubble swells from its tail and the lens looks from side to side.
+b body M12 3 C17.2 3 21.25 6.6 21.25 11.25 C21.25 15.9 17.2 19.5 12 19.5 C10.9 19.5 9.8 19.35 8.8 19 L4.5 21~0.8 L5 16.75 C3.6 15.3 2.75 13.4 2.75 11.25 C2.75 6.6 6.8 3 12 3 Z
+m detail+accent O 11.48 10.73 1.97
+n detail+accent M12.9 12.15 L14.9 14.15
+> b s@5,20 0:1 110:0.95:s 290:1:s
+> m,n x 0:0 110:-1:io 230:0.8:io 480:0:io
+> m,n y 0:0 110:0.5:io 230:-0.5:io 480:0:io
+
+@comment-lock Comment Locked | chat message bubble feedback private secure protected
+: The bubble swells from its tail and the shackle lifts and snaps shut.
+b body M12 3 C17.2 3 21.25 6.6 21.25 11.25 C21.25 15.9 17.2 19.5 12 19.5 C10.9 19.5 9.8 19.35 8.8 19 L4.5 21~0.8 L5 16.75 C3.6 15.3 2.75 13.4 2.75 11.25 C2.75 6.6 6.8 3 12 3 Z
+n detail+accent M10.4 11.25 V10.23 C10.4 7.77 13.6 7.77 13.6 10.23 V11.25
+m glyph+accent R 9.1 11.11 5.8 3.92 0.8
+> b s@5,20 0:1 110:0.95:s 290:1:s
+> n y 0:0 120:-0.8:o 180:-0.8 490:0:b
+
+@bell-add Notification Add | bell alert reminder new plus create
+: The bell tips and the plus lands on it.
+b body M4.5 16.75 C5.6 15.4 6 13.8 6 11.6 V9.75 A6 0 1 18 9.75 V11.6 C18 13.8 18.4 15.4 19.5 16.75 Z
+c line M9.75 19.75 C10.2 20.7 11 21.25 12 21.25 C13 21.25 13.8 20.7 14.25 19.75
+m detail+accent M9.6 11.4 H14.4 M12 9 V13.8
+> b,c rot@12,3.5 0:0 110:6:s 290:-3:s 420:0:s
+> m s@12,11.4 0:0 170:0 500:1:b
+
+@bell-remove Notification Remove | bell alert reminder minus delete less
+: The bell tips and the minus draws away.
+b body M4.5 16.75 C5.6 15.4 6 13.8 6 11.6 V9.75 A6 0 1 18 9.75 V11.6 C18 13.8 18.4 15.4 19.5 16.75 Z
+c line M9.75 19.75 C10.2 20.7 11 21.25 12 21.25 C13 21.25 13.8 20.7 14.25 19.75
+m detail+accent M9.6 11.4 H14.4
+> b,c rot@12,3.5 0:0 110:6:s 290:-3:s 420:0:s
+> m sx@14.4,11.4 0:0 180:0 510:1:o
+
+@bell-check Notification Checked | bell alert reminder done approved complete tick success
+: The bell tips and the tick is written on it.
+b body M4.5 16.75 C5.6 15.4 6 13.8 6 11.6 V9.75 A6 0 1 18 9.75 V11.6 C18 13.8 18.4 15.4 19.5 16.75 Z
+c line M9.75 19.75 C10.2 20.7 11 21.25 12 21.25 C13 21.25 13.8 20.7 14.25 19.75
+m detail+accent M9.6 11.64 L11.28 13.32~0.5 L14.4 9.72
+> b,c rot@12,3.5 0:0 110:6:s 290:-3:s 420:0:s
+> m trim 0:0 190:0 520:1:p
+
+@bell-x Notification Cancel | bell alert reminder delete close reject failed cross error
+: The bell tips and the cross turns in and settles.
+b body M4.5 16.75 C5.6 15.4 6 13.8 6 11.6 V9.75 A6 0 1 18 9.75 V11.6 C18 13.8 18.4 15.4 19.5 16.75 Z
+c line M9.75 19.75 C10.2 20.7 11 21.25 12 21.25 C13 21.25 13.8 20.7 14.25 19.75
+m detail+accent M10.13 9.53 L13.87 13.27 M13.87 9.53 L10.13 13.27
+> b,c rot@12,3.5 0:0 110:6:s 290:-3:s 420:0:s
+> m rot!@12,11.4 0:-90 170:-90 530:0:b
+> m s@12,11.4 0:0 170:0 530:1:o
+
+@bell-alert Notification Alert | bell alert reminder warning problem important exclamation
+: The bell tips and the mark drops with a knock.
+b body M4.5 16.75 C5.6 15.4 6 13.8 6 11.6 V9.75 A6 0 1 18 9.75 V11.6 C18 13.8 18.4 15.4 19.5 16.75 Z
+c line M9.75 19.75 C10.2 20.7 11 21.25 12 21.25 C13 21.25 13.8 20.7 14.25 19.75
+m detail+accent M12 9 V11.76
+n pip+accent O 12 13.8 0.95
+> b,c rot@12,3.5 0:0 110:6:s 290:-3:s 420:0:s
+> m,n y 0:0 120:-0.9:o 240:0.5:i 470:0:s
+
+@phone-call-add Phone Add | call telephone ring new plus create
+: The handset shakes and the plus lands on it.
+b body M8.4 3.6 L10.2 7.8 C10.5 8.6 10.3 9.3 9.7 9.8 L8.4 10.9 C9.4 12.9 11.1 14.6 13.1 15.6 L14.2 14.3 C14.7 13.7 15.4 13.5 16.2 13.8 L20.4 15.6 C21.1 15.9 21.5 16.6 21.4 17.4 C21 19.7 19.1 21.25 16.8 21.25 C9 21.25 2.75 15 2.75 7.2 C2.75 4.9 4.3 3 6.6 2.6 C7.4 2.5 8.1 2.9 8.4 3.6 Z
+m line+accent M14.85 6 H20.65 M17.75 3.1 V8.9
+> b rot@12,12 0:0 80:-5:s 170:5:s 260:0:s
+> m s@17.75,6 0:0 170:0 500:1:b
+
+@phone-call-check Phone Checked | call telephone ring done approved complete tick success
+: The handset shakes and the tick is written on it.
+b body M8.4 3.6 L10.2 7.8 C10.5 8.6 10.3 9.3 9.7 9.8 L8.4 10.9 C9.4 12.9 11.1 14.6 13.1 15.6 L14.2 14.3 C14.7 13.7 15.4 13.5 16.2 13.8 L20.4 15.6 C21.1 15.9 21.5 16.6 21.4 17.4 C21 19.7 19.1 21.25 16.8 21.25 C9 21.25 2.75 15 2.75 7.2 C2.75 4.9 4.3 3 6.6 2.6 C7.4 2.5 8.1 2.9 8.4 3.6 Z
+m line+accent M14.85 6.29 L16.88 8.32~0.5 L20.65 3.97
+> b rot@12,12 0:0 80:-5:s 170:5:s 260:0:s
+> m trim 0:0 180:0 510:1:p
+
+@phone-call-x Phone Cancel | call telephone ring delete close reject failed cross error
+: The handset shakes and the cross turns in and settles.
+b body M8.4 3.6 L10.2 7.8 C10.5 8.6 10.3 9.3 9.7 9.8 L8.4 10.9 C9.4 12.9 11.1 14.6 13.1 15.6 L14.2 14.3 C14.7 13.7 15.4 13.5 16.2 13.8 L20.4 15.6 C21.1 15.9 21.5 16.6 21.4 17.4 C21 19.7 19.1 21.25 16.8 21.25 C9 21.25 2.75 15 2.75 7.2 C2.75 4.9 4.3 3 6.6 2.6 C7.4 2.5 8.1 2.9 8.4 3.6 Z
+m line+accent M15.49 3.74 L20.01 8.26 M20.01 3.74 L15.49 8.26
+> b rot@12,12 0:0 80:-5:s 170:5:s 260:0:s
+> m rot!@17.75,6 0:-90 190:-90 520:0:b
+> m s@17.75,6 0:0 190:0 520:1:o
+
+@phone-call-lock Phone Locked | call telephone ring private secure protected
+: The handset shakes and the shackle lifts and snaps shut.
+b body M8.4 3.6 L10.2 7.8 C10.5 8.6 10.3 9.3 9.7 9.8 L8.4 10.9 C9.4 12.9 11.1 14.6 13.1 15.6 L14.2 14.3 C14.7 13.7 15.4 13.5 16.2 13.8 L20.4 15.6 C21.1 15.9 21.5 16.6 21.4 17.4 C21 19.7 19.1 21.25 16.8 21.25 C9 21.25 2.75 15 2.75 7.2 C2.75 4.9 4.3 3 6.6 2.6 C7.4 2.5 8.1 2.9 8.4 3.6 Z
+n line+accent M16.16 6 V4.99 C16.16 2.52 19.34 2.52 19.34 4.99 V6
+m fill+accent R 14.85 5.86 5.8 3.92 0.8
+> b rot@12,12 0:0 80:-5:s 170:5:s 260:0:s
+> n y 0:0 110:-0.8:o 170:-0.8 530:0:b
+
+@meh Neutral | emoji meh indifferent face
+: The mouth flattens as the eyes look away.
+f body O 12 12 9.25
+a pip+accent O 8.75 9.75 1.2
+b pip+accent O 15.25 9.75 1.2
+m detail M8.25 15.25 H15.75
+> a,b x 0:0 200:1:io 460:1 700:0:io
+
+@angry Angry | emoji mad annoyed face
+: The brows come down hard.
+f body O 12 12 9.25
+a detail+accent M6.75 7.75 L10 9.5
+b detail+accent M17.25 7.75 L14 9.5
+c pip O 8.9 11.25 1.05
+d pip O 15.1 11.25 1.05
+m detail M8.5 16.75 C9.4 15.4 10.6 14.75 12 14.75 C13.4 14.75 14.6 15.4 15.5 16.75
+> a,b y 0:0 140:-1.2:o 280:0.6:i 440:0:s
+> f x 0:0 280:0 340:-0.6:s 410:0.6:s 480:-0.3:s 560:0:s
+
+@surprised Surprised | emoji shock wow face
+: The mouth drops open.
+f body O 12 12 9.25
+a pip O 8.75 9.5 1.2
+b pip O 15.25 9.5 1.2
+m detail+accent O 12 15.25 2.1
+> m s@12,15.25 0:1 140:0.4:i 360:1.25:o 560:1:s
+> a,b y 0:0 200:-0.8:o 560:0:s
+
+@heart-eyes In Love | emoji love adore face hearts
+: Both hearts beat together.
+f body O 12 12 9.25
+a glyph+accent M8.5 12.2 C6.6 11 5.7 10.1 5.7 9 C5.7 8.1 6.3 7.5 7.1 7.5 C7.7 7.5 8.2 7.8 8.5 8.3 C8.8 7.8 9.3 7.5 9.9 7.5 C10.7 7.5 11.3 8.1 11.3 9 C11.3 10.1 10.4 11 8.5 12.2 Z
+b glyph+accent M15.5 12.2 C13.6 11 12.7 10.1 12.7 9 C12.7 8.1 13.3 7.5 14.1 7.5 C14.7 7.5 15.2 7.8 15.5 8.3 C15.8 7.8 16.3 7.5 16.9 7.5 C17.7 7.5 18.3 8.1 18.3 9 C18.3 10.1 17.4 11 15.5 12.2 Z
+m detail M8.25 15 C9.4 16.6 10.6 17.25 12 17.25 C13.4 17.25 14.6 16.6 15.75 15
+> a s@8.5,9.8 0:1 110:1.2:o 230:0.95:s 330:1.15:o 540:1:s
+> b s@15.5,9.8 0:1 110:1.2:o 230:0.95:s 330:1.15:o 540:1:s
+
+@sleepy Sleepy | emoji tired asleep face
+: The eyes stay shut and a Z drifts off.
+f body O 10.75 13.25 7.75
+a detail M6.75 12.5 C7.35 13.2 8.65 13.2 9.25 12.5
+b detail M12.25 12.5 C12.85 13.2 14.15 13.2 14.75 12.5
+m detail M9.25 17 H12.25
+z line+accent M18 2.5 H21.5~0.4 L18 6.25~0.4 H21.5
+> z y 0:0 160:1.2:s 640:0:o
+> z o 0:1 160:0.2:l 460:1:l
+
+@sticker Sticker | emoji reaction peel decal
+: The corner peels back and is smoothed down.
+b body M3.25 7.25~4 V3.25~4 H20.75~4 V13.5 L13.5 20.75 H3.25~4 Z
+c detail+accent M20.75 13.5 H17.5~4 H13.5~4 V20.75
+a pip O 8.5 9 1.1
+d pip O 14.5 9 1.1
+m detail M8 13 C8.8 14 9.8 14.5 11 14.5
+> c s@20.75,20.75 0:1 220:1.35:o 420:1.35 640:1:b
+
+@inbox-stack All Mail | inbox messages stack unread
+: The letters drop in one behind the other.
+b body M3 14 H8 L9.6 16.5~0.8 H14.4~0.8 L16 14 H21 V20.5~3 H3~3 Z
+a line+accent M5 10.5 H19
+c line+accent M7 7 H17
+d line+accent M9 3.5 H15
+> a y 0:-3 260:0:o
+> c y 0:-3 90:-3 350:0:o
+> d y 0:-3 180:-3 440:0:o
+> a o 0:0 140:1:l
+> c o 0:0 90:0 230:1:l
+> d o 0:0 180:0 320:1:l
+
+@comment-question Question | comment ask help chat faq
+: The hook is drawn and the point drops.
+b body M12 3 C17.2 3 21.25 6.6 21.25 11.25 C21.25 15.9 17.2 19.5 12 19.5 C10.9 19.5 9.8 19.35 8.8 19 L4.5 21~0.8 L5 16.75 C3.6 15.3 2.75 13.4 2.75 11.25 C2.75 6.6 6.8 3 12 3 Z
+q detail+accent M9.75 8.9 C9.75 7.6 10.7 6.75 12 6.75 C13.4 6.75 14.4 7.6 14.4 8.9 C14.4 10.6 12 10.7 12 12.5
+d pip+accent O 12 15.2 1.05
+> q trim 0:0 380:1:p
+> d y 0:-3 360:-3 520:0:i
+> d o 0:0 360:0 400:1:l
+
+@mail-unread Unread Mail | email new notification dot
+: The new mark pops on the corner.
+b line M14 5 H5.5~3 H2.75~3 V19.5~3 H21.25~3 V11
+c line M3.2 6 L12 12.5~1.6 L15.75 9.75
+d dot+accent O 19 6 2.75
+> d s@19,6 0:0 160:0 420:1:b
+> c y 0:0 140:0.7:s 340:0:o
+
+@voice-message Voice Message | audio chat recording talk
+: The voice plays inside the bubble.
+b body M6 3.5 H18~3.5 H21.25~3.5 V17.25~3.5 H12.5 L8 20.75~1.2 V17.25~0.6 H2.75~3.5 V3.5~3.5 Z
+w1 detail+accent M7.5 9.25 V11.5
+w2 detail+accent M10.5 7.5 V13.25
+w3 detail+accent M13.5 8.75 V12
+w4 detail+accent M16.5 9.5 V11.25
+> w1 sy@7.5,10.4 0:1 110:1.6:s 260:1:s 560:1
+> w2 sy@10.5,10.4 0:1 80:1 200:0.5:s 360:1:s 560:1
+> w3 sy@13.5,10.4 0:1 170:1 290:1.6:s 450:1:s 560:1
+> w4 sy@16.5,10.4 0:1 260:1 380:1.8:s 560:1:s

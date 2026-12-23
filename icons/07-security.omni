@@ -1,0 +1,220 @@
+# security | Security & Privacy | Essentials
+
+@guardrails Guardrails | safety ai policy protect
+: The spark tries the edge and is kept inside.
+shield body M12 2.75~1.2 L19.75 5.6~1.6 V11.5 C19.75 16.2 16.6 19.6 12 21.4 C7.4 19.6 4.25 16.2 4.25 11.5 V5.6~1.6 Z
+spark glyph+accent K 12 11.5 4.25
+> spark x 0:0 180:2.6:o 360:-2:s 540:0:s
+> spark rot!@12,11.5 0:0 540:90:io
+> shield s@12,12 0:1 160:1 240:1.03:o 420:1:s
+
+@visibility Show / Hide | eye visible hidden password preview
+: The upper lid comes down and the lashes show.
+= eye-open eye-closed
+lid body M2.75 12 C5 7.75 8.2 5.75 12 5.75 C15.8 5.75 19 7.75 21.25 12 C19 16.25 15.8 18.25 12 18.25 C8.2 18.25 5 16.25 2.75 12 Z || M2.75 11 C5 14.25 8.2 15.75 12 15.75 C15.8 15.75 19 14.25 21.25 11 C19 14.25 15.8 15.75 12 15.75 C8.2 15.75 5 14.25 2.75 11 Z
+iris pip+accent O 12 12 2.9
+a1 line+accent M12 15.9 V19
+a2 line+accent M7.4 14.9 L6 17.6
+a3 line+accent M16.6 14.9 L18 17.6
+> lid d 0-280:io
+> iris s@12,13.5 1|0 0-200:io
+> a1,a2,a3 trim 0|1 200-380:o
+
+@verified Verified | badge official trusted check authentic
+: The seal turns into place and is ticked.
+s body S 12 12 9.8 8.2 10 1.2
+t detail+accent M8.25 12.25 L10.9 14.9~0.6 L15.9 9.4
+> s rot!@12,12 0:0 420:36:o
+> t trim 0:0 220:0 500:1:p
+
+@block Block | ban forbidden not allowed stop
+: The bar comes down across the ring.
+o body O 12 12 9.25
+l detail+accent M5.5 5.5 L18.5 18.5
+> l rot@12,12 0:0 120:-38:i 380:5:o 540:0:s
+> o s@12,12 0:1 330:1 420:1.04:o 600:1:s
+
+@password Password | hidden pin secret credentials
+: The characters are typed and masked.
+f body R 2.25 7 19.5 10 3.25
+a pip+accent O 6.75 12 1.2
+b pip+accent O 10.25 12 1.2
+c pip+accent O 13.75 12 1.2
+k detail+accent M17.25 10 V14
+> a s@6.75,12 0:0 120:1:b
+> b s@10.25,12 0:0 140:0 260:1:b
+> c s@13.75,12 0:0 280:0 400:1:b
+> k o 0:1 440:1 441:0:h 600:0 601:1:h 800:1
+
+@incognito Private | incognito anonymous hidden browsing
+: The hat is tipped.
+h body+accent M6 9.75 L7.6 4.4 C7.9 3.4 8.9 3 9.9 3.3 L12 4 L14.1 3.3 C15.1 3 16.1 3.4 16.4 4.4 L18 9.75 Z
+b line+accent M2.75 9.75 H21.25
+l body O 7 16.75 3.25
+r body O 17 16.75 3.25
+c line M10.25 16 C11 15.2 13 15.2 13.75 16
+> h,b rot@20,9.75 0:0 220:9:io 420:9 680:0:io
+> h,b y 0:0 220:-0.6:io 420:-0.6 680:0:io
+
+@passkey Passkey | biometric sign in secure key
+: The key turns and the person is let in.
+h body O 8.5 7.5 4
+b line M2.5 20 C2.5 16.6 5 14.5 8.5 14.5 C9.6 14.5 10.6 14.7 11.4 15.1
+k body+accent O 17.5 11.5 3
+s line+accent M17.5 14.5 V21.25 M17.5 18 H20 M17.5 21.25 H19.5
+> k,s rot@17.5,11.5 0:0 160:-14:s 420:24:io 560:24 780:0:io
+
+@safe Safe | vault security deposit protect
+: The dial is worked: right, left, open.
+box body R 2.75 3 18.5 16.5 3.25
+f1 line M6.5 19.5 V21.5
+f2 line M17.5 19.5 V21.5
+dial detail O 11 11.25 3.75
+h detail+accent M11 9.9 V11.25
+hinge detail M17.75 8.5 V14
+> h rot@11,11.25 0:0 280:140:io 340:140 620:-70:io 680:-70 900:0:io
+
+@shield-check Security | protect verified safe trust
+: The shield is raised, then the tick is written on it.
+s body M12 2.75~1.2 L19.75 5.6~1.6 V11.5 C19.75 16.2 16.6 19.6 12 21.4 C7.4 19.6 4.25 16.2 4.25 11.5 V5.6~1.6 Z
+t detail+accent M8.5 11.75 L11 14.25~0.6 L15.75 9
+> s y 0:0 180:-1.2:o 360:0:s
+> t trim 0:0 220:0 520:1:p
+
+@key Key | access password unlock security
+: The key goes in and turns.
+ring body O 7.5 16.5 4.75
+hole pip O 6.6 17.4 1.1
+sh line+accent M11 13 L20.5 3.5
+b1 line+accent M17 7 L20 10
+b2 line+accent M14 10 L16 12
+> ring,hole,sh,b1,b2 x 0:0 180:1.2:o 520:1.2 720:0:s
+> ring,hole,sh,b1,b2 y 0:0 180:-1.2:o 520:-1.2 720:0:s
+> b1,b2 trim 0:1 200:1 330:0.1:io 480:1:io 720:1
+
+@lock Lock / Unlock | security password private open
+: The shackle springs up and swings clear.
+= lock-closed lock-open
+sh line+accent M7.5 10.5 V7.5 C7.5 4.9 9.4 3 12 3 C14.6 3 16.5 4.9 16.5 7.5 V10.5 || M7.5 10.5 V6.5 C7.5 3.9 9.4 2 12 2 C14.2 2 15.8 3.3 16.3 5.2 V5.2
+b body+halo R 4 10.5 16 10.75 3.25
+k pip O 12 15.75 1.5
+> sh d 0-340:b
+> k y 0|0.01 0-200
+
+@fingerprint Biometrics | fingerprint identity touch id login
+: The ridges are read from the middle out.
+a line+accent M12 11.5 V14 C12 16.6 11.5 18.8 10.4 21
+b line M8.5 18.5 C9 17 9.25 15.4 9.25 13.6 V11.5 C9.25 9.9 10.4 8.75 12 8.75 C13.6 8.75 14.75 9.9 14.75 11.5 V13.5 C14.75 16 14.5 18.3 13.8 20.75
+c line M5.4 16.5 C5.8 15.4 6 14.2 6 13 V11.5 C6 8 8.6 5.5 12 5.5 C15.4 5.5 18 8 18 11.5 V13.5 C18 15.7 17.8 17.7 17.3 19.5
+d line M3 12.5 V11.5 C3 6.3 6.9 2.5 12 2.5 C17.1 2.5 21 6.3 21 11.5 V14 C21 15.2 20.9 16.2 20.75 17.25
+> a trim 0:0 260:1:o
+> b trim 0:0 130:0 440:1:o
+> c trim 0:0 280:0 620:1:o
+> d trim 0:0 430:0 800:1:o
+
+@firewall Firewall | security network protect wall
+: The gaps in the wall close up.
+b body R 2.75 4 18.5 16 2.4
+h1 detail M2.75 9.35 H21.25
+h2 detail M2.75 14.65 H21.25
+v1 detail+accent M12 4 V9.35
+v2 detail+accent M7.5 9.35 V14.65
+v3 detail+accent M16.5 9.35 V14.65
+v4 detail+accent M12 14.65 V20
+> v1,v4 x 0:0 220:3:io 560:0:b
+> v2,v3 x 0:0 220:-3:io 560:0:b
+
+@shield-add Shield Add | security protection safe defense new plus create
+: The shield is braced and the plus lands on it.
+b body M12 2.75~1.2 L19.75 5.6~1.6 V11.5 C19.75 16.2 16.6 19.6 12 21.4 C7.4 19.6 4.25 16.2 4.25 11.5 V5.6~1.6 Z
+m detail+accent M9.1 11.7 H14.9 M12 8.8 V14.6
+> b s@12,12 0:1 110:0.95:s 290:1:b
+> m s@12,11.7 0:0 170:0 470:1:b
+
+@shield-remove Shield Remove | security protection safe defense minus delete less
+: The shield is braced and the minus draws away.
+b body M12 2.75~1.2 L19.75 5.6~1.6 V11.5 C19.75 16.2 16.6 19.6 12 21.4 C7.4 19.6 4.25 16.2 4.25 11.5 V5.6~1.6 Z
+m detail+accent M9.1 11.7 H14.9
+> b s@12,12 0:1 110:0.95:s 290:1:b
+> m sx@14.9,11.7 0:0 180:0 480:1:o
+
+@shield-x Shield Cancel | security protection safe defense delete close reject failed cross error
+: The shield is braced and the cross turns in and settles.
+b body M12 2.75~1.2 L19.75 5.6~1.6 V11.5 C19.75 16.2 16.6 19.6 12 21.4 C7.4 19.6 4.25 16.2 4.25 11.5 V5.6~1.6 Z
+m detail+accent M9.74 9.44 L14.26 13.96 M14.26 9.44 L9.74 13.96
+> b s@12,12 0:1 110:0.95:s 290:1:b
+> m rot!@12,11.7 0:-90 190:-90 490:0:b
+> m s@12,11.7 0:0 190:0 490:1:o
+
+@shield-alert Shield Alert | security protection safe defense warning problem important exclamation
+: The shield is braced and the mark drops with a knock.
+b body M12 2.75~1.2 L19.75 5.6~1.6 V11.5 C19.75 16.2 16.6 19.6 12 21.4 C7.4 19.6 4.25 16.2 4.25 11.5 V5.6~1.6 Z
+m detail+accent M12 8.8 V12.13
+n pip+accent O 12 14.6 0.95
+> b s@12,12 0:1 110:0.95:s 290:1:b
+> m,n y 0:0 110:-0.9:o 230:0.5:i 500:0:s
+
+@shield-search Shield Search | security protection safe defense find look magnify
+: The shield is braced and the lens looks from side to side.
+b body M12 2.75~1.2 L19.75 5.6~1.6 V11.5 C19.75 16.2 16.6 19.6 12 21.4 C7.4 19.6 4.25 16.2 4.25 11.5 V5.6~1.6 Z
+m detail+accent O 11.48 11.18 1.97
+n detail+accent M12.9 12.6 L14.9 14.6
+> b s@12,12 0:1 110:0.95:s 290:1:b
+> m,n x 0:0 120:-1:io 240:0.8:io 510:0:io
+> m,n y 0:0 120:0.5:io 240:-0.5:io 510:0:io
+
+@shield-lock Shield Locked | security protection safe defense private secure protected
+: The shield is braced and the shackle lifts and snaps shut.
+b body M12 2.75~1.2 L19.75 5.6~1.6 V11.5 C19.75 16.2 16.6 19.6 12 21.4 C7.4 19.6 4.25 16.2 4.25 11.5 V5.6~1.6 Z
+n detail+accent M10.4 11.7 V10.68 C10.4 8.22 13.6 8.22 13.6 10.68 V11.7
+m glyph+accent R 9.1 11.55 5.8 3.92 0.8
+> b s@12,12 0:1 110:0.95:s 290:1:b
+> n y 0:0 130:-0.8:o 190:-0.8 520:0:b
+
+@shield-heart Shield Favorite | security protection safe defense love like
+: The shield is braced and the heart beats once.
+b body M12 2.75~1.2 L19.75 5.6~1.6 V11.5 C19.75 16.2 16.6 19.6 12 21.4 C7.4 19.6 4.25 16.2 4.25 11.5 V5.6~1.6 Z
+m glyph+accent M12 14.6 C9.82 13.15 8.67 11.84 8.67 10.48 C8.67 9.32 9.45 8.65 10.38 8.65 C11.13 8.65 11.71 9.09 12 9.73 C12.29 9.09 12.87 8.65 13.62 8.65 C14.55 8.65 15.33 9.32 15.33 10.48 C15.33 11.84 14.18 13.15 12 14.6 Z
+> b s@12,12 0:1 110:0.95:s 290:1:b
+> m s@12,11.7 0:1 110:1.25:o 230:0.95:s 530:1:s
+
+@shield-star Shield Starred | security protection safe defense favorite featured important
+: The shield is braced and the star turns into place.
+b body M12 2.75~1.2 L19.75 5.6~1.6 V11.5 C19.75 16.2 16.6 19.6 12 21.4 C7.4 19.6 4.25 16.2 4.25 11.5 V5.6~1.6 Z
+m glyph+accent S 12 11.84 3.33 1.57 5 0.35
+> b s@12,12 0:1 110:0.95:s 290:1:b
+> m rot@12,11.7 0:-72 180:-72 470:0:o
+> m s@12,11.7 0:0 180:0 470:1:b
+
+@keyhole Keyhole | lock security private access door
+: The hole turns with the key.
+o body O 12 12 9.25
+k glyph+accent M12 7 C13.7 7 15 8.3 15 10 C15 11.2 14.4 12 13.6 12.6 L14.5 17~0.5 H9.5~0.5 L10.4 12.6 C9.6 12 9 11.2 9 10 C9 8.3 10.3 7 12 7 Z
+> k rot@12,11 0:0 260:90:io 420:90 700:0:io
+
+@cctv Security Camera | cctv surveillance monitor video
+: The camera pans across the room.
+b body+accent M4.4 4.4~1 L18.6 8.2~1 L17 14.2~1 L2.8 10.4~1 Z
+l line+accent M18.2 9.8 L21.2 10.6 L20.4 13.6 L17.4 12.8
+a line M9.5 12.25 L8 17.5 H3
+w line M3 14.5 V20.5
+> b,l rot@9.5,12 0:0 260:9:io 560:-5:io 820:0:io
+
+@handcuffs Arrest | handcuffs police crime law
+: The cuffs snap shut.
+a line+accent O 7 15.5 4.75
+b line+accent O 17 8.5 4.75
+c line M10.75 12.5 L13.25 11.5
+> a rot@10.75,12.5 0:0 180:-12:o 340:3:i 480:0:s
+> b rot@13.25,11.5 0:0 180:-12:o 340:3:i 480:0:s
+
+@two-factor Two-Factor | 2fa verification code authenticator login
+: The code arrives digit by digit.
+p body R 6.5 2.75 11 18.5 3
+a pip+accent O 9.25 11.5 1
+b pip+accent O 12 11.5 1
+c pip+accent O 14.75 11.5 1
+h detail M11 17.75 H13
+> a s@9.25,11.5 0:0 160:1:b
+> b s@12,11.5 0:0 130:0 290:1:b
+> c s@14.75,11.5 0:0 260:0 420:1:b

@@ -1,0 +1,486 @@
+# travel | Travel & Places | World
+
+@map-pin Location | map pin place address gps
+: The pin drops and the ground takes the mark.
+p body+accent M12 17.75 C8 14.4 5.5 11.9 5.5 8.9 C5.5 5.3 8.4 2.5 12 2.5 C15.6 2.5 18.5 5.3 18.5 8.9 C18.5 11.9 16 14.4 12 17.75 Z
+d pip O 12 8.75 1.9
+g line M7.5 19.25 C5.8 19.6 4.75 20.2 4.75 20.9 M16.5 19.25 C18.2 19.6 19.25 20.2 19.25 20.9
+s line+accent+hidden E 12 19.5 4 1.4
+> p,d y 0:0 200:-2:o 340:0.6:i 480:0:s
+> s s@12,19.5 0:0.3 330:0.3 680:1.4:o
+> s o 0:0 330:0 350:0.9:l 680:0:l
+
+@map Map | navigation directions route travel
+: The map is unfolded, panel by panel.
+m body M2.75 6.4~1.6 L9 3.75~0.4 L15 6.25~0.4 L21.25 3.75~1.6 V17.6~1.6 L15 20.25~0.4 L9 17.75~0.4 L2.75 20.25~1.6 Z
+a detail+accent M9 4 V17.5
+b detail+accent M15 6.5 V20
+> m,a,b sx@12,12 0:1 200:0.74:io 340:0.74 620:1:b
+> a,b o 0:1 620:1
+
+@compass Compass | navigation direction explore north
+: The needle hunts for north and settles.
+r body O 12 12 9.25
+n glyph+accent M16.4 7.6~0.6 L13.7 13.7~0.4 L7.6 16.4~0.6 L10.3 10.3~0.4 Z
+> n rot@12,12 0:0 220:62:o 460:-34:s 680:18:s 880:-8:s 1060:0:s
+
+@car Car | drive vehicle automobile taxi
+: The body rocks over its wheels as it pulls up.
+b body M3 11.5~2.4 L5.2 5.6~2.6 H18.8~2.6 L21 11.5~2.4 V18~1.6 H3~1.6 Z
+g detail M3.5 11 H20.5
+l1 pip+accent O 7 14.5 1.15
+l2 pip+accent O 17 14.5 1.15
+w1 line M5.75 18 V20.25
+w2 line M18.25 18 V20.25
+> b,g,l1,l2 y 0:0 140:1:s 300:-0.7:s 460:0.4:s 620:0:s
+> l1,l2 s@12,14.5 0:1 300:1 380:1.12:o 620:1:s
+
+@plane Flight | airplane travel airport plane
+: It banks, climbs out of view and comes in again.
+p body+accent M20.6 3.4 C21.8 4.6 21.2 6.2 20 7.4 L16.8 10.6 L18.8 19.2~0.8 L17 21~0.8 L12.8 14.2 L9 18 L9.2 20.4~0.6 L8 21.6~0.6 L6 18~0.4 L2.4 16~0.6 L3.6 14.8~0.6 L6 15 L9.8 11.2 L3 7~0.8 L4.8 5.2~0.8 L13.4 7.2 L16.6 4 C17.8 2.8 19.4 2.2 20.6 3.4 Z
+> p x 0:0 300:6:i 301:-6:h 760:0:o
+> p y 0:0 300:-6:i 301:6:h 760:0:o
+> p o 0:1 180:1 290:0:l 320:0 460:1:l
+> p rot@12,12 0:0 160:-6:s 300:0:s 760:0
+
+@train Train | railway metro subway transit
+: The train settles at the platform and its lamps come on.
+b body R 5 2.75 14 15 4
+w detail M5 10.5 H19
+l1 pip+accent O 8.75 14.1 1.1
+l2 pip+accent O 15.25 14.1 1.1
+t1 line M8 17.75 L5.75 21.25
+t2 line M16 17.75 L18.25 21.25
+> b,w,l1,l2 x 0:0 110:-0.7:s 230:0.7:s 350:-0.5:s 470:0:s
+> l1,l2 o 0:1 60:0.15:l 420:0.15 560:1:l
+
+@bed Hotel | bed sleep accommodation room
+: The pillow is plumped and the cover settles.
+h line M2.75 5 V19.5
+m line M2.75 16.25 H21.25
+f line M21.25 19.5 V12.5~3 C21.25 10.6 19.8 9.25 18 9.25 H11.5 V16.25
+p body+accent O 7 11.5 2.25
+> p y 0:0 160:-1.3:o 320:0.4:i 480:0:s
+> p sx@7,13.5 0:1 160:0.9:s 320:1.16:s 480:1:s
+
+@suitcase Suitcase | luggage baggage travel trip
+: The handle is pulled up and the case tips onto its wheels.
+h line+accent M9 7 V3~1.2 H15~1.2 V7
+b body R 5 7 14 12.5 3
+r1 detail M9.5 10.5 V16
+r2 detail M14.5 10.5 V16
+w1 line M8 19.5 V21.25
+w2 line M16 19.5 V21.25
+> h sy@12,7 0:1 140:0.3:i 380:1.05:o 520:1:s
+> h,b,r1,r2,w1,w2 rot@16,21.25 0:0 380:0 580:7:io 860:0:io
+
+@passport Passport | travel id border visa document
+: The globe turns on the cover.
+b body R 4.5 2.75 15 18.5 3
+g detail O 12 10 4.25
+m detail+accent E 12 10 1.6 4.25
+t detail M9 17.5 H15
+> m sx@12,10 0:1 220:0.05:i 440:1:o 460:1
+> g s@12,10 0:1 440:1 560:1.06:o 740:1:s
+
+@boarding-pass Boarding Pass | flight ticket airport gate
+: The flight crosses from one city to the other.
+b body R 2.5 5.5 19 13 2.75
+d detail M15.5 5.5 V18.5
+l detail+thin M6 12 H12
+a pip O 5.75 12 1.1
+p pip+accent O 12.25 12 1.4
+c1 detail+accent M18.5 9 V15
+> p x 0:0 140:-6.5:i 560:0:io
+> c1 sy@18.5,12 0:1 480:0.25:i 740:1:b
+
+@backpack Backpack | bag school hiking travel
+: It is hitched up on the shoulders.
+s line M8.75 6 V5.25 C8.75 3.6 10 2.5 12 2.5 C14 2.5 15.25 3.6 15.25 5.25 V6
+b body M4.75 12 C4.75 8.4 7 6 10.4 6 H13.6 C17 6 19.25 8.4 19.25 12 V21.25~2.6 H4.75~2.6 Z
+p detail+accent M8 21 V15~1.8 H16~1.8 V21
+z detail+accent M9.25 10.5 H14.75
+> s,b,p,z y 0:0 140:0.9:s 320:-1.2:o 480:0:i
+> p sy@12,21.25 0:1 320:1 440:0.88:o 640:1:s
+
+@tent Tent | camping outdoors shelter
+: The flaps are tied back.
+b body M12 3.5~0.8 L21.5 20.25~1 H2.5~1 Z
+l line M12 3.5 L10.75 2 M12 3.5 L13.25 2
+f1 detail+accent M12 9.5 L8.25 20.25
+f2 detail+accent M12 9.5 L15.75 20.25
+> f1 rot@12,9.5 0:0 120:-19.2:h 440:3:o 620:0:s
+> f2 rot@12,9.5 0:0 120:19.2:h 440:-3:o 620:0:s
+
+@campfire Campfire | camping fire bonfire outdoors
+: The fire dances over the logs.
+f body+accent M12 16 C8.6 16 6.5 13.8 6.5 11 C6.5 8.6 8 7.4 9 5.8 C9.8 6.6 10.2 7.2 10.6 7.9 C11.8 6.6 12.4 4.6 11.9 2.75 C15.2 4 17.5 7.4 17.5 10.8 C17.5 13.8 15.4 16 12 16 Z
+a line M4.5 21.25 L19.5 17.75
+b line M19.5 21.25 L4.5 17.75
+> f sy@12,16 0:1 130:0.88:s 270:1.08:s 410:0.93:s 560:1.04:s 740:1:s
+> f sx@12,16 0:1 130:1.06:s 270:0.94:s 410:1.04:s 560:0.98:s 740:1:s
+
+@bus Bus | public transport transit city
+: The doors open and close at the stop.
+b body R 4.5 3.25 15 15.25 3.25
+w detail M4.5 11.5 H19.5
+v detail+accent M12 3.25 V11.5
+l1 pip O 7.25 15 1.05
+l2 pip O 16.75 15 1.05
+t1 line M7 18.5 V21
+t2 line M17 18.5 V21
+m line M1.75 8 V11 M22.25 8 V11
+> v x 0:0 220:-3:io 420:-3 640:0:io
+
+@scooter Scooter | kick electric mobility ride
+: It is kicked off and glides.
+w1 body O 5 18.25 2.4
+w2 body O 19 18.25 2.4
+d line M7.4 18.25 H14.25 L16.75 6.5~1.5 H13.5
+f line+accent M14.25 18.25 C14.6 16 16.4 14.4 19 14.4
+s1 line+accent M2.75 9 H8
+s2 line+accent M4.5 12.5 H9
+> s1 trim0 0:0 200:0.96:i 201:0:h
+> s1 trim 0:1 201:0:h 520:1:o
+> s2 trim0 0:0 60:0 260:0.96:i 261:0:h
+> s2 trim 0:1 261:0:h 600:1:o
+> w1,w2,d,f x 0:0 200:-0.6:s 420:0.7:o 700:0:s
+
+@motorcycle Motorcycle | motorbike ride vehicle
+: The front wheel lifts for a moment.
+w1 body O 5.5 16.5 3.75
+w2 body O 18.5 16.5 3.75
+f line M5.5 16.5 L9.5 11.5~0.8 H14.5 L18.5 16.5
+k line+accent M14.5 11.5 L13 7~0.6 H16
+t line M6 9 H10.5 L12 11.5
+> w1,w2,f,k,t rot@5.5,20.25 0:0 220:-9:o 420:1.5:i 560:0:s
+
+@ship Ship | cruise ferry boat cargo sea
+: The hull rides the swell.
+h body M4 11.5~1 L12 9~0.5 L20 11.5~1 C19.8 14.2 19 16 17.75 17.5 H6.25 C5 16 4.2 14.2 4 11.5 Z
+d line M6.5 10.5 V6~1.2 H17.5~1.2 V10.5
+s line M12 6 V2.75
+w line+accent M2.75 21 C4.3 19.8 5.8 19.8 7.4 21 C9 22 10.4 22 12 21 C13.6 19.8 15 19.8 16.6 21 C18.2 22 19.7 22 21.25 21
+> h,d,s rot@12,19 0:0 260:-3.5:s 600:3:s 900:0:s
+> w x 0:0 450:-1.2:s 900:0:s
+
+@sailboat Sailboat | sailing yacht boat regatta
+: The sail fills with wind.
+h body M3.5 16.5 H20.5 C19.8 19.6 17.8 21.25 15 21.25 H9 C6.2 21.25 4.2 19.6 3.5 16.5 Z
+m line M11.5 16.5 V2.75
+a body+accent M14 5 C17.4 7.4 19.2 10.2 19.5 13.5 H14 Z
+b body M9 7 C6.6 9 5.4 11 5 13.5 H9 Z
+> a sx@14,9 0:1 200:0.72:s 480:1.1:o 740:1:s
+> b sx@9,10 0:1 260:0.8:s 540:1.08:o 780:1:s
+
+@anchor Anchor | harbor port marine nautical
+: The anchor drops and digs in.
+r body O 12 4.75 2
+s line M12 6.75 V21
+c line M8.5 10.5 H15.5
+h line+accent M3.5 13 C3.8 18 7.4 21 12 21 C16.6 21 20.2 18 20.5 13
+> r,s,c,h y 0:0 160:-1.6:o 320:0.5:i 480:0:s
+> h sy@12,21 0:1 320:1 420:0.86:o 640:1:s
+
+@helicopter Helicopter | aircraft fly chopper rescue
+: The rotor turns and it lifts off.
+b body M9.5 7.5 H12 C17 7.5 20.5 10.6 20.5 14.5 C20.5 16.2 19.2 17.25 17.5 17.25 H12.5 C10 17.25 8.25 15.4 8.25 12.9 V8.75 C8.25 8.1 8.8 7.5 9.5 7.5 Z
+g detail M14.25 7.8 V12.5~0.8 H20.2
+m line M13 7.5 V4
+r line+accent M6 4 H20
+s line M9.5 20.5 H20.5 M12.75 17.25 V20.5 M17.25 17.25 V20.5
+> r sx@13,4 0:1 90:0.15:s 180:1:s 270:0.15:s 360:1:s 450:0.15:s 560:1:s 780:1
+> b,g,m,r,s,tail y 0:0 220:0 480:-1:o 780:0:io
+tail line M8.25 11.5 H3.75~0.6 L2.5 8.25
+
+@hot-air-balloon Hot Air Balloon | travel adventure sky
+: The burner fires and it floats up.
+b body M12 2.5 C16.4 2.5 19.5 5.6 19.5 9.4 C19.5 12.4 17 14.4 14.75 16.5 H9.25 C7 14.4 4.5 12.4 4.5 9.4 C4.5 5.6 7.6 2.5 12 2.5 Z
+g detail M9.9 16.3 C8 11.5 8.6 6 12 2.6 C15.4 6 16 11.5 14.1 16.3
+k body R 10 19 4 2.5 0.8
+f line+accent M12 16.5 V18.5
+> b,g,k,f y 0:0 200:0.6:s 560:-1:s 1000:0:s
+> f o 0:1 100:0.2:l 220:1:h 320:0.4:l 420:1:h 1000:1
+
+@fuel Fuel | gas station petrol pump ev
+: The price counts up while the hose pumps.
+b body M4 21.25 V6~3 V3~3 H13.5~3 V21.25 Z
+s detail+accent M7 7.5 H10.5
+l line M2.5 21.25 H15
+h line+accent M13.5 12 H14.5~1.6 H16.5~1.6 V17 C16.5 18.2 17.4 19 18.5 19 C19.6 19 20.5 18.2 20.5 17 V8.5~1 L17.5 5.5
+> h trim 0:0 460:1:io
+> s sx@7,7.5 0:1 120:0.3:h 240:0.7:h 360:0.45:h 480:1:h 600:1
+
+@parking Parking | car park garage lot
+: The P is painted on the sign.
+b body R 3 3 18 18 4.5
+p detail+accent M9.5 17 V7~0.6 H12.75 C14.8 7 16.25 8.3 16.25 10.1 C16.25 11.9 14.8 13.25 12.75 13.25 H9.5
+> p trim 0:0 540:1:p
+
+@traffic-light Traffic Light | signal stop go road
+: Red, amber, green.
+b body R 7 2.5 10 17 3.75
+a pip+accent O 12 6.5 1.5
+c pip+accent O 12 11 1.5
+d pip+accent O 12 15.5 1.5
+l line M12 19.5 V21.75
+> a o 0:1 80:1 300:0.2:l 760:0.2 920:1:l
+> c o 0:1 80:0.2:l 300:0.2 340:1:l 520:0.2:l 760:0.2 920:1:l
+> d o 0:1 80:0.2:l 520:0.2 560:1:l 920:1
+
+@road Road | street highway route drive
+: The markings run towards you.
+l line M8 3.5 L3.25 20.5
+r line M16 3.5 L20.75 20.5
+a line+accent M12 4 V6
+b line+accent M12 10 V12.75
+c line+accent M12 16.75 V20.25
+> a y 0:0 360:6.2:i 361:0:h 720:6.2:i 721:0:h 820:0
+> b y 0:0 360:7:i 361:0:h 720:7:i 721:0:h 820:0
+> c y 0:0 360:5:i 361:0:h 720:5:i 721:0:h 820:0
+> c o 0:1 220:1 340:0:l 361:1:h 580:1 700:0:l 721:1:h 820:1
+
+@signpost Signpost | directions way guide choice
+: The boards swing to point their way.
+p line M12 9 V21.25
+a body+halo+accent M4.5 5~0.8 H16.5~0.8 L19.5 7.5~0.8 L16.5 10~0.8 H4.5~0.8 Z
+b body+halo M19.5 12~0.8 H8~0.8 L5 14.25~0.8 L8 16.5~0.8 H19.5~0.8 Z
+> a rot@12,7.5 0:0 180:-7:o 380:5:s 560:-2:s 720:0:s
+> b rot@12,14.25 0:0 80:0 260:6:o 460:-4:s 640:0:s 720:0
+
+@route Route | path journey directions distance
+: The way is traced from start to finish.
+a body O 6 18.5 2.5
+r line+accent M8.5 18.5 H15.5 C17.6 18.5 19 17.1 19 15.25 C19 13.4 17.6 12 15.5 12 H8.5 C6.4 12 5 10.6 5 8.75 C5 6.9 6.4 5.5 8.5 5.5 H15.5
+b body+accent O 18 5.5 2.5
+> r trim 0:0 620:1:io
+> b s@18,5.5 0:1 120:0:i 520:0 740:1:b
+
+@beach Beach | vacation holiday umbrella summer
+: The parasol opens over the sand.
+c body+accent M4.6 13.2 C3.4 8.4 6 4.4 10 3.4 C14 2.4 18.4 4.4 19.8 9.2 Z
+p line M12.2 11.2 L15 20.5
+s line M3 20.75 H21
+> c sx@12.2,11.2 0:1 180:0.4:i 460:1.05:o 640:1:s
+> c rot@12.2,11.2 0:0 180:8:i 460:-1:o 640:0:s
+
+@hotel-key Room Key | hotel door card access stay nfc
+: The card is tapped and the lock answers.
+b body+accent R 2.5 6.5 12.5 11 2.6
+s detail+accent M2.5 10 H15
+n line G 15.5 12 3 45 135
+n2 line G 15.5 12 6 48 132
+> b,s x 0:0 220:1:io 380:1 640:0:io
+> n o 0:1 80:0:l 260:0 360:1:l
+> n2 o 0:1 80:0:l 360:0 460:1:l
+
+@elevator Elevator | lift floors building up down
+: The car goes up and comes back down.
+b body R 3.5 2.75 17 18.5 3
+d detail M12 2.75 V21.25
+u detail+accent M6.5 11 L8 9~0.4 L9.5 11
+w detail+accent M14.5 13 L16 15~0.4 L17.5 13
+> u y 0:0 140:0.8:s 320:-1.6:o 520:0:s
+> w y 0:0 260:0 400:-0.8:s 580:1.6:o 780:0:s
+
+@subway Metro | subway underground train tube
+: The train pulls in through the tunnel.
+t line M3.5 20.75 V11.5 C3.5 6.8 7.2 3.25 12 3.25 C16.8 3.25 20.5 6.8 20.5 11.5 V20.75
+b body+accent R 7.5 8.5 9 9 2.2
+w detail+accent M7.5 13 H16.5
+l1 line+accent M9 17.5 L7.75 20.5
+l2 line+accent M15 17.5 L16.25 20.5
+> b,w,l1,l2 s@12,11 0:1 140:0.5:i 520:1.04:o 700:1:s
+
+@ev-charging EV Charging | electric car vehicle station
+: Current flows to the car.
+b body M2.75 12.5~2 L4.4 7.8~2.2 H14.6~2.2 L16.25 12.5~2 V18~1.4 H2.75~1.4 Z
+g detail M3.2 12.5 H15.8
+w1 line M5.25 18 V20.25
+w2 line M13.75 18 V20.25
+c line+accent M16.25 15.5 H17.5~1.6 H19.25~1.6 V9.5
+f line+accent M20 2.5 L17.75 6~0.4 H20.75~0.4 L18.5 9.5
+> c trim 0:0 340:1:o
+> f trim 0:0 260:0 480:1:i
+> f o 0:1 480:1 560:0.3:l 660:1:l
+
+@location-add Place Add | map pin location address new plus create
+: The pin hops and the plus lands on it.
+b body M12 21.25 C7 17 4.25 13.6 4.25 10 C4.25 5.8 7.7 2.5 12 2.5 C16.3 2.5 19.75 5.8 19.75 10 C19.75 13.6 17 17 12 21.25 Z
+m detail+accent M9.2 10 H14.8 M12 7.2 V12.8
+> b y 0:0 110:-1:o 270:0:i
+> m s@12,10 0:0 170:0 510:1:b
+
+@location-remove Place Remove | map pin location address minus delete less
+: The pin hops and the minus draws away.
+b body M12 21.25 C7 17 4.25 13.6 4.25 10 C4.25 5.8 7.7 2.5 12 2.5 C16.3 2.5 19.75 5.8 19.75 10 C19.75 13.6 17 17 12 21.25 Z
+m detail+accent M9.2 10 H14.8
+> b y 0:0 110:-1:o 270:0:i
+> m sx@14.8,10 0:0 180:0 520:1:o
+
+@location-check Place Checked | map pin location address done approved complete tick success
+: The pin hops and the tick is written on it.
+b body M12 21.25 C7 17 4.25 13.6 4.25 10 C4.25 5.8 7.7 2.5 12 2.5 C16.3 2.5 19.75 5.8 19.75 10 C19.75 13.6 17 17 12 21.25 Z
+m detail+accent M9.2 10.28 L11.16 12.24~0.5 L14.8 8.04
+> b y 0:0 110:-1:o 270:0:i
+> m trim 0:0 190:0 530:1:p
+
+@location-x Place Cancel | map pin location address delete close reject failed cross error
+: The pin hops and the cross turns in and settles.
+b body M12 21.25 C7 17 4.25 13.6 4.25 10 C4.25 5.8 7.7 2.5 12 2.5 C16.3 2.5 19.75 5.8 19.75 10 C19.75 13.6 17 17 12 21.25 Z
+m detail+accent M9.82 7.82 L14.18 12.18 M14.18 7.82 L9.82 12.18
+> b y 0:0 110:-1:o 270:0:i
+> m rot!@12,10 0:-90 170:-90 470:0:b
+> m s@12,10 0:0 170:0 470:1:o
+
+@location-alert Place Alert | map pin location address warning problem important exclamation
+: The pin hops and the mark drops with a knock.
+b body M12 21.25 C7 17 4.25 13.6 4.25 10 C4.25 5.8 7.7 2.5 12 2.5 C16.3 2.5 19.75 5.8 19.75 10 C19.75 13.6 17 17 12 21.25 Z
+m detail+accent M12 7.2 V10.42
+n pip+accent O 12 12.8 0.95
+> b y 0:0 110:-1:o 270:0:i
+> m,n y 0:0 120:-0.9:o 240:0.5:i 480:0:s
+
+@location-search Place Search | map pin location address find look magnify
+: The pin hops and the lens looks from side to side.
+b body M12 21.25 C7 17 4.25 13.6 4.25 10 C4.25 5.8 7.7 2.5 12 2.5 C16.3 2.5 19.75 5.8 19.75 10 C19.75 13.6 17 17 12 21.25 Z
+m detail+accent O 11.5 9.5 1.9
+n detail+accent M12.87 10.87 L14.8 12.8
+> b y 0:0 110:-1:o 270:0:i
+> m,n x 0:0 130:-1:io 250:0.8:io 490:0:io
+> m,n y 0:0 130:0.5:io 250:-0.5:io 490:0:io
+
+@location-heart Place Favorite | map pin location address love like
+: The pin hops and the heart beats once.
+b body M12 21.25 C7 17 4.25 13.6 4.25 10 C4.25 5.8 7.7 2.5 12 2.5 C16.3 2.5 19.75 5.8 19.75 10 C19.75 13.6 17 17 12 21.25 Z
+m glyph+accent M12 12.8 C9.9 11.4 8.78 10.14 8.78 8.82 C8.78 7.7 9.54 7.06 10.43 7.06 C11.16 7.06 11.72 7.48 12 8.1 C12.28 7.48 12.84 7.06 13.57 7.06 C14.46 7.06 15.22 7.7 15.22 8.82 C15.22 10.14 14.1 11.4 12 12.8 Z
+> b y 0:0 110:-1:o 270:0:i
+> m s@12,10 0:1 110:1.25:o 230:0.95:s 500:1:s
+
+@location-star Place Starred | map pin location address favorite featured important
+: The pin hops and the star turns into place.
+b body M12 21.25 C7 17 4.25 13.6 4.25 10 C4.25 5.8 7.7 2.5 12 2.5 C16.3 2.5 19.75 5.8 19.75 10 C19.75 13.6 17 17 12 21.25 Z
+m glyph+accent S 12 10.14 3.22 1.51 5 0.35
+> b y 0:0 110:-1:o 270:0:i
+> m rot@12,10 0:-72 180:-72 510:0:o
+> m s@12,10 0:0 180:0 510:1:b
+
+@stairs Stairs | steps up down floor climb
+: The steps are climbed one at a time.
+s line M2.75 20.25 H7.25 V15.5 H12 V10.75 H16.75 V6 H21.25
+d dot+accent O 5 16.5 1.5
+> d x 0:0 200:4.75:io 260:4.75 460:9.5:io 720:9.5 1020:0:io
+> d y 0:0 90:-5.4:o 200:-4.75:i 260:-4.75 350:-10.2:o 460:-9.5:i 720:-9.5 1020:0:io
+
+@exit Emergency Exit | exit sign escape door evacuation
+: The figure makes for the door.
+d line M13.5 3 H20.5~1.4 V21 H13.5
+h dot+accent O 11 5.25 1.7
+b line+accent M9.75 9 L8 13.5 L11 16.25~0.8 L10.5 20.5 M8 13.5 L6.75 17~0.8 H3 M9.75 9 L6 9.5~0.8 L4.5 12.25 M9.75 9 L12.75 11.5~0.8 H15.25
+> h,b x 0:-1.5 360:1:o 560:0:s
+> h,b o 0:0 120:1:l
+
+@traffic-cone Traffic Cone | construction road works caution vlc
+: It is knocked and rights itself.
+c body+accent M10.25 3.25~1 H13.75~1 L18 20.25 H6 Z
+s detail+accent M8.4 10.5 H15.6 M7.1 15.5 H16.9
+b line M3 20.25 H21
+> c,s rot@18,20.25 0:0 180:8:o 380:-1.5:i 480:0:s
+
+@taxi Taxi | cab car ride transport
+: The roof light comes on.
+l body+accent R 9 2.75 6 3 1
+b body M3 12~2.4 L5 6.9~2.4 H19~2.4 L21 12~2.4 V18.5~1.6 H3~1.6 Z
+g detail M3.4 11.75 H20.6
+a pip O 7 15.2 1.15
+c pip O 17 15.2 1.15
+w line M5.75 18.5 V20.75 M18.25 18.5 V20.75
+> l fill 0:0 120:0 160:0.8:h 260:0:l 340:0.8:h 700:0:l
+> b,g,a,c y 0:0 160:0.5:s 340:-0.3:s 520:0:s
+
+@tractor Tractor | farm agriculture vehicle
+: The big wheel turns over the field.
+b body M10.5 11 V5 H5 V10.5 M4 5 H11.5
+c body M11 11 H18~1.4 H20.5~1.4 V15.5 H12
+w body+halo O 7.5 15.5 5
+v body+halo O 18.25 17.75 2.75
+h pip O 7.5 15.5 1.1
+k detail+accent M7.5 12.5 V11.5 M10.1 17 L10.95 17.5 M4.9 17 L4.05 17.5
+p line+accent M16.5 11 V7.5
+> k rot!@7.5,15.5 0:0 800:240:s
+> p y 0:0 90:-0.6:s 180:0:s 270:-0.6:s 360:0:s 800:0
+
+@church Church | religion chapel worship wedding
+: The bell rings in the tower.
+c line+accent M12 2.25 V6 M10.5 3.75 H13.5
+t body M8.25 21 V9.25 L12 6~0.8 L15.75 9.25 V21 Z
+l body M8.25 13 L3.25 15.75~0.8 V21 H8.25 Z
+r body M15.75 13 L20.75 15.75~0.8 V21 H15.75 Z
+d detail M10.5 21 V18.5 C10.5 17.6 11.1 17 12 17 C12.9 17 13.5 17.6 13.5 18.5 V21
+b pip+accent O 12 12 1.3
+> b x 0:0 130:-1.3:s 330:1.3:s 510:-0.8:s 700:0:s
+
+@school School | education building university campus
+: The flag goes up for the day.
+b body M2.75 21 V12.5 H7 V10 L12 6.5~0.8 L17 10 V12.5 H21.25 V21 Z
+d detail M10.25 21 V17.5 H13.75 V21
+c pip O 12 12.5 1.3
+p line M12 6.5 V2.5
+f fill+accent M12 2.25 H16.25 V4.75 H12 Z
+> f y 0:3 420:0:o
+> f o 0:0 120:1:l
+
+@castle Castle | fortress history chess rook kingdom
+: The gate is raised.
+b body M3.5 21 V6 H7 V8.5 H10.25 V6 H13.75 V8.5 H17 V6 H20.5 V21 Z
+g detail M9 21 V16 C9 14.2 10.2 13 12 13 C13.8 13 15 14.2 15 16 V21
+k detail+accent M12 13.5 V20.5 M9.5 17.5 H14.5
+f line+accent M12 6 V2.75
+> k sy@12,13.5 0:1 260:0.35:io 460:0.35 720:1:io
+> f sy@12,6 0:1 200:1.15:o 720:1:s
+
+@lighthouse Lighthouse | beacon sea coast navigation
+: The lamp sweeps the sea.
+t body M9.25 9.5 H14.75 L16.5 21 H7.5 Z
+l body R 9.5 5.5 5 4 0.8
+r line M9 5.5 L12 2.75~0.6 L15 5.5
+s detail M8.6 14 H15.4 M8 17.5 H16
+a line+accent M6.5 7.5 L2.5 6 M6.5 8.5 L2.5 10
+b line+accent M17.5 7.5 L21.5 6 M17.5 8.5 L21.5 10
+> a sx@9.5,7.75 0:1 260:0:i 520:0 780:1:o
+> b sx@14.5,7.75 0:1 260:1 520:0:i 640:0 780:1:o
+
+@ferris-wheel Amusement Park | ferris wheel fair ride fun
+: The wheel turns by one cabin.
+o line O 12 10 6
+s line+thin M12 4 V16 M6.8 7 L17.2 13 M17.2 7 L6.8 13
+c body+halo+accent O 12 4 1.6 ; O 17.2 7 1.6 ; O 17.2 13 1.6 ; O 12 16 1.6 ; O 6.8 13 1.6 ; O 6.8 7 1.6
+l line M12 10 L7 21.25 M12 10 L17 21.25
+> o,s,c rot!@12,10 0:0 160:-5:s 860:60:io
+
+@steering-wheel Drive | steering wheel car driving
+: The wheel is turned and let go.
+o body O 12 12 9.25
+i detail+accent O 12 12.5 2.25
+s detail+accent M3 10.5 C6 9.6 9 9.5 10.2 11.2 M21 10.5 C18 9.6 15 9.5 13.8 11.2 M12 14.75 V21
+> i,s rot@12,12 0:0 240:-35:io 520:22:io 780:0:s
+
+@car-key Car Key | remote fob unlock vehicle
+: The button is pressed and the car answers.
+b body M8.5 11 H15.5 L16.5 18~3 V21.25~3 H7.5~3 V18~3 Z
+k line M10.5 11 V3.5~1 H13.5~1 V11
+u pip+accent O 12 14 1
+v pip O 12 17.5 1
+w line+accent M6 8.5 C5 7 5 5 6 3.5 M18 8.5 C19 7 19 5 18 3.5
+> u s@12,14 0:1 90:0.5:o 240:1:b
+> w o 0:0 160:0 280:1:l
+> w sx@12,6 0:0.8 160:0.8 380:1:o
+
+@bridge Bridge | road river structure golden gate
+: The deck is laid across the towers.
+d line+accent M2 16.5 H22
+t line M7 4.5 V20.5 M17 4.5 V20.5
+c line M2 13 C4.4 11.4 6 8.4 7 4.5 C8.4 9 10 11 12 11 C14 11 15.6 9 17 4.5 C18 8.4 19.6 11.4 22 13
+h line+thin M12 11 V16.5 M9.75 10 V16.5 M14.25 10 V16.5
+> d trim 0:0 420:1:io
+> h sy@12,11 0:0 300:0 520:1:o

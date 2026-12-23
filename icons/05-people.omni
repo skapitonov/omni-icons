@@ -1,0 +1,232 @@
+# people | People | Essentials
+
+@user User | person account profile avatar
+: A small nod.
+head body+accent O 12 7.75 4.5
+b body M4 20.5 C4 17 7.4 15 12 15 C16.6 15 20 17 20 20.5 C20 21 19.7 21.25 19.2 21.25 H4.8 C4.3 21.25 4 21 4 20.5 Z
+> head y 0:0 160:1.1:s 320:-0.2:s 460:0.6:s 620:0:s
+
+@users Team | people group members company
+: The colleague steps out from behind.
+b2 line+accent M17.4 15.2 C19.8 15.8 21.5 17.4 21.5 20.25
+h2 line+accent M15.5 4 C17.5 4.2 19 5.8 19 7.75 C19 9.7 17.5 11.3 15.5 11.5
+head body O 9.25 7.75 4
+b body M2.5 20.25 C2.5 17 5.25 15 9.25 15 C13.25 15 16 17 16 20.25 C16 20.75 15.7 21 15.25 21 H3.25 C2.8 21 2.5 20.75 2.5 20.25 Z
+> h2,b2 x 0:-4 380:0:o
+> h2,b2 o 0:0 60:0 240:1:l
+
+@user-follow Add User / Added | invite member follow team
+: The plus unfolds into a tick.
+= user-add user-added
+head body O 9.5 7.75 4.25
+b body M2.5 20.25 C2.5 17 5.4 15 9.5 15 C13.6 15 16.5 17 16.5 20.25 C16.5 20.75 16.2 21 15.75 21 H3.25 C2.8 21 2.5 20.75 2.5 20.25 Z
+v line+accent M19 6 V9 V12 || M16.25 9.5 L18.25 11.5~0.5 L22 7
+h line+accent M16 9 H22 || M16.25 9.5 L18.25 11.5
+> v,h d 0-320:io
+
+@org-chart Org Chart | hierarchy structure company tree
+: The lines of reporting are drawn from the top.
+top body+accent R 8.75 2.75 6.5 5 1.6
+a body R 2.5 16.75 4.5 4.5 1.4
+b body R 9.75 16.75 4.5 4.5 1.4
+c body R 17 16.75 4.5 4.5 1.4
+s line+accent M12 7.75 V16.75
+l line+accent M12 12 H4.75~1.8 V16.75
+r line+accent M12 12 H19.25~1.8 V16.75
+> s trim 0:0 260:1:io
+> l,r trim 0:0 140:0 440:1:io
+> a s@4.75,19 0:1 400:1 480:1.12:o 640:1:s
+> b s@12,18.75 0:1 240:1 340:1.12:o 500:1:s
+> c s@19.25,19 0:1 460:1 540:1.12:o 700:1:s
+
+@id-badge ID Badge | identity employee card access
+: The badge flips to its other side and back.
+card body+accent R 4.5 5.5 15 15.75 3.25
+clip line M12 2.75 V7.5
+p detail+accent O 12 12 2.25
+n detail+accent M8.75 17.75 H15.25
+> card,p,n sx@12,12 0:1 200:0.08:i 400:1:o 460:1
+
+@meeting Meeting | conference room table discuss team
+: Everyone leans in.
+t body R 7.5 8.5 9 7 2.5
+a dot+accent O 12 4.5 1.8
+b dot+accent O 12 19.5 1.8
+c dot+accent O 3.75 12 1.8
+d dot+accent O 20.25 12 1.8
+> a y 0:0 200:0.9:io 440:0.9 680:0:io
+> b y 0:0 260:-0.9:io 440:-0.9 680:0:io
+> c x 0:0 140:0.9:io 440:0.9 680:0:io
+> d x 0:0 320:-0.9:io 440:-0.9 680:0:io
+
+@user-remove Remove User | delete member team minus
+: The minus takes the place away.
+h body O 9.5 7.75 4.25
+b body M2.5 20.25 C2.5 17 5.4 15 9.5 15 C13.6 15 16.5 17 16.5 20.25 C16.5 20.75 16.2 21 15.75 21 H3.25 C2.8 21 2.5 20.75 2.5 20.25 Z
+m line+accent M16 9 H22
+> m sx@22,9 0:1 160:0:i 200:0 480:1:o
+> h,b x 0:0 200:-0.8:s 480:0:s
+
+@user-search Find People | recruit candidate search person hr
+: The lens passes over and stops on someone.
+h body O 9.5 7.5 4
+b line M2.5 20.5 C2.5 17 5.4 14.75 9.5 14.75
+l body+halo+accent O 16.5 16.5 3.25
+s line+accent M18.9 18.9 L21.5 21.5
+> l,s x 0:0 240:-6:io 420:-6 760:0:b
+> l,s y 0:0 240:-8:io 420:-8 760:0:b
+
+@user-settings Account Settings | profile preferences admin role
+: The small gear turns beside the person.
+h body O 9.5 7.5 4
+b line M2.5 20.5 C2.5 17 5.4 14.75 9.25 14.75
+g body+accent O 17.25 17 2.4
+> g,c rot!@17.25,17 0:0 100:-12:s 420:60:b
+c line+accent M17.25 14.60 L17.25 12.90 M19.33 15.80 L20.80 14.95 M19.33 18.20 L20.80 19.05 M17.25 19.40 L17.25 21.10 M15.17 18.20 L13.70 19.05 M15.17 15.80 L13.70 14.95
+
+@network-org Network | connections contacts community graph
+: One contact introduces the rest.
+c body+accent O 12 12 3
+a body O 5 5 2
+b body O 19 5 2
+d body O 5 19 2
+e body O 19 19 2
+l1 line+accent M9.9 9.9 L6.4 6.4
+l2 line+accent M14.1 9.9 L17.6 6.4
+l3 line+accent M9.9 14.1 L6.4 17.6
+l4 line+accent M14.1 14.1 L17.6 17.6
+> c s@12,12 0:1 100:0.8:s 280:1.1:o 460:1:s
+> l1 trim 0:0 120:0 320:1:o
+> l2 trim 0:0 200:0 400:1:o
+> l4 trim 0:0 280:0 480:1:o
+> l3 trim 0:0 360:0 560:1:o
+
+@contact-book Contacts | address book people phone list
+: The tabs are flicked down the side.
+b body R 4 2.75 14.5 18.5 3
+h detail O 11.25 9.5 2.25
+s detail M7.5 16.5 C7.5 14.6 9.2 13.75 11.25 13.75 C13.3 13.75 15 14.6 15 16.5
+a line+accent M20.75 6 V8
+c line+accent M20.75 11 V13
+d line+accent M20.75 16 V18
+> a x 0:0 110:-1:o 280:0:b
+> c x 0:0 100:0 210:-1:o 380:0:b
+> d x 0:0 200:0 310:-1:o 480:0:b
+
+@wheelchair Accessible | wheelchair disability access
+: The wheel is pushed round and rolls on.
+h dot O 9.5 4 1.8
+b line M9.5 8 V14 H15 L17.5 19.5 H20
+a line M9.5 10.5 H14.5
+w line+accent G 10 15.5 5.75 70 300
+> w rot@10,15.5 0:0 420:70:o 760:0:io
+> h,b,a x 0:0 200:0.6:s 520:-0.2:s 760:0:s
+
+@baby Baby | child infant pram stroller
+: The pram is rocked.
+h body+accent M4 11.5 C4 7 7.4 3.5 12 3.5 V11.5 Z
+b body M4 11.5 H19.5 C19.5 15.2 16.6 17.5 13 17.5 H10.5 C6.9 17.5 4 15.2 4 11.5 Z
+p line M19.5 11.5 V9~1.6 V7.5~1.6 H21.5
+w1 body O 8 20 1.5
+w2 body O 15.5 20 1.5
+> h,b,p rot@11.75,21 0:0 240:-6:s 520:6:s 800:0:s
+
+@user-x User Cancel | person account member profile delete close reject failed cross error
+: The person nods and the cross turns in and settles.
+h body O 9.5 7.75 4.25
+b body M2.5 20.25 C2.5 17 5.4 15 9.5 15 C13.6 15 16.5 17 16.5 20.25 C16.5 20.75 16.2 21 15.75 21 H3.25 C2.8 21 2.5 20.75 2.5 20.25 Z
+m line+accent M16.97 6.97 L21.03 11.03 M21.03 6.97 L16.97 11.03
+> h y 0:0 110:0.8:s 270:0:s
+> m rot!@19,9 0:-90 170:-90 530:0:b
+> m s@19,9 0:0 170:0 530:1:o
+
+@user-alert User Alert | person account member profile warning problem important exclamation
+: The person nods and the mark drops with a knock.
+h body O 9.5 7.75 4.25
+b body M2.5 20.25 C2.5 17 5.4 15 9.5 15 C13.6 15 16.5 17 16.5 20.25 C16.5 20.75 16.2 21 15.75 21 H3.25 C2.8 21 2.5 20.75 2.5 20.25 Z
+m line+accent M19 6.4 V9.39
+n dot+accent O 19 11.6 0.95
+> h y 0:0 110:0.8:s 270:0:s
+> m,n y 0:0 120:-0.9:o 240:0.5:i 470:0:s
+
+@user-lock User Locked | person account member profile private secure protected
+: The person nods and the shackle lifts and snaps shut.
+h body O 9.5 7.75 4.25
+b body M2.5 20.25 C2.5 17 5.4 15 9.5 15 C13.6 15 16.5 17 16.5 20.25 C16.5 20.75 16.2 21 15.75 21 H3.25 C2.8 21 2.5 20.75 2.5 20.25 Z
+n line+accent M17.57 9 V8.09 C17.57 5.88 20.43 5.88 20.43 8.09 V9
+m fill+accent R 16.4 8.87 5.2 3.51 0.8
+> h y 0:0 110:0.8:s 270:0:s
+> n y 0:0 130:-0.8:o 190:-0.8 480:0:b
+
+@user-heart User Favorite | person account member profile love like
+: The person nods and the heart beats once.
+h body O 9.5 7.75 4.25
+b body M2.5 20.25 C2.5 17 5.4 15 9.5 15 C13.6 15 16.5 17 16.5 20.25 C16.5 20.75 16.2 21 15.75 21 H3.25 C2.8 21 2.5 20.75 2.5 20.25 Z
+m fill+accent M19 11.6 C17.05 10.3 16.01 9.13 16.01 7.91 C16.01 6.87 16.71 6.27 17.54 6.27 C18.22 6.27 18.74 6.66 19 7.23 C19.26 6.66 19.78 6.27 20.46 6.27 C21.29 6.27 21.99 6.87 21.99 7.91 C21.99 9.13 20.95 10.3 19 11.6 Z
+> h y 0:0 110:0.8:s 270:0:s
+> m s@19,9 0:1 110:1.25:o 230:0.95:s 490:1:s
+
+@user-star User Starred | person account member profile favorite featured important
+: The person nods and the star turns into place.
+h body O 9.5 7.75 4.25
+b body M2.5 20.25 C2.5 17 5.4 15 9.5 15 C13.6 15 16.5 17 16.5 20.25 C16.5 20.75 16.2 21 15.75 21 H3.25 C2.8 21 2.5 20.75 2.5 20.25 Z
+m fill+accent S 19 9.13 2.99 1.4 5 0.35
+> h y 0:0 110:0.8:s 270:0:s
+> m rot@19,9 0:-72 180:-72 500:0:o
+> m s@19,9 0:0 180:0 500:1:b
+
+@user-circle Account | user profile avatar circle login
+: The figure rises into the frame.
+o body O 12 12 9.25
+h detail+accent O 12 9.75 3
+b detail+accent M6 18.6 C7.2 16.4 9.4 15.4 12 15.4 C14.6 15.4 16.8 16.4 18 18.6
+> h y 0:0 140:1.4:i 420:0:o
+> b y 0:0 140:1.4:i 480:0:o
+
+@users-three Community | group people team crowd members
+: The two at the sides step up beside the first.
+h body+accent O 12 7.5 3.25
+b body+accent M6.25 19.5 C6.25 16 8.6 13.75 12 13.75 C15.4 13.75 17.75 16 17.75 19.5 C17.75 20.1 17.4 20.5 16.8 20.5 H7.2 C6.6 20.5 6.25 20.1 6.25 19.5 Z
+l line M5.75 5.6 C4.3 6 3.4 7.2 3.4 8.6 C3.4 10 4.3 11.2 5.75 11.6 M4.6 14.5 C3 15.3 2 16.8 2 18.75
+r line M18.25 5.6 C19.7 6 20.6 7.2 20.6 8.6 C20.6 10 19.7 11.2 18.25 11.6 M19.4 14.5 C21 15.3 22 16.8 22 18.75
+> l x 0:2.5 400:0:o
+> r x 0:-2.5 400:0:o
+> l,r o 0:0 80:0 260:1:l
+
+@face-id Face Recognition | face id scan unlock biometric
+: The frame closes in and the face is recognized.
+c line M3 7.5 V3~3 H7.5 M16.5 3 H21~3 V7.5 M21 16.5 V21~3 H16.5 M7.5 21 H3~3 V16.5
+e line+accent M8.5 8.75 V10.25 M15.5 8.75 V10.25
+n line+accent M12.25 9 V12.75 H11.25
+m line+accent M8.5 15.5 C10 17 14 17 15.5 15.5
+> c s@12,12 0:1 180:0.9:io 380:1.02:o 540:1:s
+> m sy@12,15.5 0:1 180:0.2:i 460:1:b
+
+@walking Walking | walk pedestrian steps foot
+: One step, then the other.
+h dot O 13 4 1.8
+t line M12.5 8 L11.25 13.5
+a line+accent M12.5 8 L9 9.75~0.8 L8 13
+b line+accent M12.5 8 L15 11~0.8 L17.75 12
+l line+accent M11.25 13.5 L14.25 16.5~0.8 L15 21
+k line+accent M11.25 13.5 L10.25 17~0.8 L7.5 21
+> a,l rot@12,11 0:0 230:7:io 480:-4:io 720:0:s
+> b,k rot@12,11 0:0 230:-7:io 480:4:io 720:0:s
+
+@female Female | woman gender venus symbol
+: The sign is drawn from circle to cross.
+o line O 12 8.75 5.75
+c line+accent M12 14.5 V21.5
+d line+accent M8.75 18 H15.25
+> o trim 0:0 360:1:io
+> c trim 0:0 320:0 480:1:o
+> d trim 0:0 440:0 580:1:o
+
+@male Male | man gender mars symbol
+: The sign is drawn from circle to arrow.
+o line O 9.75 14.25 6
+c line+accent M14 10 L20.5 3.5
+d line+accent M15 3.5 H20.5~0 V9
+> o trim 0:0 360:1:io
+> c trim 0:0 320:0 480:1:o
+> d o 0:0 440:0 520:1:l

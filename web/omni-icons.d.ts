@@ -33,7 +33,7 @@ export type OmniTrigger = "hover" | "click" | "loop" | "appear" | "none";
 export interface OmniIconData { id: string; title: string; cat: string; tags: string[]; about: string; states?: string[]; dur: number }
 
 export const icons: OmniIconData[];
-export const categories: { id: string; title: string }[];
+export const categories: { id: string; title: string; group: string }[];
 export const defaults: Required<OmniConfig>;
 export function configure(config: OmniConfig): void;
 export function find(name: string): { icon: OmniIconData; state: number } | undefined;

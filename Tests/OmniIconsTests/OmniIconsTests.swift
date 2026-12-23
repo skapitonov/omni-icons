@@ -132,6 +132,11 @@ private func text(_ ops: [PaintOp]) -> String {
         #expect(OmniLibrary.shared.find(.pause)?.state == 1)
         #expect(OmniLibrary.shared.find("nope") == nil)
         #expect(OmniLibrary.shared.search("cinema snack").map(\.id) == ["popcorn"])
+        // The obvious icon comes first, whatever else happens to contain the letters.
+        for (query, first) in [("lock", "lock"), ("unlock", "lock"), ("pause", "play-pause"), ("home", "home"), ("mail", "mail-state"), ("arrow", "arrow"), ("user", "user"), ("search", "search-close")] {
+            #expect(OmniLibrary.shared.search(query).first?.id == first, "\(query)")
+        }
+        #expect(!OmniLibrary.shared.search("lock").contains { ["clock", "xylophone"].contains($0.id) })
         #expect(OmniColor(hex: "#ff5a36")?.hex == "#ff5a36")
         let c = configs[2]
         #expect(try JSONDecoder().decode(OmniConfig.self, from: JSONEncoder().encode(c)) == c)
@@ -167,6 +172,7 @@ private func text(_ ops: [PaintOp]) -> String {
         "butterfly doubled", "door-closed doubled", "eyedropper doubled", "tent doubled", "typography doubled", // parts that share an edge
         "guitar stub", "flower stub",                                                                          // the neck runs into the sound hole, the stem passes its leaf
         "speaker speck", "language speck",                                                                     // a small tweeter, the counter of the A
+        "test-tube stub", "file-zip speck", "book-lock speck", "cloud-lock speck", "document-lock speck", "folder-lock speck", "clipboard-lock speck", "shield-lock speck", "comment-lock speck", // a rim, and the opening of a small shackle
         "neural-network hairline",                                                                             // edges that meet in a node
     ]
 
