@@ -87,9 +87,10 @@ public final class OmniIconData: Decodable, Identifiable, Hashable, Sendable {
     }
 
     enum Property: String, Decodable, Sendable {
-        case x, y, rot, s, sx, sy, o, trim, trim0, fill, w, d
-        var rest: Double { switch self { case .x, .y, .rot, .trim0, .fill, .d: 0; default: 1 } }
-        var isTransform: Bool { switch self { case .x, .y, .rot, .s, .sx, .sy: true; default: false } }
+        case x, y, rot, kx, ky, bx, by, s, sx, sy, o, trim, trim0, fill, w, d
+        var rest: Double { switch self { case .x, .y, .rot, .kx, .ky, .bx, .by, .trim0, .fill, .d: 0; default: 1 } }
+        var isTransform: Bool { switch self { case .x, .y, .rot, .kx, .ky, .s, .sx, .sy: true; default: false } }
+        var isBend: Bool { self == .bx || self == .by }
     }
 
     struct Track: Decodable, Sendable {

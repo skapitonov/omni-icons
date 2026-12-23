@@ -21,10 +21,12 @@ export const defaults = Object.freeze({
   intensity: 1,           // 0 still, 1 as designed, 2 expressive
 });
 
-const REST = { x: 0, y: 0, rot: 0, s: 1, sx: 1, sy: 1, o: 1, trim: 1, trim0: 0, fill: 0, w: 1 };
+const REST = { x: 0, y: 0, rot: 0, kx: 0, ky: 0, bx: 0, by: 0, s: 1, sx: 1, sy: 1, o: 1, trim: 1, trim0: 0, fill: 0, w: 1 };
 const GRID = 24, BASE = 1.5, ID = [1, 0, 0, 1, 0, 0];
 const n3 = (v) => { const r = Math.round(v * 1000) / 1000; return Object.is(r, -0) ? 0 : r; };
 const lerp = (a, b, t) => a + (b - a) * t;
+const SHAPES = new Set(["x", "y", "rot", "kx", "ky", "bx", "by", "s", "sx", "sy"]); // scaled by intensity
+const amplify = (t, v, intensity) => (t.fix || !SHAPES.has(t.k) ? v : REST[t.k] + (v - REST[t.k]) * intensity);
 
 // ------------------------------------------------------------------ easing
 export function bezier(curve, x) {
@@ -58,26 +60,27 @@ export function restPose(icon, state = 0) {
 export function gesturePose(lib, icon, ms, intensity = 1) {
   const pose = restPose(icon);
   if (icon.states || ms <= 0 || ms >= icon.dur) return pose;
-  pose.vals = icon.tracks.map((t) => {
-    const v = keyValue(lib.eases, t.t, ms);
-    if (t.fix || !(t.k in { x: 1, y: 1, rot: 1, s: 1, sx: 1, sy: 1 })) return v;
-    return REST[t.k] + (v - REST[t.k]) * intensity;
-  });
+  pose.vals = icon.tracks.map((t) => amplify(t, keyValue(lib.eases, t.t, ms), intensity));
   return pose;
 }
 
+// How long the change of state itself takes; a flourish may play on after it.
+const morphSpan = (icon) => Math.max(...icon.tracks.map((t) => (t.w ? t.w[1] : 0)));
+
 // Interruptible: `from` can be any pose, including one captured mid-flight.
-export function transitionPose(lib, icon, from, to, ms, backward = false) {
-  const target = restPose(icon, to);
+// Tracks with keyframes are flourishes: they perform during every change and take over smoothly from the pose they find.
+export function transitionPose(lib, icon, from, to, ms, backward = false, intensity = 1) {
+  const target = restPose(icon, to), span = morphSpan(icon);
   const prog = (w) => {
-    const [a, b] = backward ? [icon.dur - w[1], icon.dur - w[0]] : w;
+    const [a, b] = backward ? [span - w[1], span - w[0]] : w;
     return bezier(lib.eases[w[2]], (ms - a) / (b - a));
   };
   const geoWindow = {};
   icon.tracks.forEach((t) => { if (t.k === "d") t.p.forEach((id) => { geoWindow[id] = t.w; }); });
   return {
-    vals: icon.tracks.map((t, i) => (t.v ? lerp(from.vals[i], t.k === "rot" ? nearest(from.vals[i], target.vals[i]) : target.vals[i], prog(t.w)) : null)),
-    geo: icon.parts.map((p, i) => (p.gs ? blend(from.geo[i], target.geo[i], prog(geoWindow[p.id] || [0, icon.dur, "io"])) : p.g)),
+    vals: icon.tracks.map((t, i) => (t.v ? lerp(from.vals[i], t.k === "rot" ? nearest(from.vals[i], target.vals[i]) : target.vals[i], prog(t.w))
+      : t.t ? amplify(t, keyValue(lib.eases, t.t, ms), intensity) + ((from.vals[i] ?? REST[t.k]) - REST[t.k]) * Math.max(0, 1 - ms / 140) : null)),
+    geo: icon.parts.map((p, i) => (p.gs ? blend(from.geo[i], target.geo[i], prog(geoWindow[p.id] || [0, span, "io"])) : p.g)),
   };
 }
 
@@ -91,7 +94,7 @@ function blend(a, b, t) {
 }
 
 // ------------------------------------------------------------------ corners
-function corner(p, prev, next, cfg, keep) {
+function corner(p, prev, next, cfg, keep, turn) {
   let ax = prev[0] - p[0], ay = prev[1] - p[1], bx = next[0] - p[0], by = next[1] - p[1];
   const d1 = Math.hypot(ax, ay), d2 = Math.hypot(bx, by);
   const flat = keep ? { a: p, c1: p, c2: p, b: p } : null;
@@ -101,7 +104,9 @@ function corner(p, prev, next, cfg, keep) {
   if (theta < 0.02 || theta > Math.PI - 0.02) return flat;
   let r = p[2] * cfg.roundness;
   if (cfg.balance) {
-    const ox = -(ax + bx), oy = -(ay + by), l = Math.hypot(ox, oy) || 1;
+    // Which diagonal a corner is on is judged on screen, so a shape that spins onto itself lands on the drawing it left.
+    const ux = -(ax + bx), uy = -(ay + by), l = Math.hypot(ux, uy) || 1, c = Math.cos(turn), s = Math.sin(turn);
+    const ox = c * ux - s * uy, oy = s * ux + c * uy;
     const k = cfg.balance * 2 * (ox / l) * (oy / l);
     r *= 1 + k * (k > 0 ? 0.9 : 1);
   }
@@ -119,11 +124,9 @@ function corner(p, prev, next, cfg, keep) {
   };
 }
 
-// Vertices with design radii -> path data. `keep` emits every corner, so two poses share one command structure.
-// Parts are transformed here, not in the renderer, so a squashed shape keeps an even stroke.
-export function pathData(subs, cfg, keep = false, m = ID) {
-  let out = "";
-  const P = (p) => `${n3(m[0] * p[0] + m[2] * p[1] + m[4])} ${n3(m[1] * p[0] + m[3] * p[1] + m[5])}`;
+// Vertices with design radii -> path segments. `keep` emits every corner, so two poses share one command structure.
+function segments(subs, cfg, keep, turn = 0) {
+  const out = [];
   for (const s of subs) {
     let v = s.v, closed = !!s.z;
     if (s.dot) {
@@ -137,24 +140,54 @@ export function pathData(subs, cfg, keep = false, m = ID) {
       if (v[i].length !== 3) return null;
       const inc = i > 0 ? end(v[i - 1]) : closing ? last : null;
       const out = i < n - 1 ? (v[i + 1].length === 3 ? v[i + 1] : null) : closing ? v[0] : null;
-      return inc && out ? corner(v[i], inc, out, cfg, keep) : null;
+      return inc && out ? corner(v[i], inc, out, cfg, keep, turn) : null;
     };
     const c0 = at(0);
     let pen = c0 ? c0.b : v[0];
     // Two corners that use up a whole edge leave a zero-length line between them; skip it.
-    const line = (p) => { const still = Math.hypot(p[0] - pen[0], p[1] - pen[1]) < 1e-6; pen = p; return still && !keep ? "" : `L${P(p)}`; };
-    out += `M${P(pen)}`;
+    const line = (p) => { const still = Math.hypot(p[0] - pen[0], p[1] - pen[1]) < 1e-6; pen = p; if (keep || !still) out.push(["L", p]); };
+    out.push(["M", pen]);
     for (let i = 1; i < n; i++) {
       const p = v[i];
-      if (p.length === 6) { out += `C${P(p)} ${P([p[2], p[3]])} ${P([p[4], p[5]])}`; pen = [p[4], p[5]]; continue; }
+      if (p.length === 6) { out.push(["C", [p[0], p[1]], [p[2], p[3]], [p[4], p[5]]]); pen = [p[4], p[5]]; continue; }
       const c = at(i);
-      out += c ? `${line(c.a)}C${P(c.c1)} ${P(c.c2)} ${P(c.b)}` : line(p);
-      if (c) pen = c.b;
+      if (c) { line(c.a); out.push(["C", c.c1, c.c2, c.b]); pen = c.b; } else line(p);
     }
-    if (c0) out += `${line(c0.a)}C${P(c0.c1)} ${P(c0.c2)} ${P(c0.b)}`;
-    if (closed) out += "Z";
+    if (c0) { line(c0.a); out.push(["C", c0.c1, c0.c2, c0.b]); }
+    if (closed) out.push(["Z"]);
   }
   return out;
+}
+
+// Bows a path. Points move sideways with the square of their distance from the root, so the root holds and the tip whips.
+// `bends` are [axis, amount at 10 units, x, y]. Straight lines become curves.
+function bend(segs, bends) {
+  const out = []; let pen = [0, 0], start = pen;
+  const shift = (p, near) => { // `near` is the end point a handle belongs to; following its tangent keeps joins smooth
+    let dx = 0, dy = 0;
+    for (const [axis, v, ax, ay] of bends) {
+      const i = axis === "bx" ? 1 : 0, o = i ? ay : ax, a = (near || p)[i] - o, d = (v * (a * a + 2 * a * (p[i] - (near || p)[i]))) / 100;
+      if (i) dx += d; else dy += d;
+    }
+    return [p[0] + dx, p[1] + dy];
+  };
+  const curve = (a, b, p) => { out.push(["C", shift(a, pen), shift(b, p), shift(p)]); pen = p; };
+  const line = (p) => curve([lerp(pen[0], p[0], 1 / 3), lerp(pen[1], p[1], 1 / 3)], [lerp(pen[0], p[0], 2 / 3), lerp(pen[1], p[1], 2 / 3)], p);
+  for (const [c, a, b, p] of segs) {
+    if (c === "M") { pen = start = a; out.push(["M", shift(a)]); }
+    else if (c === "L") line(a);
+    else if (c === "C") curve(a, b, p);
+    else { if (Math.hypot(pen[0] - start[0], pen[1] - start[1]) > 1e-3) line(start); out.push(["Z"]); }
+  }
+  return out;
+}
+
+// Parts are deformed here, not in the renderer, so a squashed shape keeps an even stroke.
+export function pathData(subs, cfg, keep = false, m = ID, bends = null, turn = 0) {
+  const P = (p) => `${n3(m[0] * p[0] + m[2] * p[1] + m[4])} ${n3(m[1] * p[0] + m[3] * p[1] + m[5])}`;
+  let segs = segments(subs, cfg, keep, turn);
+  if (bends && bends.length) segs = bend(segs, bends);
+  return segs.map(([c, ...p]) => c + p.map(P).join(" ")).join("");
 }
 
 // ------------------------------------------------------------------ matrices
@@ -168,6 +201,8 @@ function layer(k, v, at) {
     case "x": return [1, 0, 0, 1, v, 0];
     case "y": return [1, 0, 0, 1, 0, v];
     case "rot": { const a = (v * Math.PI) / 180, c = Math.cos(a), s = Math.sin(a); return about([c, s, -s, c, 0, 0], at); }
+    case "kx": return about([1, 0, Math.tan((v * Math.PI) / 180), 1, 0, 0], at);
+    case "ky": return about([1, Math.tan((v * Math.PI) / 180), 0, 1, 0, 0], at);
     case "s": return about([v, 0, 0, v, 0, 0], at);
     case "sx": return about([v, 0, 0, 1, 0, 0], at);
     case "sy": return about([1, 0, 0, v, 0, 0], at);
@@ -180,21 +215,23 @@ export function resolve(icon, pose, config, opts = {}) {
   const solid = cfg.variant === "solid", duo = cfg.variant === "duotone";
   const index = Object.fromEntries(icon.parts.map((p, i) => [p.id, i]));
   const state = icon.parts.map((p, i) => {
-    const st = { m: ID, grow: 1, gone: false, o: p.hidden ? 0 : 1, trim: 1, trim0: 0, fill: null, w: 1 };
+    const st = { m: ID, grow: 1, gone: false, o: p.hidden ? 0 : 1, trim: 1, trim0: 0, fill: null, w: 1 }, bends = []; let turn = 0;
     icon.tracks.forEach((t, k) => {
       if (!t.p.includes(p.id) || t.k === "d") return;
       let v = pose.vals[k];
       if (v === null || v === undefined) v = t.k === "o" ? st.o : REST[t.k];
       if (tracksOnly) { if (t.k === "fill") st.fill = v; return; }
-      if (t.k === "o" || t.k === "trim" || t.k === "trim0" || t.k === "fill" || t.k === "w") st[t.k] = v;
+      if (t.k === "bx" || t.k === "by") { if (v) bends.push([t.k, v, t.at[0], t.at[1]]); }
+      else if (t.k === "o" || t.k === "trim" || t.k === "trim0" || t.k === "fill" || t.k === "w") st[t.k] = v;
       else {
         st.m = mul(st.m, layer(t.k, v, t.at));
-        if (t.k === "s") st.grow *= Math.abs(v);
+        if (t.k === "rot" && t.fix) turn += (v * Math.PI) / 180;
+        if (t.k === "s") st.grow *= Math.min(1, Math.abs(v)); // shrinking thins a line, swelling must not fatten it
         if ("s sx sy".split(" ").includes(t.k) && Math.abs(v) < 0.02) st.gone = true;
       }
     });
     if (st.gone) st.o = 0;
-    st.d = pathData(pose.geo[i], cfg, keep, st.m);
+    st.d = pathData(pose.geo[i], cfg, keep, st.m, bends, turn);
     return st;
   });
   const ops = [];
@@ -204,7 +241,12 @@ export function resolve(icon, pose, config, opts = {}) {
     const inside = p.clip || (!solid && (cfg.roundness > 1 || cfg.balance) && p.in);
     const clip = Array.isArray(p.clip) ? { d: rectPath(p.clip) } : inside ? { d: state[index[inside]].d, of: inside } : null;
     const base = { part: p.id, d: st.d, clip, erase: false, paint, alpha: st.o, t0: 0, t1: 1 };
-    const stroke = (o) => { const t0 = st.trim0, t1 = st.trim; ops.push({ ...base, mode: "stroke", w, t0, t1, ...o, alpha: t1 - t0 < 0.002 ? 0 : st.o }); };
+    const stroke = (o) => {
+      // trim0 ahead of trim is a gap that travels along the line: both ends of it are drawn.
+      let t0 = st.trim0, t1 = st.trim;
+      if (t0 > t1 + 1e-6) { if (t1 < 0.002) t1 = 1; else if (t0 > 0.998) t0 = 0; }
+      ops.push({ ...base, mode: "stroke", w, t0, t1, ...o, alpha: Math.abs(t1 - t0) < 0.002 ? 0 : st.o });
+    };
     const fill = (o) => ops.push({ ...base, mode: "fill", ...o });
     const closed = p.role !== "line" && p.role !== "detail";
     if (p.halo) {
@@ -250,8 +292,8 @@ function opAttrs(op, cfg) {
     a.stroke = color; a["stroke-width"] = n3(op.w);
     const len = op.t1 - op.t0, dashed = len < 0.999 && op.alpha > 0;
     a.pathLength = dashed ? 1 : null;
-    a["stroke-dasharray"] = dashed ? `${n3(len)} 2` : null;
-    a["stroke-dashoffset"] = dashed && op.t0 ? n3(-op.t0) : null;
+    a["stroke-dasharray"] = !dashed ? null : len < 0 ? `${n3(op.t1)} ${n3(-len)} ${n3(1 - op.t0)} 2` : `${n3(len)} 2`;
+    a["stroke-dashoffset"] = dashed && op.t0 && len > 0 ? n3(-op.t0) : null;
   }
   a.opacity = op.alpha < 0.999 ? n3(op.alpha) : null;
   return a;
@@ -319,12 +361,18 @@ export function toSVG(icon, stateIndex = 0, config = {}, label = null) {
 export function toAnimatedSVG(lib, icon, config = {}, { trigger = "loop", rest = 1100, label = null } = {}) {
   const cfg = { ...defaults, ...config }, uid = uidFor(icon, cfg, "a" + trigger);
   const D = icon.dur / cfg.speed, looped = trigger === "loop";
-  const seqLen = icon.states ? icon.states.length * (rest + D) : D + (looped ? rest : 0);
+  const seqLen = icon.states ? icon.states.length * (rest + D) : D + (looped ? rest : 0), span = morphSpan(icon);
   const timeline = (t) => {
-    if (!icon.states) return t.t.map(([ms, v, e]) => [ms / cfg.speed, amp(t, v), e]);
+    const keys = t.t && t.t.map(([ms, v, e]) => [ms / cfg.speed, amplify(t, v, cfg.intensity), e]);
+    if (!icon.states) return keys;
+    if (keys) { // a flourish performs once per change
+      const all = [[0, REST[t.k], "l"]];
+      icon.states.forEach((_, i) => { const at = rest + i * (rest + D); keys.forEach(([ms, v, e], q) => all.push([at + ms, v, q ? e : "l"])); });
+      return all;
+    }
     const out = [], n = icon.states.length; let clock = 0;
     for (let i = 0; i < n; i++) {
-      const j = (i + 1) % n, back = j < i, w = back ? [icon.dur - t.w[1], icon.dur - t.w[0]] : t.w, val = (k) => (t.v ? t.v[k] : k);
+      const j = (i + 1) % n, back = j < i, w = back ? [span - t.w[1], span - t.w[0]] : t.w, val = (k) => (t.v ? t.v[k] : k);
       clock += rest;
       out.push([clock + w[0] / cfg.speed, val(i), "l"], [clock + w[1] / cfg.speed, val(j), t.w[2]]);
       clock += D;
@@ -333,9 +381,8 @@ export function toAnimatedSVG(lib, icon, config = {}, { trigger = "loop", rest =
     return out;
   };
   const val0 = (t) => (t.v ? t.v[0] : 0);
-  const amp = (t, v) => (t.fix || !["x", "y", "rot", "s", "sx", "sy"].includes(t.k) ? v : REST[t.k] + (v - REST[t.k]) * cfg.intensity);
   const css = [], dur = `${n3(seqLen / 1000)}s`, iter = looped || icon.states ? "infinite" : "1";
-  const prop = { x: (v) => `transform:translateX(${n3(v)}px)`, y: (v) => `transform:translateY(${n3(v)}px)`, rot: (v) => `transform:rotate(${n3(v)}deg)`, s: (v) => `transform:scale(${n3(v)})`, sx: (v) => `transform:scaleX(${n3(v)})`, sy: (v) => `transform:scaleY(${n3(v)})`, o: (v) => `opacity:${n3(v)}` };
+  const prop = { x: (v) => `transform:translateX(${n3(v)}px)`, y: (v) => `transform:translateY(${n3(v)}px)`, rot: (v) => `transform:rotate(${n3(v)}deg)`, kx: (v) => `transform:skewX(${n3(v)}deg)`, ky: (v) => `transform:skewY(${n3(v)}deg)`, s: (v) => `transform:scale(${n3(v)})`, sx: (v) => `transform:scaleX(${n3(v)})`, sy: (v) => `transform:scaleY(${n3(v)})`, o: (v) => `opacity:${n3(v)}` };
   const frames = (name, keys, fn) => {
     const body = keys.map(([ms, v], i) => {
       const e = keys[i + 1] && keys[i + 1][2], b = e && lib.eases[e];
@@ -358,19 +405,45 @@ export function toAnimatedSVG(lib, icon, config = {}, { trigger = "loop", rest =
     const mine = (k) => icon.tracks.find((t) => t.k === k && t.p.includes(p.id));
     const a = mine("trim"), b = mine("trim0"), f = mine("fill"), w = mine("w");
     if (a || b) {
-      const at = (keys, ms) => (keys ? keyValue(lib.eases, keys, ms) : null), ka = a && timeline(a), kb = b && timeline(b);
-      const single = !(a && b);
-      const times = single ? (ka || kb).map((q) => q[0]) : Array.from({ length: 41 }, (_, q) => (q / 40) * seqLen);
-      const keys = times.map((ms, q) => { const t1 = a ? at(ka, ms) : 1, t0 = b ? at(kb, ms) : 0; return [ms, [t0, t1], single ? (ka || kb)[q][2] : "l"]; });
-      css.push(frames(`${uid}d${i}`, keys, ([t0, t1]) => { const len = t1 - t0; return `stroke-dasharray:${n3(Math.max(len, 0))} 2;stroke-dashoffset:${n3(-t0)};stroke-opacity:${len < 0.002 ? 0 : 1}`; }));
+      const ka = a && timeline(a), kb = b && timeline(b);
+      const keys = a && b ? sampled([kb, ka]) : (ka || kb).map(([ms, v, e]) => [ms, a ? [0, v] : [v, 1], e]);
+      css.push(frames(`${uid}d${i}`, keys, ([t0, t1]) => {
+        const len = t1 - t0, gap = len < -1e-6; // four values throughout, so the browser can interpolate them
+        const dash = gap ? `${n3(t1)} ${n3(-len)} ${n3(1 - t0)} 2` : a && b ? `${n3(len)} 2 0 2` : `${n3(len)} 2`;
+        return `stroke-dasharray:${dash};stroke-dashoffset:${gap ? 0 : n3(-t0)};stroke-opacity:${Math.abs(len) < 0.002 ? 0 : 1}`;
+      }));
       rule(`${uid}d${i}`, `${uid}d${i}`);
     }
     if (f) { css.push(frames(`${uid}f${i}`, timeline(f), (v) => `fill-opacity:${n3(Math.max(v, cfg.variant === "duotone" ? cfg.fillOpacity : 0))}`)); rule(`${uid}f${i}`, `${uid}f${i}`); }
     if (w) { css.push(frames(`${uid}w${i}`, timeline(w), (v) => `stroke-width:${n3(v * cfg.stroke * (p.thin ? cfg.detail : 1))}`)); rule(`${uid}w${i}`, `${uid}w${i}`); }
   });
-  const smil = (p, i, cur) => {
+  // Several tracks on one attribute: a key wherever any of them has one, and every 20 ms while something moves.
+  function sampled(lines) {
+    const marks = [...new Set(lines.flatMap((k) => k.map((q) => Math.round(q[0] * 1000) / 1000)))].sort((x, y) => x - y), out = [];
+    const at = (ms) => lines.map((k) => keyValue(lib.eases, k, ms)), still = (x, y) => x.every((v, i) => Math.abs(v - y[i]) < 1e-9);
+    marks.forEach((ms, i) => {
+      if (i) {
+        const a = marks[i - 1], n = Math.max(1, Math.ceil((ms - a) / 20)), mid = at((a + ms) / 2), from = at(a);
+        if (still(from, mid)) { if (ms - a > 0.01 && !still(from, at(ms))) out.push([ms - 0.01, from, "l"]); }
+        else for (let q = 1; q < n; q++) { const x = a + ((ms - a) * q) / n; out.push([x, at(x), "l"]); }
+      }
+      out.push([ms, at(ms), "l"]);
+    });
+    return out;
+  }
+  const bendsOf = (p) => icon.tracks.filter((t) => (t.k === "bx" || t.k === "by") && t.p.includes(p.id));
+  const smil = (p) => {
+    const bent = bendsOf(p);
+    if (bent.length) {
+      const keys = sampled(bent.map(timeline));
+      if (keys[keys.length - 1][0] < seqLen - 0.5) keys.push([seqLen, bent.map(() => 0), "l"]);
+      const path = (v) => pathData(p.g || p.gs[0], cfg, true, ID, bent.map((t, i) => [t.k, v[i], t.at[0], t.at[1]]));
+      const attrs = { attributeName: "d", dur, repeatCount: looped || icon.states ? "indefinite" : "1", keyTimes: keys.map((q) => n3(Math.min(1, q[0] / seqLen))).join(";"), values: keys.map((q) => path(q[1])).join(";") };
+      if (trigger === "hover" && !icon.states) attrs.begin = `${uid}.mouseenter`;
+      return { tag: "animate", attrs };
+    }
     if (!p.gs) return null;
-    const t = icon.tracks.find((q) => q.k === "d" && q.p.includes(p.id)) || { k: "d", w: [0, icon.dur, "io"] };
+    const t = icon.tracks.find((q) => q.k === "d" && q.p.includes(p.id)) || { k: "d", w: [0, span, "io"] };
     const keys = timeline(t); keys.push([seqLen, 0, "l"]);
     return { tag: "animate", attrs: { attributeName: "d", dur, repeatCount: "indefinite", calcMode: "spline", keyTimes: keys.map((q) => n3(Math.min(1, q[0] / seqLen) * 1) || 0).join(";"), keySplines: keys.slice(1).map((q) => lib.eases[q[2]].map((v) => Math.max(0, Math.min(1, v))).join(" ")).join(";"), values: keys.map((q) => pathData(p.gs[q[1]], cfg, true)).join(";") } };
   };
@@ -387,7 +460,7 @@ export function toAnimatedSVG(lib, icon, config = {}, { trigger = "loop", rest =
     if (op.mode === "fill" && op.track) cls.push(`${uid}f${i}`);
     if (op.mode === "stroke" && mine("w") && !op.erase) cls.push(`${uid}w${i}`);
     if (cls.length === 1) node.attrs.class = cls[0];
-    const anim = smil(p, i); if (anim) node.children = [anim];
+    const anim = smil(p); if (anim) node.children = [anim];
     if (cls.length > 1) cls.forEach((c, k) => { if (!k) node.attrs.class = c; else node = { tag: "g", attrs: { class: c }, children: [node] }; });
     for (let k = icon.tracks.length - 1; k >= 0; k--) {
       const t = icon.tracks[k];
@@ -400,6 +473,7 @@ export function toAnimatedSVG(lib, icon, config = {}, { trigger = "loop", rest =
   const ops = resolve({ ...icon, parts: icon.parts.map((p) => ({ ...p, hidden: icon.tracks.some((t) => t.k === "o" && t.p.includes(p.id)) ? 0 : p.hidden })) }, pose, cfg, { keep: true, untransformed: true })
     .map((o) => { const tr = (icon.states || cfg.variant !== "solid") && o.mode === "fill" && icon.parts.find((p) => p.id === o.part).role === "body" && icon.tracks.some((t) => t.k === "fill" && t.p.includes(o.part)); return tr ? { ...o, track: true, alpha: 1 } : o; });
   const tree = buildTree(ops, cfg, uid, wrap).map(serialize).join("");
-  return `${svgOpen(cfg, label)}<style>${css.filter((c) => !c.endsWith("{}")).join("")}@media(prefers-reduced-motion:reduce){[class^="${uid}"]{animation:none!important}}</style>${tree}</svg>`;
+  const open = trigger === "hover" && icon.parts.some((p) => bendsOf(p).length) ? svgOpen(cfg, label).replace("<svg ", `<svg id="${uid}" `) : svgOpen(cfg, label);
+  return `${open}<style>${css.filter((c) => !c.endsWith("{}")).join("")}@media(prefers-reduced-motion:reduce){[class^="${uid}"]{animation:none!important}}</style>${tree}</svg>`;
 }
 export { opAttrs };

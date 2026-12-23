@@ -1,7 +1,13 @@
 import SwiftUI
 
 extension CGPath {
-    func trimmed(_ from: Double, _ to: Double) -> CGPath { Path(self).trimmedPath(from: max(0, from), to: min(1, to)).cgPath }
+    /// The part of the path from one fraction to another. Where `from` lies beyond `to`, everything but the stretch between them.
+    func trimmed(_ from: Double, _ to: Double) -> CGPath {
+        let path = Path(self)
+        if from <= to { return path.trimmedPath(from: max(0, from), to: min(1, to)).cgPath }
+        var both = path.trimmedPath(from: 0, to: max(0, to)); both.addPath(path.trimmedPath(from: min(1, from), to: 1))
+        return both.cgPath
+    }
 }
 
 /// When an icon performs its motion.
@@ -84,7 +90,7 @@ public struct OmniIconFrame: View {
         guard let (icon, state) = OmniLibrary.shared.find(name) else { return nil }
         guard let n = icon.states?.count else { return Engine.gesture(icon, at: progress * icon.dur, intensity: config.intensity) }
         let next = (state + 1) % n
-        return Engine.transition(icon, from: Engine.rest(icon, state: state), to: next, at: progress * icon.dur, backward: next < state)
+        return Engine.transition(icon, from: Engine.rest(icon, state: state), to: next, at: progress * icon.dur, backward: next < state, intensity: config.intensity)
     }
 }
 
@@ -103,8 +109,9 @@ public extension View {
 @MainActor @Observable
 final class OmniPlayer {
     private(set) var isPlaying = false
-    @ObservationIgnored private(set) var icon: OmniIconData?
-    @ObservationIgnored private var state = 0
+    // Observed, so an idle icon redraws when it is given another icon, or another state without motion.
+    private(set) var icon: OmniIconData?
+    private var state = 0
     @ObservationIgnored private var from: Pose?
     @ObservationIgnored private var backward = false
     @ObservationIgnored private var start = Date.distantPast
@@ -162,7 +169,7 @@ final class OmniPlayer {
         let ms = time(at: date)
         if icon.states == nil { return Engine.gesture(icon, at: ms, intensity: config.intensity) }
         guard let from, ms < icon.dur else { return Engine.rest(icon, state: state) }
-        return Engine.transition(icon, from: from, to: state, at: ms, backward: backward)
+        return Engine.transition(icon, from: from, to: state, at: ms, backward: backward, intensity: config.intensity)
     }
 }
 
@@ -173,11 +180,10 @@ private struct OmniCanvas: View {
     let date: Date
 
     var body: some View {
-        // Before the first onChange the player is empty, so the rest pose comes straight from the name.
-        let found = OmniLibrary.shared.find(name)
-        let icon = player.icon ?? found?.icon
-        let pose = player.icon != nil ? player.pose(config, at: date) : found.map { Engine.rest($0.icon, state: $0.state) }
-        OmniPoseCanvas(icon: icon, pose: pose, config: config)
+        // Until onChange has told the player about a new icon, the rest pose comes straight from the name.
+        let found = OmniLibrary.shared.find(name), isCurrent = player.icon != nil && player.icon === found?.icon
+        let pose = isCurrent ? player.pose(config, at: date) : found.map { Engine.rest($0.icon, state: $0.state) }
+        OmniPoseCanvas(icon: found?.icon, pose: pose, config: config)
     }
 }
 
@@ -186,10 +192,19 @@ private struct OmniPoseCanvas: View {
     let pose: Pose?
     let config: OmniConfig
 
+    /// A canvas clips to its bounds, and a swing may pass the edge of the icon. So the canvas is larger than the icon.
+    private static let bleed = 4.0
+
     var body: some View {
+        GeometryReader { box in
+            canvas.padding(-Self.bleed / Engine.grid * min(box.size.width, box.size.height))
+        }
+    }
+
+    private var canvas: some View {
         Canvas { ctx, size in
             guard let icon, let pose else { return }
-            let k = min(size.width, size.height) / Engine.grid
+            let k = min(size.width, size.height) / (Engine.grid + 2 * Self.bleed)
             ctx.translateBy(x: (size.width - Engine.grid * k) / 2, y: (size.height - Engine.grid * k) / 2)
             ctx.scaleBy(x: k, y: k)
             ctx.concatenate(Engine.rootTransform(config))
@@ -229,7 +244,7 @@ private extension GraphicsContext {
         switch op.mode {
         case .fill: ctx.fill(path, with: shade, style: FillStyle(eoFill: true))
         case .stroke:
-            if op.isDashed { path = path.trimmedPath(from: max(0, op.t0), to: min(1, op.t1)) }
+            if op.isDashed { path = Path(path.cgPath.trimmed(op.t0, op.t1)) }
             ctx.stroke(path, with: shade, style: StrokeStyle(lineWidth: op.width, lineCap: c.lineCap, lineJoin: c.lineJoin, miterLimit: 4))
         }
     }

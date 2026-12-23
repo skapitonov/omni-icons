@@ -3,6 +3,7 @@
 1,033 icons you can reshape and that move for a reason. The bell swings from its crown and its clapper arrives late. Play splits into pause. The reel advances one hole at a time.
 
 - **One drawing, any style.** Thickness, roundness, corner symmetry, fill, color and motion are settings, not separate files.
+- **Animated like 2D animation.** Objects wind up, stretch, squash, bend and settle. Cloth trails, flames lick, lines rewrite themselves without disappearing. Every gesture works in outline, duotone and solid.
 - **Morphs, not swaps.** 55 sets change between states point by point, and can reverse from any frame.
 - **The same everywhere.** SwiftUI, UIKit, AppKit, plain HTML and React render from one source, and tests compare the two engines on every icon.
 

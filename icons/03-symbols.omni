@@ -1,23 +1,22 @@
 # symbols | Symbols & Status | Essentials
 
 @award-star Star Award | walk of fame hollywood best rating
-: The star sets into its plaque.
+: The star spins in its plaque and the plaque shines.
 ring body O 12 12 9.25
 star glyph+accent S 12 12.35 5.4 2.6 5 0.7
-> star s@12,12 0:1 180:1.35:s 340:0.9:i 480:1:s
-> star rot@12,12 0:0 180:-24:s 340:0:i
-> ring s@12,12 0:1 330:1 400:1.05:o 600:1:s
+* star spin 72 @12,12.35
+* star pop .16 @12,12.35 +200
+* ring pop .05 @12,12 +360
 
 @rating Rating | stars review score critics
-: Points are awarded one by one, then the star answers.
+: Points land one by one, then the star leaps to answer.
 star body S 12 9.75 7.4 3.5 5 0.9
 d1 dot+accent O 7 20 1.3
 d2 dot+accent O 12 20 1.3
 d3 dot+accent O 17 20 1.3
-> d1 s@7,20 0:0 180:1:b
-> d2 s@12,20 0:0 130:0 310:1:b
-> d3 s@17,20 0:0 260:0 440:1:b
-> star s@12,9.75 0:1 400:1 520:1.1:o 740:1:s
+* d1,d2,d3 hop:90 1.6 @b
+* star hop 1.6 @12,15.7 +330
+> star rot@12,9.75 0:0 440:0 520:-7:io 660:9:s 800:-4:s 940:0:s
 
 @plus-minus Plus / Minus | add remove expand collapse
 : The upright turns until it lies on the other bar.
@@ -25,11 +24,14 @@ d3 dot+accent O 17 20 1.3
 h line M4.5 12 H19.5
 v line+accent M12 4.5 V19.5
 > v rot@12,12 0|90 0-320:io
+> h,v s@12,12 0:1 130:0.9:io 320:1.09:o 450:0.98:s 550:1:s
+> h rot@12,12 0:0 130:-5:io 310:7:o 450:-2:s 560:0:s
 
 @check Check | done success tick confirm
-: Drawn in one stroke: short leg, corner, long leg.
+: Drawn in one stroke: short leg, corner, long leg. It lands with a kick.
 tick line+accent M4.5 12.75 L9.5 17.75~0.7 L19.5 6.75
-> tick trim 0:0 380:1:p
+* tick draw 150 360
+* tick pop .14 @12,13 +420
 
 @like Like | heart favorite love save
 : The heart fills from its centre with one beat.
@@ -40,17 +42,19 @@ f body+accent M12 20.25 C6 16.1 2.75 12.9 2.75 9 C2.75 6.1 4.9 4 7.5 4 C9.4 4 11
 > h o 1|0 300-380:l
 > f fill 1|1 0-300
 > f s@12,12 0|1 0-380:b
+> h,f s@12,12 0:1 90:0.86:io 240:1.16:o 360:0.95:s 470:1.06:o 610:1:s
 
 @favorite Favorite | star rate save starred
-: The fill turns into place inside the star.
+: The star swells, turns a point, and fills from its heart.
 = star star-filled
 h body S 12 12.6 9.6 4.5 5 1
 f body+accent S 12 12.6 9.6 4.5 5 1
 > h fill 0|0 0-300
 > h o 1|0 300-380:l
 > f fill 1|1 0-300
-> f s@12,12.6 0|1 0-400:b
-> f rot@12,12.6 -72|0 0-400:o
+> f s@12,12.6 0|1 0-360:o
+> h,f s@12,12.6 0:1 100:0.84:io 280:1.18:o 420:0.95:s 540:1.02:s 640:1:s
+> h,f rot@12,12.6 0:0 100:-12:io 300:14:o 450:-5:s 580:0:s
 
 @save Bookmark | saved read later ribbon
 : The ribbon fills from the top edge down.
@@ -62,96 +66,106 @@ win tint+hidden M3 1.8~0 L21 1.8~0 L21 1.82~0 L3 1.82~0 Z || M3 1.8~0 L21 1.8~0 
 > h o 1|0 300-380:l
 > f fill 1|1 0-300
 > win d 0-360:io
+> h,f y 0:0 110:-0.9:io 260:0.7:i 370:-0.3:s 470:0:s
+> h,f sy@12,3 0:1 110:0.95:io 300:1.06:o 430:0.98:s 540:1:s
 
 @more More | ellipsis options overflow menu
 : The dots hop in sequence, like a pause in speech.
 a dot+accent O 5 12 1.6
 b dot+accent O 12 12 1.6
 c dot+accent O 19 12 1.6
-> a y 0:0 120:-2:o 280:0:i
-> b y 0:0 90:0 210:-2:o 370:0:i
-> c y 0:0 180:0 300:-2:o 460:0:i
+* a,b,c hop:90 2.6 @b
 
 @power Power | on off shutdown start
-: The switch is pushed in and the circuit closes.
+: The switch is thumped down, the circuit jolts and closes.
 ring line G 12 12.75 8.25 32 328
 key line+accent M12 2.75 V12
-> key y 0:0 140:2.2:o 300:2.2 520:0:b
-> ring rot@12,12.75 0:0 140:0 240:10:s 380:-6:s 540:0:s
+> key y 0:0 90:-0.8:io 220:2.6:i 330:2.2:s 400:2.2 540:-0.7:o 660:0.25:s 760:0:s
+> key sy@12,2.75 0:1 90:1.08:io 220:0.86:i 400:0.9:s 540:1.1:o 660:0.97:s 760:1:s
+> ring rot@12,12.75 0:0 210:0 320:13:o 480:-9:s 620:4:s 760:0:s
+> ring s@12,12.75 0:1 210:1 290:0.94:o 430:1.04:s 580:1:s
 
 @info Info | about details help information
-: The point is made, then underlined.
+: The point is tossed up, lands on the stem, and the stem gives.
 ring body O 12 12 9.25
 stem detail+accent M12 11.25 V16.25
 dot pip+accent O 12 7.9 1.15
-> dot y 0:0 160:-1.4:o 320:0:i
-> stem sy@12,16.25 0:1 320:0.7:o 540:1:b
+> dot y 0:0 110:0.5:io 280:-2.2:r 440:0.3:f 520:-0.5:r 600:0:f
+> stem sy@12,16.2 0:1 110:0.86:io 260:1.1:s 430:1 490:0.76:o 610:1.08:s 720:1:s
+> ring s@12,12 0:1 430:1 490:0.96:o 620:1.02:s 740:1:s
 
 @warning Warning | alert caution danger attention
 : The mark drops hard and the sign takes the knock.
 tri body M12 3~1.8 L21.75 20~1.8 H2.25~1.8 Z
 bar detail+accent M12 9 V13.5
 dot pip+accent O 12 16.75 1.1
-> bar y 0:0 140:-1.6:o 280:0.5:i 420:0:s
-> tri rot@12,20 0:0 280:0 340:-2.5:o 440:2:s 540:-1:s 660:0:s
+> bar y 0:0 170:-2:io 290:0.6:i 380:-0.4:s 480:0:s
+> bar sy@12,13.5 0:1 170:1.12:s 280:1.1:i 340:0.76:o 460:1.08:s 580:1:s
+> dot y 0:0 290:0 360:0.6:o 440:-1:r 540:0:f
+* tri swing -5 5 @12,20 +280
+* tri thud .06 @b +280
 
 @help Help | question support faq
-: The hook is drawn and the point lands under it.
+: The hook is drawn, the point drops under it, and the ring nods.
 ring body O 12 12 9.25
 q detail+accent M9.25 9.5 C9.25 7.9 10.4 6.9 12 6.9 C13.6 6.9 14.75 7.9 14.75 9.4 C14.75 11.4 12 11.6 12 13.75
 dot pip+accent O 12 16.9 1.15
-> q trim 0:0 420:1:p
-> dot y 0:-3 400:-3 560:0:i
-> dot o 0:0 400:0 440:1:l
+* q draw 140 360
+> dot y 0:0 130:-1.6:io 420:-1.6 520:0.4:f 610:-0.6:r 700:0:f
+> ring,q,dot rot@12,12 0:0 300:-6:s 540:5:s 760:0:s
 
 @error Error | failed problem invalid stop
-: Two strokes, crossed out one after the other.
+: Two strokes, slashed one after the other, and the sign recoils.
 ring body N 12 12 10 8 22.5 1.6
 a detail+accent M9 9 L15 15
 b detail+accent M15 9 L9 15
-> a trim 0:0 180:1:p
-> b trim 0:0 200:0 380:1:p
-> ring x 0:0 380:0 430:-0.8:o 510:0.8:s 590:-0.4:s 680:0:s
+* a draw 100 200
+* b draw 100 200 +130
+> ring,a,b rot@12,12 0:0 160:0 250:-6:o 390:6:o 520:-3:s 640:0:s
+> a,b s@12,12 0:1 330:1 430:1.15:o 560:0.96:s 680:1:s
 
 @pin Pin | attach keep top stick
-: The pin lifts, turns upright and is pushed in.
+: The pin lifts, hangs a moment and is stabbed in.
 head body+accent M8.5 3.5~1.2 H15.5~1.2 L14.9 5.5~0.5 L15.2 10.4~0.6 L18 13.2~1 V15.25~1 H6~1 V13.2~1 L8.8 10.4~0.6 L9.1 5.5~0.5 Z
 needle line M12 15.25 V21
-> head y 0:0 180:-1.4:o 320:0.9:i 480:0:s
-> needle sy@12,21 0:1 180:1.24:o 320:0.84:i 480:1:s
+> head,needle y 0:0 200:-2.2:io 280:-2.2 390:0.5:i 480:-0.3:s 580:0:s
+> head sy@b 0:1 200:1.06:io 370:1.06:i 430:0.82:o 550:1.07:s 680:1:s
+> head,needle rot@12,21 0:0 200:-7:io 290:-3:s 400:0:i 470:4:s 590:-2:s 700:0:s
 
 @flag Flag | report mark milestone country
-: The cloth swells and falls back against the pole.
+: A gust runs down the cloth from the pole to the tip.
 pole line M5 21.25 V4.25
 cloth body+accent M5 4.25 C7.5 2.75 10 3 12.25 4.25 C14.5 5.5 17 5.75 19.5 4.25 V13.75 C17 15.25 14.5 15 12.25 13.75 C10 12.5 7.5 12.25 5 13.75 Z
-> cloth sx@5,9 0:1 180:0.86:s 360:1.05:s 540:0.93:s 760:1:s
-> cloth rot@5,9 0:0 180:3:s 360:-3:s 540:2:s 760:0:s
+> cloth by@5,9 0:0 150:-1.1:s 330:1.2:s 510:-0.9:s 690:0.5:s 880:0:s
+> cloth ky@5,9 0:0 80:4:s 250:-5:s 430:5:s 610:-3:s 780:1:s 900:0:s
+> cloth sx@5,9 0:1 160:0.88:s 340:1.04:s 520:0.93:s 720:1.01:s 880:1:s
+> pole rot@5,21.2 0:0 160:1.4:s 360:-1.2:s 580:0.7:s 820:0:s
 
 @command Command | keyboard shortcut mac key
-: The loops are tied one corner after another.
+: The loops are tied one corner after another, and pulled tight.
 k line+accent M9 9 V6.25 A2.75 1 0 6.25 9 H17.75 A2.75 1 0 15 6.25 V17.75 A2.75 1 0 17.75 15 H6.25 A2.75 1 0 9 17.75 Z
-> k trim 0:0 780:1:io
+* k draw 190 640
+> k s@12,12 0:1 640:1 760:0.9:io 900:1.05:s 1010:1:s
 
 @close-circle Dismiss | close clear cancel remove circle
-: The cross turns a quarter as it lets go.
+: The cross snaps a quarter turn as the ring gives.
 o body O 12 12 9.25
 a detail+accent M9 9 L15 15
 b detail+accent M15 9 L9 15
-> a,b rot!@12,12 0:0 110:-12:s 420:90:b
-> o s@12,12 0:1 110:0.95:s 420:1:b
+> a,b rot!@12,12 0:0 120:-18:io 380:102:io 480:87:s 570:90:s
+> o,a,b s@12,12 0:1 120:0.93:io 300:1.06:o 440:0.98:s 560:1:s
 
 @crown Crown | premium pro king royal best
-: The crown is set down and its jewels catch the light.
+: The crown is lowered into place, bounces, and its jewels flash.
 c body M3.5 7~1 L8 11.5~0.6 L12 4.5~1 L16 11.5~0.6 L20.5 7~1 L18.75 17.5~1.2 H5.25~1.2 Z
 b line M6 21 H18
 a pip+accent O 8.75 14.5 0.9
 d pip+accent O 12 14.5 0.9
 e pip+accent O 15.25 14.5 0.9
-> c y 0:0 180:-1.6:o 340:0.4:i 480:0:s
-> a,d,e y 0:0 180:-1.6:o 340:0.4:i 480:0:s
-> a s@8.75,14.5 0:1 400:1 480:1.5:o 640:1:s
-> d s@12,14.5 0:1 480:1 560:1.5:o 720:1:s
-> e s@15.25,14.5 0:1 560:1 640:1.5:o 800:1:s
+> c,a,d,e y 0:0 160:-1.5:io 310:0.6:f 410:-0.5:r 510:0:f
+> c sx@12,17.5 0:1 160:0.97:io 320:1.05:o 440:0.98:s 560:1:s
+> b y 0:0 300:0 360:0.6:o 480:0:s
+* a,d,e pop:70 .5 @c +330
 
 @add-circle Add / Added | plus create new check done
 : The plus opens out into a tick.
@@ -160,6 +174,7 @@ o body O 12 12 9.25
 a detail+accent M12 7.75 V12 V16.25 || M7.9 12.4 L10.75 15.25~0.6 L16.1 9.2
 b detail+accent M7.75 12 H16.25 || M7.9 12.4 L10.75 15.25
 > a,b d 0-320:io
+> o,a,b s@12,12 0:1 130:0.93:io 330:1.07:o 460:0.98:s 560:1:s
 
 @pin-state Pin / Unpin | sticky keep top attach
 : A stroke is drawn through the pin and it lets go.
@@ -168,167 +183,190 @@ h body+accent M8.5 3.5~1.2 H15.5~1.2 L14.9 5.5~0.5 L15.2 10.4~0.6 L18 13.2~1 V15
 n line M12 15.25 V21
 s line+halo M3.5 3.5 L20.5 20.5
 > s trim 0|1 60-360:p
+> h,n y 0:0 130:-1.1:io 300:0.4:o 430:-0.2:s 540:0:s
+> h,n rot@12,21 0:0 200:0 310:7:o 440:-5:s 560:2:s 660:0:s
 
 @rating-half Half Star | review rating partial
-: The second half fills in, then drains.
+: The star leaps and the second half fills in.
 s body S 12 12.6 9.6 4.5 5 1
 f fill+accent+clip:1,1,11,22 S 12 12.6 9.6 4.5 5 1
-> f o 0:1 120:0.2:l 460:1:o
-> f sy@12,21 0:1 120:0.3:i 460:1:o
-> s s@12,12.6 0:1 400:1 500:1.05:o 700:1:s
+* s,f hop 1.6 @b:s
+> f o 0:1 130:0.12:l 300:0.12 480:1:l
+> s,f rot@12,20.4 0:0 120:0 310:-9:s 490:5:s 640:0:s
 
 @bookmark-add Add Bookmark | save collection later plus
-: The ribbon drops in and the plus lands on it.
+: The ribbon flutters and the plus spins in.
 b body M5.5 5.75~3 V3~3 H18.5~3 V20.75~1.2 L12 16.5~1.2 L5.5 20.75~1.2 Z
 v detail+accent M12 7 V13
 h detail+accent M9 10 H15
-> b y 0:0 160:-1.4:o 320:0.3:i 460:0:s
-> v,h s@12,10 0:1 100:0:i 280:0 520:1:b
+* b,v,h whip .9 5 @12,3
+* v,h spin 90 @12,10 x.8
+* v,h pop .2 @12,10 +170
 
 @bolt Energy | lightning fast power electric flash
-: It strikes top to bottom and flares once.
+: It coils, strikes down and quivers.
 b body+accent M13.5 2.5~0.8 L4.5 13.75~1.2 H11 L10.5 21.5~0.8 L19.5 10.25~1.2 H13 Z
-> b fill 0:0 180:0 240:1:o 340:0.2:s 420:0.8:s 640:0:s
-> b y 0:0 120:-1.2:s 220:0.8:i 420:0:s
+> b y 0:0 130:-1.4:io 230:1.2:i 330:-0.4:s 430:0:s
+> b sy@b 0:1 130:1.08:io 220:1.14:i 290:0.84:o 410:1.07:s 540:1:s
+> b kx@b 0:0 130:7:io 240:-9:i 340:7:s 430:-5:s 520:3:s 620:0:s
+> b fill 0:0 210:0 250:1:l 340:0.15:l 410:0.8:l 640:0:l
 
 @equals Equals | math same sum total
-: The two bars slide level.
+: The bars slide out past each other and even up.
 a line+accent M5 9 H19
 b line M5 15 H19
-> a x 0:-3 360:0:b
-> b x 0:3 360:0:b
-> a,b o 0:0 80:1:l
+* a nudge -2.4 0
+* b nudge 2.4 0
 
 @not-equal Not Equal | math different compare
-: The bar is struck through.
+: The slash comes down and the two bars buckle.
 a line M5 9 H19
 b line M5 15 H19
 s line+accent M16.5 4.5 L7.5 19.5
-> s trim 0:0 300:1:p
-> a,b y 0:0 300:0 400:0.5:o 540:0:s
+* s draw 140 250
+> a rot@r 0:0 300:0 380:-5:o 510:3:s 640:0:s
+> b rot@l 0:0 340:0 420:-5:o 550:3:s 680:0:s
+> s rot@c 0:0 330:0 400:7:o 520:-4:s 640:0:s
 
 @divide Divide | math division split calculator
-: The dots part above and below the bar.
+: The dots are drawn to the bar and thrown apart.
 l line M4.5 12 H19.5
 a dot+accent O 12 6.5 1.4
 b dot+accent O 12 17.5 1.4
-> a y 0:5.5 340:0:b
-> b y 0:-5.5 340:0:b
-> a,b o 0:0 60:1:l
+> a y 0:0 170:3.2:io 230:3.2 380:-1.2:o 510:0.4:s 620:0:s
+> b y 0:0 170:-3.2:io 230:-3.2 380:1.2:o 510:-0.4:s 620:0:s
+> l sx@12,12 0:1 170:0.9:io 230:0.9 380:1.08:o 510:0.98:s 620:1:s
+> a sy@c 0:1 170:0.85:io 330:1.25:s 460:0.92:s 620:1:s
+> b sy@c 0:1 170:0.85:io 330:1.25:s 460:0.92:s 620:1:s
 
 @multiply Multiply | math times x product
-: The strokes cross with a snap.
+: The strokes close like scissors and spring open.
 a line+accent M6.5 6.5 L17.5 17.5
 b line+accent M17.5 6.5 L6.5 17.5
-> a rot@12,12 0:-45 360:0:b
-> b rot@12,12 0:45 360:0:b
-> a,b o 0:0 50:1:l
+> a rot@12,12 0:0 110:6:io 290:-36:io 350:-36 520:9:o 640:-3:s 740:0:s
+> b rot@12,12 0:0 110:-6:io 290:36:io 350:36 520:-9:o 640:3:s 740:0:s
+> a,b s@12,12 0:1 290:0.9:io 350:0.9 500:1.08:o 640:1:s
 
 @plus-minus-sign Plus or Minus | math tolerance range
-: The plus sets down on the minus.
+: The plus is lifted and set down, and the minus takes the weight.
 v line+accent M12 3.5 V14.5
 h line+accent M6.5 9 H17.5
 m line M6.5 20 H17.5
-> v,h y 0:0 170:-1:s 320:1.2:i 480:0:o
-> m sx@12,20 0:1 310:1 400:1.1:o 560:1:s
+> v,h y 0:0 180:-1.4:io 330:1.4:i 420:-0.4:o 530:0:s
+> v,h rot@12,9 0:0 180:-12:io 330:0:i 430:5:o 560:0:s
+> m by@12,20 0:0 320:0 390:-1.8:o 520:0.9:s 640:0:s
+> m y 0:0 320:0 390:0.9:o 520:-0.3:s 640:0:s
 
 @percent Percent | rate share math discount
-: The two rings change ends of the slash.
+: The rings swing round the slash and change ends.
 s line M18.5 5.5 L5.5 18.5
 a body+accent O 7.25 7.25 2.75
 b body+accent O 16.75 16.75 2.75
-> a,b rot!@12,12 0:0 500:180:io
+> a,b rot!@12,12 0:0 130:-16:io 560:190:io 680:177:s 780:180:s
+> s rot@12,12 0:0 130:5:io 380:-9:s 580:4:s 760:0:s
+> a,b s@12,12 0:1 340:0.82:s 560:1.04:s 700:1:s
 
 @less-than Less Than | math compare smaller chevron
-: The jaws close a little on the smaller side.
+: The jaws snap shut on the smaller side, twice.
 a line+accent M18.5 5.5 L5.5 12
 b line+accent M5.5 12 L18.5 18.5
-> a rot@5.5,12 0:0 180:10:io 460:0:b
-> b rot@5.5,12 0:0 180:-10:io 460:0:b
+> a rot@5.5,12 0:0 100:-5:io 230:17:i 330:-4:o 430:14:i 560:-3:o 680:0:s
+> b rot@5.5,12 0:0 100:5:io 230:-17:i 330:4:o 430:-14:i 560:3:o 680:0:s
 
 @greater-than Greater Than | math compare larger chevron
-: The jaws open wider on the larger side.
+: The jaws gape on the larger side, and bite.
 a line+accent M5.5 5.5 L18.5 12
 b line+accent M18.5 12 L5.5 18.5
-> a rot@18.5,12 0:0 190:8:io 480:0:b
-> b rot@18.5,12 0:0 190:-8:io 480:0:b
+> a rot@18.5,12 0:0 130:12:io 260:-13:i 370:7:o 500:-3:s 620:0:s
+> b rot@18.5,12 0:0 130:-12:io 260:13:i 370:-7:o 500:3:s 620:0:s
 
 @pi Pi | math constant circle geometry
-: Drawn the way it is written.
+: Drawn the way it is written, stroke after stroke.
 t line M4 7.5 C4.8 6 5.8 5.5 7.5 5.5 H20
 a line+accent M9 5.5 C9 11 8.4 15.4 6 19
 b line+accent M15.75 5.5 V15 C15.75 17.6 17.2 18.8 19.5 18
-> t trim 0:0 240:1:p
-> a trim 0:0 180:0 400:1:p
-> b trim 0:0 320:0 560:1:p
+* t,a,b draw:130 130 260
+> t,a,b s@12,12 0:1 560:1 680:1.07:o 820:1:s
 
 @sigma Sum | sigma math total formula
 : The total is run down and back.
 s line+accent M18 7.5 V4.5~0.6 H6~0.4 L13 12~0.6 L6 19.5~0.4 H18~0.6 V16.5
-> s trim 0:0 260:0.5:io 340:0.5 620:1:io
+* s draw 180 520
+> s sx@6,12 0:1 640:1 740:1.1:o 880:1:s
 
 @circle-shape Circle | shape round ellipse geometry
-: The compass comes full circle.
+: It drops, squashes like a ball and bounces true.
 o body+accent O 12 12 9.25
-> o trim 0:0 560:1:io
+* o hop 1.7 @b
 
 @square-shape Square | shape rectangle box geometry
-: Four sides, drawn in one go.
+: It tips onto its corner and drops flat.
 s body+accent R 3.5 3.5 17 17 3
-> s trim 0:0 580:1:io
+> s rot@20.5,20.5 0:0 110:-3:io 320:9:r 500:0:f 590:3:r 680:0:f
+* s thud .1 @b +490
 
 @triangle-shape Triangle | shape geometry delta
-: Three strokes meet at the top.
+: It hops and lands on its base.
 t body+accent M12 3.5~1.6 L21.25 19.75~1.6 H2.75~1.6 Z
-> t trim 0:0 600:1:io
+* t hop 2.2 @b
+> t rot@12,14 0:0 120:0 300:-9:s 490:3:s 620:0:s
 
 @pentagon-shape Pentagon | shape five geometry
-: Five sides, one after another.
+: It rolls one side along.
 p body+accent N 12 12.6 9.5 5 0 1.4
-> p trim 0:0 610:1:io
+* p spin 72 @12,12.6
+* p pop .07 @12,12.6 +120
 
 @hexagon-shape Hexagon | shape six honeycomb geometry
-: It locks round by one side.
+: It locks round by one side, like a nut.
 h body+accent N 12 12 9.5 6 0 1.6
-> h rot!@12,12 0:0 110:-8:s 420:60:b
+* h spin 60 @12,12
+* h pop -.1 @12,12
 
 @octagon-shape Octagon | shape eight stop geometry
-: It locks round by one side.
+: It locks round by one side with a hard stop.
 o body+accent N 12 12 10 8 22.5 1.4
-> o rot!@12,12 0:0 110:-6:s 400:45:b
+* o spin 45 @12,12
+* o thud .07 @c +560
 
 @diamond-shape Rhombus | shape diamond decision geometry
-: The square is stood on its corner.
+: The square is spun onto its point.
 d body+accent N 12 12 10 4 0 1.6
-> d rot!@12,12 0:0 120:-45:i 200:-45 520:90:b
+* d spin 90 @12,12
+> d s@12,12 0:1 130:1.02:io 400:0.8:s 640:0.96:s 800:1:s
 
 @shield Shield | security protection safe defense
-: The shield is raised to meet a blow.
+: The shield takes a blow and rings with it.
 b body M12 2.75~1.2 L19.75 5.6~1.6 V11.5 C19.75 16.2 16.6 19.6 12 21.4 C7.4 19.6 4.25 16.2 4.25 11.5 V5.6~1.6 Z
 m detail+accent M12 3.5 V20.5
-> b,m x 0:0 140:-0.9:o 260:0.7:i 420:0:s
-> m sy@12,12 0:1 260:0.8:i 480:1:b
+> b,m x 0:0 120:-1:io 230:1:i 330:-0.7:o 440:0.4:s 560:0:s
+> b,m ky@l 0:0 220:0 290:-5:o 410:4:s 540:-2:s 680:0:s
+* b,m thud -.06 @c +220
 
 @asterisk Asterisk | wildcard required star footnote
-: The arms turn on by one.
+: It winds up and flicks round by two arms.
 a line+accent M12 4 V20
 b line+accent M5.07 8 L18.93 16
 c line+accent M18.93 8 L5.07 16
-> a,b,c rot!@12,12 0:0 100:-8:s 380:60:b
+* a,b,c spin 120 @12,12
+* a,b,c pop .1 @12,12 +340
 
 @circle-minus Remove | minus circle delete subtract
-: The bar draws in from both ends.
+: The bar is pinched in and snaps out against the ring.
 o body O 12 12 9.25
 m detail+accent M7.75 12 H16.25
-> m sx@12,12 0:1 160:0.2:i 440:1:b
+> m sx@12,12 0:1 90:1.08:io 250:0.3:io 310:0.3 470:1.22:o 590:0.94:s 700:1:s
+> o sx@12,12 0:1 430:1 500:1.06:o 620:0.98:s 740:1:s
+> o sy@12,12 0:1 250:0.97:io 430:1 500:0.96:o 620:1.02:s 740:1:s
 
 @circle-alert Notice | alert circle warning important error
-: The mark knocks against the ring.
+: The mark drops hard and the ring takes it.
 o body O 12 12 9.25
 m detail+accent M12 7.25 V12.75
 d pip+accent O 12 16.4 1.15
-> m,d y 0:0 140:-0.9:o 260:0.5:i 400:0:s
-> o s@12,12 0:1 250:1 330:1.04:o 520:1:s
+* m hop 1.8 @b
+* d hop 1 @b +110
+* o,m,d thud .05 @12,21.25 +480
 
 @radio-button Radio Button | select option choose form
 : The dot grows from the centre when it is chosen.
@@ -336,18 +374,22 @@ d pip+accent O 12 16.4 1.15
 o body O 12 12 9.25
 d glyph+accent O 12 12 4.5
 > d s@12,12 0|1 0-300:b
+> o s@12,12 0:1 100:0.94:io 260:1.05:o 390:0.99:s 480:1:s
 
 @more-vertical More (Vertical) | kebab menu options overflow dots
-: The dots drop in turn.
+: The dots dodge aside in turn.
 a dot+accent O 12 5 1.6
 b dot+accent O 12 12 1.6
 c dot+accent O 12 19 1.6
-> a x 0:0 120:2:o 280:0:i
-> b x 0:0 90:0 210:2:o 370:0:i
-> c x 0:0 180:0 300:2:o 460:0:i
+> a x 0:0 80:-0.6:io 240:2.4:io 390:-0.6:io 500:0:s
+> b x 0:0 90:0 170:-0.6:io 330:2.4:io 480:-0.6:io 590:0:s
+> c x 0:0 180:0 260:-0.6:io 420:2.4:io 570:-0.6:io 680:0:s
+> a sx@l 0:1 160:1.3:s 260:0.85:s 380:1.15:s 500:1:s
+> b sx@l 0:1 90:1 250:1.3:s 350:0.85:s 470:1.15:s 590:1:s
+> c sx@l 0:1 180:1 340:1.3:s 440:0.85:s 560:1.15:s 680:1:s
 
 @grid-dots Apps | launcher grid menu nine dots
-: The nine dots spread and settle.
+: A push from the middle ripples out to the corners.
 a dot+accent O 5.5 5.5 1.6
 b dot O 12 5.5 1.6
 c dot+accent O 18.5 5.5 1.6
@@ -357,21 +399,23 @@ f dot O 18.5 12 1.6
 g dot+accent O 5.5 18.5 1.6
 h dot O 12 18.5 1.6
 i dot+accent O 18.5 18.5 1.6
-> a,b,c,d,f,g,h,i s@12,12 0:1 150:0.72:s 360:1.06:o 540:1:s
-> e s@12,12 0:1 150:1.3:s 360:0.9:o 540:1:s
+* e,b,d,f,h,a,c,g,i pop:28 .2 @c
+> a,b,c,d,f,g,h,i s@12,12 0:1 120:0.86:io 330:1.08:o 480:0.98:s 600:1:s
 
 @thumbs-down Dislike | thumb down disapprove bad downvote
-: The thumb goes down from the wrist.
+: The thumb winds up and comes down hard, twice.
 t body+accent M7.25 13.5 L10.9 20.6 C12.7 20.8 14 19.5 13.8 17.7 L13.4 14.75 H18.4 C20.2 14.75 21.4 13.2 21 11.5 L19.6 5.6 C19.3 4.2 18.2 3.25 16.8 3.25 H7.25 Z
 c line M3.25 3.25 V13.5
-> t rot@5,4 0:0 180:-9:s 360:11:o 620:0:s
+> t,c rot@5,4 0:0 160:-11:io 300:13:i 400:4:o 510:13:i 640:-3:s 760:0:s
+> t bx@5,4 0:0 160:1:s 300:-1:s 400:0.5:s 510:-0.8:s 650:0:s
 
 @heart-broken Broken Heart | heartbreak sad unlove breakup
-: The two halves come apart and hang there.
+: One last beat, and the halves fall apart and swing back.
 l body+accent M12 20.25 C6 16.1 2.75 12.9 2.75 9 C2.75 6.1 4.9 4 7.5 4 C8.8 4 10 4.5 10.9 5.4 L9.4 9.6~0.3 L13 12.4~0.3 L11 15.6~0.3 Z
 r body M13.6 4.9 C14.4 4.3 15.4 4 16.5 4 C19.1 4 21.25 6.1 21.25 9 C21.25 12.6 18.6 15.5 13.9 18.9 L16.4 12~0.3 L12.6 9.4~0.3 Z
-> l rot@12,20.25 0:0 220:-7:o 460:-7 760:0:io
-> r rot@13.9,18.9 0:0 220:6:o 460:6 760:0:io
+> l,r s@12,12 0:1 90:0.93:io 210:1.09:o 300:1:s
+> l rot@12,20.25 0:0 210:0 420:-11:o 520:-8:s 600:-8 800:2:i 900:-1:s 980:0:s
+> r rot@12,20.25 0:0 210:0 420:11:o 520:8:s 600:8 800:-2:i 900:1:s 980:0:s
 
 @spinner Spinner | loading progress busy wait activity
 : The bright end runs round the dial.
@@ -383,7 +427,7 @@ e line M12.00 21.00 L12.00 18.40
 f line M5.64 18.36 L7.12 16.88
 g line M3.00 12.00 L4.60 12.00
 h line M5.64 5.64 L6.41 6.41
-> a,b,c,d,e,f,g,h rot!@12,12 0:0 1:45:h 120:45 121:90:h 240:90 241:135:h 360:135 361:180:h 480:180 481:225:h 600:225 601:270:h 720:270 721:315:h 840:315 841:360:h 940:360
+> a,b,c,d,e,f,g,h rot!@12,12 0:0 100:0 101:45:h 200:45 201:90:h 300:90 301:135:h 400:135 401:180:h 500:180 501:225:h 600:225 601:270:h 700:270 701:315:h 800:315 801:360:h 900:360
 
 @crosshair Crosshair | target aim focus locate center
 : The sight closes on its target.
@@ -396,48 +440,58 @@ d line+accent M21.75 12 H16
 > b y 0:0 220:-1.6:io 380:-1.6 620:0:b
 > c x 0:0 220:1.6:io 380:1.6 620:0:b
 > d x 0:0 220:-1.6:io 380:-1.6 620:0:b
+> o,a,b,c,d rot@12,12 0:0 160:-18:io 420:9:s 600:-3:s 740:0:s
 
 @target-dot Locate Me | gps current location position find
-: The dot settles and the ring confirms it.
+: The dot slams into the center and the ring takes the shock.
 o line O 12 12 6
 p dot+accent O 12 12 2.6
 t line M12 2.25 V6 M12 18 V21.75 M2.25 12 H6 M18 12 H21.75
-> p s@12,12 0:1 160:0.5:s 380:1.2:o 560:1:s
-> o s@12,12 0:1 300:1 420:1.08:o 620:1:s
+> p s@12,12 0:1 130:1.5:io 260:0.7:i 390:1.18:o 520:0.95:s 640:1:s
+> o s@12,12 0:1 250:1 340:1.12:o 480:0.96:s 620:1:s
+> t s@12,12 0:1 130:1.04:io 280:0.96:i 400:1.05:o 560:1:s
 
 @siren Emergency | siren alarm alert police urgent
-: The beacon flashes both ways.
+: The dome turns inside while the light sweeps both ways.
 b body+accent M6 17 V12 C6 8.7 8.7 6 12 6 C15.3 6 18 8.7 18 12 V17 Z
 s line M4 20.75 H20
 g detail M9.5 13 C9.5 11.2 10.4 10 12 9.6
 l line+accent M3.75 6.5 L2.5 5.25 M20.25 6.5 L21.5 5.25 M12 3.25 V2
-> l o 0:1 90:0:h 200:1:h 310:0:h 420:1:h 530:0:h 640:1:h 760:1
-> b fill 0:0 90:0.35:l 200:0:l 310:0.35:l 420:0:l 640:0
+> l s@12,16 0:1 110:0.88:io 250:1.1:o 370:0.92:io 510:1.1:o 630:0.92:io 780:1:s
+> l o 0:1 110:0.15:l 230:1:l 370:0.15:l 490:1:l 630:0.15:l 760:1:l
+> l rot@12,16 0:0 250:-7:s 510:7:s 780:0:s
+> b fill 0:0 110:0:l 230:0.4:l 370:0:l 490:0.4:l 630:0:l 780:0
+> g x 0:0 250:1.6:s 510:0:s 780:0
+* b,g thud .05 @b:b
 
 @bell-dot Unread | notification bell badge new alert
-: The badge pops while the bell rings.
+: The bell rings and shakes the badge loose from its corner.
 b body M4.5 16.75 C5.6 15.4 6 13.8 6 11.6 V9.75 A6 0 1 18 9.75 V11.6 C18 13.8 18.4 15.4 19.5 16.75 Z
 c line M9.75 19.75 C10.2 20.7 11 21.25 12 21.25 C13 21.25 13.8 20.7 14.25 19.75
 d body+halo+accent O 17.5 5.75 3
-> b,c rot@12,3.5 0:0 140:9:s 330:-7:s 520:4:s 700:0:s
-> d s@17.5,5.75 0:1 140:0.5:s 380:1.2:o 580:1:s
+* b,c swing 12 5 @12,3.5
+> b bx@12,3.5 0:0 90:-1.4:s 250:1.1:s 450:-0.7:s 700:0:s
+> c x 0:0 220:0.9:s 420:-0.7:s 620:0.4:s 820:0:s
+* d pop .3 @c +130
 
 @badge-new New | badge label star burst fresh
-: The seal turns and the word is stamped.
+: The seal ratchets round and the letter is stamped in.
 s body S 12 12 9.8 7.9 12 0.8
 n detail+accent M8.75 14.75 V9.25 L15.25 14.75~0.4 V9.25
-> s rot!@12,12 0:0 480:30:o
-> n trim 0:0 180:0 520:1:p
+> s rot!@12,12 0:0 120:-9:io 520:66:io 640:58:s 740:60:s
+> n s@12,12 0:1 120:1.05:io 300:1.35:o 440:0.86:i 560:1.06:s 680:1:s
+* s thud .06 @c +430
 
 @skull Danger | skull death poison toxic pirate
-: The jaw chatters.
+: The jaw chatters and the whole skull rattles.
 h body M12 2.75 C17 2.75 20.5 6.2 20.5 10.75 C20.5 13.6 19.2 15.6 17 16.75 V19.5 C17 20.6 16.2 21.25 15.25 21.25 H8.75 C7.8 21.25 7 20.6 7 19.5 V16.75 C4.8 15.6 3.5 13.6 3.5 10.75 C3.5 6.2 7 2.75 12 2.75 Z
 a pip O 8.5 11 1.75
 b pip O 15.5 11 1.75
 t detail+accent M10.25 21 V18 M13.75 21 V18
 n detail M11.5 14.5 H12.5
-> t y 0:0 70:0.9:s 140:0:s 210:0.9:s 280:0:s 350:0.7:s 440:0:s
-> h,a,b,n rot@12,20 0:0 220:-2.5:s 440:2:s 640:0:s
+> t y 0:0 90:1.1:s 180:-0.1:i 270:1.1:s 360:-0.1:i 450:0.8:s 540:0:s
+> h,a,b,n,t rot@12,20 0:0 110:-4:s 260:4:s 420:-3:s 570:2:s 720:0:s
+> h,a,b,n,t y 0:0 90:-0.7:s 180:0.2:i 270:-0.7:s 360:0.2:i 450:-0.4:s 560:0:s
 
 @bomb Bomb | explosive danger boom
 : The fuse burns down.
@@ -450,3 +504,5 @@ g detail M6 14 C6.2 12.2 7.4 10.8 9.2 10.4
 > s x 0:0 420:-3.4:l 760:0:o
 > s y 0:0 420:2:l 760:0:o
 > s s@19.75,4.75 0:1 100:1.3:s 200:0.8:s 300:1.3:s 420:0.8:s 760:1:s
+> b,g,n rot@10,21 0:0 90:-3:s 180:3:s 270:-3:s 360:4:s 450:-4:s 540:3:s 660:0:s
+* b,g pop .07 @10,21 +340

@@ -121,7 +121,7 @@ export class OmniIconController {
     this.state = i;
     this.host.dispatchEvent?.(new CustomEvent("omni-state", { detail: this.icon.states[i], bubbles: true }));
     if (reduced()) return this.draw(E.restPose(this.icon, i));
-    this.run(this.icon.dur, (t) => this.draw(E.transitionPose(lib, this.icon, from, i, t, back)), done);
+    this.run(this.icon.dur, (t) => this.draw(E.transitionPose(lib, this.icon, from, i, t, back, this.cfg.intensity)), done);
   }
 
   /** The pointer left: finish quickly rather than cutting the gesture off. */

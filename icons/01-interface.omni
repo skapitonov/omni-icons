@@ -8,6 +8,8 @@ mid line M3.75 12 H20.25
 bot line+accent M3.75 17.75 H20.25 || M6 18 L18 6
 > top,bot d 0-340:io
 > mid sx@12,12 1|0 0-180:o
+> top,bot,mid s@12,12 0:1 140:0.86:io 330:1.09:o 460:0.98:s 560:1:s
+> top,bot,mid rot@12,12 0:0 140:-5:io 330:6:o 460:-2:s 560:0:s
 
 @search-close Search / Clear | find magnify lookup cancel
 : The handle grows through the lens and a second stroke crosses it.
@@ -18,18 +20,23 @@ x line+accent M18 6 L6 18
 > lens trim 1|0 0-260:io
 > handle d 80-340:io
 > x trim 0|1 200-420:o
+> lens,handle,x s@12,12 0:1 160:0.92:io 420:1.08:o 540:0.98:s 640:1:s
 
 @home Home | house start main
-: The door opens to let you in.
+: The door swings open to let you in, and shuts behind you.
 house body M3.25 11~1 L12 3.25~1.4 L20.75 11~1 V20.5~3 H3.25~3 Z
 door detail+accent M9.25 20.5 V14.5~1.6 H14.75~1.6 V20.5
-> door sx@9.25,17 0:1 260:0.3:io 460:0.3 740:1:io
+> door sx@l 0:1 90:1.05:io 320:0.34:io 450:0.4:s 640:1:i 720:0.86:r 800:1:f
+> door ky@l 0:0 320:9:io 450:8:s 640:0:i 720:2:r 800:0:f
+* house thud .06 @b +630
+* door thud .06 @b:house +630
 
 @settings Settings | gear preferences options cog
-: The gear clicks forward one tooth.
+: The gear clicks forward two teeth, and the hub takes the load.
 gear body+accent J 12 12 9.6 7.3 8 0.9
 hub detail O 12 12 2.9
-> gear rot!@12,12 0:0 100:-7:s 300:45:b
+> gear rot!@12,12 0:0 100:-9:io 290:51:o 370:45:s 440:45 520:39:io 710:96:o 790:90:s 860:90
+> hub s@12,12 0:1 100:1.06:s 290:0.84:o 430:1.03:s 520:1.06:s 710:0.84:o 860:1:s
 
 @sliders Sliders | adjust controls preferences filter
 : Each control finds its level.
@@ -44,13 +51,14 @@ k3 body+halo+accent O 13.5 17.5 2
 > k3 x 0:0 160:0 440:-4.5:io 800:0:io
 
 @filter Filter | funnel refine narrow
-: Each line lets less through than the one above.
+: A ripple falls through, and each line lets less past.
 l1 line M3.5 6.5 H20.5
 l2 line+accent M7 12 H17
 l3 line+accent M10 17.5 H14
-> l1 sx@12,6.5 0:1 160:0.85:s 380:1:s
-> l2 sx@12,12 0:1 60:1 240:1.45:s 480:1:o
-> l3 sx@12,17.5 0:1 140:1 340:2.4:s 640:1:o
+* l1,l2,l3 bob:80 -1.5 4
+> l1 sx@12,6.5 0:1 160:0.82:s 380:1.04:s 540:1:s
+> l2 sx@12,12 0:1 80:1 250:1.4:s 460:0.92:s 620:1:s
+> l3 sx@12,17.5 0:1 160:1 340:2.3:s 560:0.8:s 720:1:s
 
 @bell Bell | notification alert reminder ring
 : The dome swings from its crown and the clapper arrives a beat late.
@@ -58,6 +66,7 @@ dome body M4.5 16.75 C5.6 15.4 6 13.8 6 11.6 V9.75 A6 0 1 18 9.75 V11.6 C18 13.8
 clapper line+accent M9.75 19.75 C10.2 20.7 11 21.25 12 21.25 C13 21.25 13.8 20.7 14.25 19.75
 > dome rot@12,3.5 0:0 140:13:s 340:-10:s 540:6:s 740:-3:s 900:0:s
 > clapper rot@12,3.5 0:0 60:0 220:17:s 430:-13:s 640:8:s 840:-4:s 1000:0:s
+> dome bx@12,3.5 0:0 90:-1.6:s 250:1.3:s 450:-0.9:s 650:0.5:s 900:0:s
 
 @notifications Notifications On / Off | bell mute silence alerts
 : A stroke is drawn through the bell and it falls silent.
@@ -67,13 +76,16 @@ clapper line M9.75 19.75 C10.2 20.7 11 21.25 12 21.25 C13 21.25 13.8 20.7 14.25 
 slash line+halo+accent M3.5 3.5 L20.5 20.5
 > slash trim 0|1 0-340:p
 > clapper sx@12,20.5 1|0.6 120-340:io
+> dome,clapper rot@12,3.5 0:0 130:5:io 290:-9:o 430:6:s 570:-3:s 700:0:s
+> dome,clapper,slash x 0:0 300:0 360:0.5:o 460:-0.2:s 560:0:s
 
 @edit Edit | compose write modify pencil
-: The pencil signs across the page.
+: The pencil signs across the page, leaning into each stroke.
 page line M11 3.75 H6~3 H3.25~3 V20.75~3 H20.25~3 V13
 pencil body+accent M17.6 3.6~1.4 L20.9 6.9~1.4 L12.6 15.2~0.6 L8.8 15.7~0.8 L9.3 11.9~0.6 Z
-> pencil x 0:0 140:-0.8:s 300:1.4:p 440:0:s 600:1.2:p 780:0:s
-> pencil y 0:0 140:0.8:s 300:0:s 440:0.8:s 600:-0.2:s 780:0:s
+> pencil x 0:0 120:-1.2:io 280:1.6:p 420:-0.4:io 580:1.4:p 760:0:io
+> pencil y 0:0 120:0.6:io 280:-0.4:s 420:1:io 580:-0.2:s 760:0:io
+> pencil rot@bl 0:0 120:-7:io 280:9:s 420:-5:s 580:8:s 760:-2:io 860:0:s
 
 @view-mode Grid / List View | layout switch gallery rows
 : The right-hand cells stretch into rows.
@@ -84,6 +96,7 @@ c body R 3.25 13.5 7.25 7.25 2 || R 3.25 14.5 5.5 5.5 1.6
 d body+accent R 13.5 13.5 7.25 7.25 2 || R 11.75 16.5 9 1.5 0.7
 > a,b d 0-320:io
 > c,d d 60-380:io
+> a,b,c,d s@12,12 0:1 130:0.93:io 340:1.04:o 480:0.99:s 580:1:s
 
 @sidebar Sidebar Open / Closed | panel layout navigation toggle
 : The divider slides to the edge and the panel folds away.
@@ -94,6 +107,8 @@ l1 detail+accent M5.25 8 H6.75
 l2 detail+accent M5.25 11.25 H6.75
 > div d 0-320:io
 > l1,l2 o 1|0 0-140:l
+> frame,div,l1,l2 sx@12,12 0:1 200:1 330:1.04:o 460:0.985:s 580:1:s
+> div bx@9,12 0:0 140:1.2:s 320:-1:s 450:0.5:s 580:0:s
 
 @theme Light / Dark | sun moon mode night day appearance
 : The rays draw in and the disc is eclipsed to a crescent.
@@ -110,6 +125,7 @@ r8 line+accent M6.7 6.7 L5.1 5.1
 > disc d 80-440:io
 > disc rot@12,12 -30|0 80-440:io
 > r1,r2,r3,r4,r5,r6,r7,r8 trim 1|0 0-200:i
+> disc,r1,r2,r3,r4,r5,r6,r7,r8 s@12,12 0:1 190:0.84:io 450:1.1:o 590:0.97:s 700:1:s
 
 @wifi-status Wi-Fi On / Off | wireless network internet connection
 : The signal climbs from its source; losing it cuts across.
@@ -122,34 +138,43 @@ slash line+halo+accent M4 3.5 L20 20.5
 > slash trim 0|1 0-340:p
 > a3 o 1|0.35 180-340:l
 > a2 o 1|0.35 120-300:l
+> dot,a1,a2,a3 rot@12,18.8 0:0 130:-4:io 280:6:o 420:-3:s 560:0:s
 
 @battery Battery | power charge level energy
-: The cells fill from empty to full.
+: The cells drain, then charge up one by one with a kick.
 case body R 2.25 7 17 10 3
 cap line M21.75 10.75 V13.25
 c1 detail+accent M6 10.5 V13.5
 c2 detail+accent M9.25 10.5 V13.5
 c3 detail+accent M12.5 10.5 V13.5
 c4 detail+accent M15.5 10.5 V13.5
-> c1 o 0:1 100:0.12:l 240:0.12 260:1:h
-> c2 o 0:1 100:0.12:l 380:0.12 400:1:h
-> c3 o 0:1 100:0.12:l 520:0.12 540:1:h
-> c4 o 0:1 100:0.12:l 660:0.12 680:1:h 820:1
+> c1 o 0:1 180:1 260:0.12:l 300:0.12 340:1:l
+> c1 s@c 0:1 300:0.7:i 390:1.22:o 500:1:s
+> c2 o 0:1 140:1 220:0.12:l 430:0.12 470:1:l
+> c2 s@c 0:1 430:0.7:i 520:1.22:o 630:1:s
+> c3 o 0:1 100:1 180:0.12:l 560:0.12 600:1:l
+> c3 s@c 0:1 560:0.7:i 650:1.22:o 760:1:s
+> c4 o 0:1 60:1 140:0.12:l 690:0.12 730:1:l
+> c4 s@c 0:1 690:0.7:i 780:1.22:o 890:1:s
+> case,cap x 0:0 720:0 790:0.7:o 900:-0.2:s 1000:0:s
 
 @battery-charging Battery Charging | power plug energy bolt
-: The bolt strikes and the case takes the charge.
+: The bolt strikes, the case jolts, and the charge pulses through it.
 l line M8.5 7 H5~3 H2.25~3 V17~3 H7
 r line M13.5 17 H16.5~3 H19.25~3 V7~3 H15
 cap line M21.75 10.75 V13.25
 bolt line+accent M11.75 6.5 L8.25 12.25~0.6 H13.25~0.6 L9.75 17.5
-> bolt trim 0:0 260:1:i
-> bolt o 0:1 260:1 320:0.3:l 400:1:l 460:0.4:l 560:1:l
-> cap x 0:0 260:0 340:0.7:o 520:0:s
+> bolt y 0:0 150:-1.2:io 270:0.9:i 380:-0.3:s 480:0:s
+> bolt s@10.7,12 0:1 150:0.85:io 290:1.2:i 420:0.95:s 540:1.1:s 680:1:s
+> bolt o 0:1 290:1 350:0.4:l 420:1:l 500:0.5:l 580:1:l
+> l x 0:0 270:0 340:-0.6:o 470:0.2:s 580:0:s
+> r,cap x 0:0 270:0 340:0.6:o 470:-0.2:s 580:0:s
 
 @bluetooth Bluetooth | wireless pair connect
-: The rune is written in one stroke.
+: The rune is written in one stroke and sends out a beat.
 rune line+accent M6.5 7.25 L17.25 16.5~0.6 L12 21~0.6 V3~0.6 L17.25 7.5~0.6 L6.5 16.75
-> rune trim 0:0 620:1:p
+* rune draw 170 480
+* rune pop .1 @12,12 +560
 
 @loading-done Loading / Done | spinner progress wait complete
 : The open ring turns and closes, then the tick is written inside.
@@ -159,6 +184,8 @@ tick line+accent M7.75 12.4 L10.75 15.4~0.6 L16.25 9
 > ring trim 0.3|1 0-420:io
 > ring rot@12,12 0|360 0-420:io
 > tick trim 0|1 380-620:p
+* tick pop .16 @12,12 +380
+> ring s@12,12 0:1 330:0.94:io 520:1.07:o 660:0.98:s 780:1:s
 
 @toggle Toggle Off / On | switch setting enable
 : The knob crosses and the track fills behind it.
@@ -173,6 +200,9 @@ knobf body+accent O 8.25 12 2.9
 > knob fill 0|0 0-300
 > knob o 1|0 280-320:l
 > knobf fill 1|1 0-320
+> knob,knobf sx@c 0:1 130:1.28:io 290:0.84:o 410:1.06:s 520:1:s
+> knob,knobf sy@c 0:1 130:0.88:io 290:1.1:o 410:0.97:s 520:1:s
+> track,knob,knobf x 0:0 220:0 320:0.6:o 440:-0.2:s 540:0:s
 
 @checkbox-toggle Checkbox | select todo form tick
 : The box is ticked by hand.
@@ -180,6 +210,8 @@ knobf body+accent O 8.25 12 2.9
 box body R 3.25 3.25 17.5 17.5 4
 tick detail+accent M7.75 12.4 L10.75 15.4~0.6 L16.25 9
 > tick trim 0|1 0-300:p
+> box,tick s@12,12 0:1 100:0.9:io 260:1.08:o 400:0.98:s 500:1:s
+> tick rot@9.8,15.4 0:0 180:0 310:-8:o 430:4:s 540:0:s
 
 @connection Linked / Unlinked | chain url attach break
 : The two links slip apart and the tension shows.
@@ -193,26 +225,32 @@ s4 line M21 16.5 H19
 > a trim0 0|0.3 0-260:io
 > b trim0 0|0.3 0-260:io
 > s1,s2,s3,s4 trim 0|1 160-340:o
+> a x 0:0 110:-0.4:io 270:1:o 410:-0.3:s 520:0:s
+> a y 0:0 110:0.4:io 270:-1:o 410:0.3:s 520:0:s
+> b x 0:0 110:0.4:io 270:-1:o 410:0.3:s 520:0:s
+> b y 0:0 110:-0.4:io 270:1:o 410:-0.3:s 520:0:s
 
 @keyboard Keyboard | type input keys
-: Three keys and the space bar, in typing order.
+: Keys are tapped in typing order, and the board gives under each.
 frame body R 2.25 5.5 19.5 13 3
 k1 pip+accent O 6.5 9.75 0.95
 k2 pip+accent O 10.2 9.75 0.95
 k3 pip+accent O 13.8 9.75 0.95
 k4 pip+accent O 17.5 9.75 0.95
 sp detail+accent M8 14.5 H16
-> k2 y 0:0 70:1:o 180:0:s
-> k4 y 0:0 130:0 200:1:o 310:0:s
-> k1 y 0:0 260:0 330:1:o 440:0:s
-> sp y 0:0 420:0 500:1:o 640:0:s
+* k2,k4,k1,k3 press:95 1.3
+* sp press 1.1 +380
+> frame,k1,k2,k3,k4,sp y 0:0 90:0.3:o 180:0.1:s 280:0.3:o 370:0.1:s 470:0.5:o 620:-0.1:s 740:0:s
 
 @mouse Mouse | scroll wheel pointer click
-: The wheel rolls down and the next notch comes round.
+: The wheel is flicked, and the mouse gives under the finger.
 m body R 6 2.75 12 18.5 6
 wheel detail+accent M12 7 V10
-> wheel y 0:0 220:2.6:i 221:-1.6:h 480:0:o
-> wheel o 0:1 120:1 210:0:l 230:0 340:1:l
+> wheel y 0:0 110:-0.8:io 250:2.6:i 251:-1.8:h 430:0.5:o 540:0:s
+> wheel o 0:1 190:1 245:0:l 255:0 340:1:l
+> wheel sy@12,8.5 0:1 110:0.8:io 240:1.3:i 430:0.9:s 540:1:s
+* m,wheel press 0.7 +120
+* m,wheel thud .05 @b:m +120
 
 @bulb Idea Off / On | light lamp insight hint
 : The lamp lights and throws its rays.
@@ -226,80 +264,92 @@ r3 line+accent M3 10.5 H1.75
 r4 line+accent M21 10.5 H22.25
 > fil trim 0|1 0-240:p
 > r1,r2,r3,r4 trim 0|1 200-380:o
+> glass,base,fil s@12,17 0:1 130:0.93:io 290:1.09:o 430:0.98:s 540:1:s
+> r1,r2,r3,r4 s@12,11 0:1 200:0.8:io 380:1.12:o 520:0.97:s 620:1:s
 
 @dashboard Dashboard | overview widgets home panel
-: The tiles settle into their places.
+: The tiles are shuffled out of place and spring back into their slots.
 a body+accent R 3 3 7.75 10 2
 b body R 3 16 7.75 5 1.7
 c body R 13.75 3 7.25 5 1.7
 d body+accent R 13.75 11 7.25 10 2
-> a y 0:0 200:3:io 420:3 660:0:io
-> b y 0:0 200:-13:io 420:-13 660:0:io
-> a o 0:1 660:1
-> c y 0:0 200:13:io 420:13 660:0:io
-> d y 0:0 200:-8:io 420:-8 660:0:io
+> a sy@7,3 0:1 100:1.05:io 320:0.7:io 420:0.74:s 640:1.05:io 760:0.98:s 860:1:s
+> b sy@7,21 0:1 100:0.9:io 320:1.75:io 420:1.62:s 640:0.9:io 760:1.04:s 860:1:s
+> c sy@17.4,3 0:1 170:0.9:io 390:1.6:io 490:1.5:s 710:0.9:io 830:1.04:s 930:1:s
+> d sy@17.4,21 0:1 170:1.05:io 390:0.7:io 490:0.74:s 710:1.05:io 830:0.98:s 930:1:s
 
 @table Table | spreadsheet grid rows columns data
-: A row is picked out down the table.
+: A row is picked out and dropped back in place.
 f body R 2.75 3.75 18.5 16.5 3
 h detail M2.75 9.25 H21.25
 v detail M9.5 9.25 V20.25
 r detail+accent M2.75 14.75 H21.25
-> r y 0:0 240:-3.6:io 440:-3.6 760:0:io
+> r y 0:0 110:0.5:io 320:-3.6:io 400:-3.2:s 470:-3.2 660:0.6:i 740:-0.25:s 820:0:s
+> r by@2.75,14.75 0:0 210:0.25:s 330:-0.12:s 430:0:s 560:-0.25:s 680:0.12:s 820:0:s
+* f,h,v thud .035 @b:f +640
 
 @columns Columns | layout split board view
-: The dividers slide to share the space.
+: The dividers are pushed aside and spring back.
 f body R 2.75 4 18.5 16 3
 a detail+accent M9 4 V20
 b detail+accent M15 4 V20
-> a x 0:0 220:-2.4:io 420:-2.4 700:0:io
-> b x 0:0 220:2.4:io 420:2.4 700:0:io
+> a x 0:0 110:0.5:io 300:-2.7:io 400:-2.3:s 450:-2.3 640:0.7:io 760:-0.2:s 860:0:s
+> b x 0:0 110:-0.5:io 340:2.7:io 440:2.3:s 490:2.3 680:-0.7:io 800:0.2:s 900:0:s
+> a bx@9,12 0:0 200:1.6:s 320:-0.8:s 450:0:s 560:-1.6:s 680:0.8:s 800:0:s
+> b bx@15,12 0:0 230:-1.6:s 350:0.8:s 480:0:s 600:1.6:s 720:-0.8:s 850:0:s
 
 @tabs Tabs | browser window switch pages
-: The next tab comes to the front.
+: The tab hops over to the front, and the others make room.
 f body M2.75 8.5 H21.25 V20.25~3 H2.75~3 Z
 a body+accent M2.75 8.5 V3.75~2.4 H9.5~2.4 V8.5
 b line M12 5 H15.5
 c line M18.25 5 H20.5
-> a x 0:0 260:7:io 460:7 760:0:io
-> b x 0:0 260:-7.4:io 460:-7.4 760:0:io
+> a x 0:0 110:-0.4:io 330:7.3:io 420:7:s 500:7 720:-0.3:io 820:0:s
+> a sy@bl 0:1 110:0.88:io 220:1.12:s 330:0.9:s 440:1:s 520:0.9:s 620:1.1:s 730:0.94:s 830:1:s
+> b x 0:0 130:0:l 350:-7.7:io 440:-7.4:s 500:-7.4 720:0.3:io 820:0:s
+> c x 0:0 300:0:l 380:0.7:o 520:0:s
 
 @browser-window Window | app browser page interface
-: The page loads from the top.
+: The page loads from the top and the window takes a breath.
 f body R 2.75 3.75 18.5 16.5 3.25
 h detail M2.75 8.75 H21.25
 d1 pip O 6 6.3 0.8
 d2 pip O 8.6 6.3 0.8
 l1 detail+accent M6.5 12.5 H17.5
 l2 detail+accent M6.5 16.25 H13
-> l1 trim 0:0 120:0 380:1:o
-> l2 trim 0:0 260:0 500:1:o
-> d1 s@6,6.3 0:1 60:0.5:s 200:1:b
+* l1,l2 draw:120 120 280
+* d1,d2 pop:70 .45 @c
+* f,h,d1,d2,l1,l2 pop .025 @12,12 +120
 
 @drag-handle Drag Handle | reorder grip move sort
-: The dots close up under the grip and let go.
+: The grip tightens, lifts, and lets go.
 a dot+accent O 9 5.5 1.5
 b dot+accent O 15 5.5 1.5
 c dot+accent O 9 12 1.5
 d dot+accent O 15 12 1.5
 e dot+accent O 9 18.5 1.5
 f dot+accent O 15 18.5 1.5
-> a,b,c,d,e,f s@12,12 0:1 160:0.82:s 460:0.82 700:1:b
-> a,b,c,d,e,f y 0:0 160:0 310:-1.4:s 460:0:s 700:0
+> a,b,c,d,e,f s@12,12 0:1 160:0.78:io 460:0.8:s 640:1.07:io 760:0.98:s 860:1:s
+* a,b,c,d,e,f bob:18 1.6 4 +120
 
 @select-all Select All | marquee selection choose multiple
-: The marquee closes round and the tick confirms it.
+: The marquee snaps round and the tick confirms it.
 f line M3 6.5 V5.5~2.5 V3~2.5 H6.5 M10 3 H14 M17.5 3 H21~2.5 V6.5 M21 10 V14 M21 17.5 V21~2.5 H17.5 M14 21 H10 M6.5 21 H3~2.5 V17.5 M3 14 V10
 t line+accent M8 12.25 L10.75 15~0.6 L16 9.25
-> f s@12,12 0:1 160:1.08:s 380:0.97:io 560:1:s
-> t trim 0:0 220:0 500:1:p
+> f s@12,12 0:1 140:1.1:s 330:0.93:io 450:1.02:s 560:1:s
+> f rot@12,12 0:0 140:-3:s 330:2:io 480:0:s
+* t draw 150 330 +180
+* t pop .12 @12,12 +500
 
 @split-view Split View | side by side compare panes
-: The panes part and meet again.
+: The panes pull apart, clap together and rebound.
 a body+accent M10.5 4 H2.75~3 V20~3 H10.5 Z
 b body M13.5 4 H21.25~3 V20~3 H13.5 Z
-> a x 0:0 220:0.75:io 400:-0.5:o 580:0:s
-> b x 0:0 220:-0.75:io 400:0.5:o 580:0:s
+> a x 0:0 120:-0.5:io 270:1:i 350:-0.8:o 480:0.2:s 600:0:s
+> b x 0:0 120:0.5:io 270:-1:i 350:0.8:o 480:-0.2:s 600:0:s
+> a,b sy@12,12 0:1 120:0.98:io 270:1:i 330:1.05:o 450:0.98:s 580:1:s
+> a sx@r 0:1 120:1.05:io 270:1.02:i 330:0.84:o 450:1.05:s 580:1:s
+> b sx@l 0:1 120:1.05:io 270:1.02:i 330:0.84:o 450:1.05:s 580:1:s
 
 @expand-row Accordion Open / Closed | disclosure collapse details faq
 : The body drops down out of its header.
@@ -309,9 +359,10 @@ b body+accent M4 15.5 H20 V15.6 H4 Z || M4 12.5~2 H20~2 V21~2 H4~2 Z
 c detail+accent M15 11.25 L16.75 13~0.5 L18.5 11.25 || M15 7.4 L16.75 5.65~0.5 L18.5 7.4
 > h,b,c d 0-340:io
 > b o 0|1 60-200:l
+> h,b,c sy@12,8.5 0:1 120:0.95:io 330:1.05:o 460:0.98:s 560:1:s
 
 @brightness Brightness | display light screen level
-: The rays lengthen as it brightens.
+: The lamp swells and throws its rays out further, one round after the other.
 o body O 12 12 4
 a line+accent M12 5 V3.75
 b line+accent M12 19 V20.25
@@ -321,8 +372,9 @@ e line+accent M7.05 7.05 L6.2 6.2
 f line+accent M16.95 16.95 L17.8 17.8
 g line+accent M16.95 7.05 L17.8 6.2
 h line+accent M7.05 16.95 L6.2 17.8
-> a,b,c,d,e,f,g,h s@12,12 0:1 320:1.18:io 520:1.18 820:1:io
-> o s@12,12 0:1 320:1.12:io 520:1.12 820:1:io
+> o s@12,12 0:1 120:0.86:io 330:1.16:io 480:1.1:s 780:0.98:io 880:1:s
+* a,b,c,d,e,f,g,h pulse .22 .35 @12,12 +120
+> a,b,c,d,e,f,g,h rot!@12,12 0:0 120:-8:io 520:45:io 640:43:s 760:45:s
 
 @panel-right Right Panel Open / Closed | sidebar inspector layout toggle
 : The panel slides away to the right edge.
@@ -332,6 +384,8 @@ d detail+accent M14.75 4 V20 || M18 4 V20
 l detail+accent M17.25 8 H18.75 M17.25 11.25 H18.75
 > d d 0-320:io
 > l o 1|0 0-140:l
+> f,d,l sx@12,12 0:1 200:1 330:1.04:o 460:0.985:s 580:1:s
+> d bx@14.8,12 0:0 140:-1.2:s 320:1:s 450:-0.5:s 580:0:s
 
 @panel-bottom Bottom Panel Open / Closed | console drawer layout toggle
 : The panel drops away to the bottom edge.
@@ -339,65 +393,76 @@ l detail+accent M17.25 8 H18.75 M17.25 11.25 H18.75
 f body R 2.75 4 18.5 16 3.5
 d detail+accent M2.75 13.5 H21.25 || M2.75 16.75 H21.25
 > d d 0-320:io
+> f,d sy@12,4 0:1 200:1 330:1.04:o 460:0.985:s 580:1:s
+> d by@12,13.5 0:0 140:-1:s 320:0.9:s 450:-0.4:s 580:0:s
 
 @panel-top Top Bar | header navigation layout toolbar
-: The bar rolls down from the top edge.
+: The bar rolls up and is pulled down again.
 f body R 2.75 4 18.5 16 3.5
 d detail+accent M2.75 9 H21.25
 p pip+accent O 6.25 6.6 0.8
-> d y 0:0 160:-2.2:i 460:0:b
-> p o 0:1 120:0:l 340:0 460:1:l
+> d y 0:0 90:0.5:io 250:-3:io 330:-3 520:0.6:i 610:-0.3:s 700:0:s
+> d by@2.75,9 0:0 170:-0.25:s 280:0.1:s 330:0 450:0.25:s 560:-0.14:s 700:0:s
+> p y 0:0 250:-1.2:io 330:-1.2 540:0.4:i 680:0:s
+> p o 0:1 160:1 250:0.1:l 380:0.1 480:1:l
 
 @rows Rows | layout stack list view
-: The rows even themselves out.
+: The rows are squeezed together and spring apart.
 f body R 2.75 4 18.5 16 3
 a detail+accent M2.75 9.33 H21.25
 b detail+accent M2.75 14.67 H21.25
-> a y 0:0 220:-1.8:io 420:-1.8 700:0:io
-> b y 0:0 220:1.8:io 420:1.8 700:0:io
+> a y 0:0 110:-0.4:io 300:1.7:io 390:1.5:s 440:1.5 620:-0.8:io 740:0.25:s 850:0:s
+> b y 0:0 110:0.4:io 300:-1.7:io 390:-1.5:s 440:-1.5 620:0.8:io 740:-0.25:s 850:0:s
+> a by@12,9.25 0:0 200:-0.7:s 310:0.5:s 440:0:s 530:0.9:s 650:-0.5:s 780:0:s
+> b by@12,14.75 0:0 200:0.7:s 310:-0.5:s 440:0:s 530:-0.9:s 650:0.5:s 780:0:s
 
 @layout-masonry Masonry | grid layout gallery pinterest wall
-: The tiles trade heights.
+: The tiles trade heights and settle with a wobble.
 a body+accent R 3 3 8 11.5 2
 b body R 3 17.5 8 3.5 1.4
 c body R 13 3 8 3.5 1.4
 d body+accent R 13 9.5 8 11.5 2
-> a sy@7,3 0:1 260:0.72:io 640:1:io
-> b sy@7,21 0:1 260:1.6:io 640:1:io
-> c sy@17,3 0:1 260:1.6:io 640:1:io
-> d sy@17,21 0:1 260:0.72:io 640:1:io
+> a sy@7,3 0:1 100:1.05:io 330:0.68:io 430:0.72:s 480:0.72 690:1.05:io 800:0.98:s 900:1:s
+> b sy@7,21 0:1 100:0.9:io 330:1.8:io 430:1.7:s 480:1.7 690:0.86:io 800:1.05:s 900:1:s
+> c sy@17,3 0:1 170:0.9:io 400:1.8:io 500:1.7:s 550:1.7 750:0.86:io 860:1.05:s 960:1:s
+> d sy@17,21 0:1 170:1.05:io 400:0.68:io 500:0.72:s 550:0.72 750:1.05:io 860:0.98:s 960:1:s
 
 @touch Touch | tap finger gesture press
-: The finger presses and a ring spreads.
+: The finger bends, presses, and a ring spreads from the tip.
 h body M9 13 V5.5~1.5 V4~1.5 H12~1.5 V10.5 H16.5~2.4 H18.75~2.4 V16.5 C18.75 19.4 17 21.25 14.2 21.25 H12.4 C10.6 21.25 9.4 20.5 8.4 19 L5 14.2~1.2 L6.8 12.8~1.2 Z
 r line+accent G 10.5 5.5 4 -110 110
-> h y 0:0 140:1.2:o 340:0:s
-> r s@10.5,5.5 0:1 120:0.5:h 420:1:o
-> r o 0:1 119:0:l 121:0 280:1:l
+> h y 0:0 110:-0.6:io 250:1.3:i 380:-0.3:s 500:0:s
+> h sy@b 0:1 110:1.03:io 260:0.93:i 390:1.03:s 520:1:s
+* r pulse .3 .1 @10.5,5.5 +230
 
 @qr-scan Scan | qr code barcode scanner camera
-: The beam sweeps the frame.
+: The beam sweeps the frame, and the frame locks on.
 c line M3 7.5 V3~2.75 H7.5 M16.5 3 H21~2.75 V7.5 M21 16.5 V21~2.75 H16.5 M7.5 21 H3~2.75 V16.5
 s line+accent M4 12 H20
-> s y 0:0 220:-6:io 640:6:io 900:0:io
+> s y 0:0 100:0.8:s 330:-6.3:io 680:6.3:io 900:-0.4:io 990:0:s
+> s sx@12,12 0:1 200:0.86:s 330:1.06:s 500:0.86:s 680:1.06:s 830:0.92:s 990:1:s
+> c s@12,12 0:1 120:1.05:s 330:0.95:io 680:0.95 860:1.05:io 990:1:s
 
 @save-disk Save | floppy disk store file
-: The shutter slides and the disk is written.
+: The shutter snaps open and shut, and the disk clicks home.
 b body M3.25 5.5~2.75 V3.25~2.75 H16.25~1 L20.75 7.75~1 V20.75~2.75 H3.25~2.75 Z
 l detail M7 20.75 V14~1.2 H17~1.2 V20.75
 s detail+accent M8 3.25 V7.5~1 H14.5~1 V3.25
-> s x 0:0 160:1.6:o 340:1.6 520:0:b
+> s x 0:0 90:-0.5:io 260:1.9:o 360:1.6:s 420:1.6 580:-0.3:i 660:0.15:s 730:0:s
+* b,l,s thud .06 @b:b +540
 
 @toolbox Toolbox | tools kit repair settings utilities
-: The lid lifts on the tools.
+: It is set down hard, and the latches jump.
 b body R 2.75 9.5 18.5 11 2.4
 g line+accent M8 9.5 V6.5~2.2 V4.5~2.2 H16~2.2 V9.5
 s detail M2.75 14 H21.25
 k detail+accent M9 12.5 V15.5 M15 12.5 V15.5
-> g y 0:0 160:-0.9:o 400:0:b
-> k y 0:0 160:-1:o 400:0:b
+* b,g,s,k hop 2 @b:b
+> g y 0:0 480:0 560:0.8:o 680:-0.4:s 800:0:s
+> k y 0:0 490:0 600:-1.4:r 720:0.2:f 800:0:s
 
 @wrench Wrench | tool settings fix repair spanner
-: The wrench makes one turn of the nut.
+: The wrench takes a grip, turns the nut, and turns it again.
 w body+accent M20.1 6.2 L16.9 9.4~0.8 L14.6 7.1~0.8 L17.8 3.9 C15.5 3 12.8 3.9 11.6 6 C10.9 7.4 10.8 8.9 11.3 10.3 L3.6 18~1.6 C2.8 18.8 2.8 19.6 3.6 20.4 C4.4 21.2 5.2 21.2 6 20.4 L13.7 12.7 C15.1 13.2 16.6 13.1 18 12.4 C20.1 11.2 21 8.5 20.1 6.2 Z
-> w rot@16,8 0:0 200:18:o 340:18 520:-4:i 660:0:s
+> w rot@14.5,9.5 0:0 110:-6:io 300:16:io 360:14:s 480:-4:io 660:15:io 730:13:s 900:-2:io 1000:0:s
+> w ky@14.5,9.5 0:0 200:-3:s 330:0:s 560:-3:s 700:0:s

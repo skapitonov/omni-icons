@@ -1,18 +1,18 @@
 # design | Design | Creative
 
 @pen-tool Pen Tool | vector bezier path anchor draw
-: The nib sets an anchor and pulls out its handles.
+: The nib dips, sets an anchor and pulls out its handles.
 nib body M12 2.75~0.8 L17.4 9.5~2 L15.4 16.5~1 H8.6~1 L6.6 9.5~2 Z
 slit detail M12 3.5 V9.5
 eye pip+accent O 12 10.75 1.3
 bar line+accent M4.5 20.25 H19.5
 h1 dot+accent O 4 20.25 1.4
 h2 dot+accent O 20 20.25 1.4
-> nib,slit,eye y 0:0 160:1:o 360:0:s
-> bar sx@12,20.25 0:0 140:0 460:1:o
-> h1 x 0:8 140:8 460:0:o
-> h2 x 0:-8 140:-8 460:0:o
-> h1,h2 o 0:0 140:0 180:1:l
+> nib,slit,eye y 0:0 140:-1:io 270:1.2:i 390:-0.4:o 500:0:s
+> nib sy@12,16.5 0:1 260:1.03:i 320:0.93:c 440:1.02:s 560:1:s
+> bar sx@12,20.2 0:1 140:0.5:io 280:0.5 460:1.1:o 580:0.97:s 680:1:s
+> h1 x 0:0 140:3.8:io 280:3.8 460:-0.8:o 580:0.2:s 680:0:s
+> h2 x 0:0 140:-3.8:io 280:-3.8 460:0.8:o 580:-0.2:s 680:0:s
 
 @pencil Pencil | edit write draw sketch
 : The pencil writes a line and lifts off.
@@ -22,13 +22,16 @@ mark line+accent M13 20.75 H20.5
 > wood,band x 0:0 140:-0.6:s 480:1.6:p 720:0:io
 > wood,band y 0:0 140:0.4:s 480:0.2 600:-0.8:o 720:0:io
 > mark trim 0:0 140:0 500:1:p
+> wood,band rot@3.2,20.8 0:0 160:-4:s 330:3:s 500:-3:s 660:0:s
 
 @paintbrush Brush | paint art color stroke
-: The bristles press, drag and spring back.
+: The bristles press, drag and flick back.
 handle body M20.6 3.4 C21.4 4.2 20.8 5.3 20.2 6.1 L13.4 14 L10 10.6 L17.9 3.8 C18.7 3.2 19.8 2.6 20.6 3.4 Z
 tip body+accent M9.4 12.4 C11.4 12.4 12.6 14 12.2 16.2 C11.6 19.6 7.4 21.4 3.2 20.2 C5 19.2 5 17.8 5.3 16 C5.7 13.8 7.3 12.4 9.4 12.4 Z
-> handle rot@6,20 0:0 220:-7:io 480:5:io 720:0:s
-> tip rot@11,13 0:0 200:12:io 460:-10:io 640:4:s 760:0:s
+> handle rot@6,20 0:0 130:5:io 360:-11:io 620:8:io 780:-2:s 880:0:s
+> tip rot@11,13 0:0 130:-8:io 360:17:io 620:-15:io 760:6:s 880:0:s
+> tip sx@11,13 0:1 300:1.08:s 460:0.94:s 620:1.06:s 880:1:s
+> handle,tip x 0:0 130:0.6:io 360:-0.9:io 620:0.9:io 880:0:io
 
 @palette Palette | color paint art swatches
 : Each well of paint is dabbed in turn.
@@ -41,6 +44,7 @@ c4 pip+accent O 17.75 10.75 1.35
 > c2 s@9,7.75 0:1 120:1 220:0.5:o 400:1:b
 > c3 s@14.25,7 0:1 240:1 340:0.5:o 520:1:b
 > c4 s@17.75,10.75 0:1 360:1 460:0.5:o 640:1:b
+> board,c1,c2,c3,c4 rot@12,12 0:0 160:-6:s 380:6:s 600:-3:s 780:0:s
 
 @eyedropper Eyedropper | color picker sample pipette
 : Color is drawn up into the glass.
@@ -53,33 +57,36 @@ drop dot+accent O 3.4 20.8 1
 > level y 0:0 200:2.4:io 560:0:o
 > drop s@3.4,20.8 0:1 200:1.5:o 420:0.4:io 700:1:s
 > bulb s@15,9 0:1 200:0.9:o 560:1:s
+> bulb s@17.9,6.1 0:1 130:0.82:io 300:0.85:s 480:1.08:o 640:1:s
 
 @ruler Ruler | measure scale guides dimension
-: The ticks are marked off from one end to the other.
+: The ticks are marked off, and the ruler is flexed and let go.
 bar body M3.2 15.4~1.4 L15.4 3.2~1.4 L20.8 8.6~1.4 L8.6 20.8~1.4 Z
 t1 detail+accent M6.4 12.6 L8.4 14.6
 t2 detail+accent M9.2 9.8 L12 12.6
 t3 detail+accent M12 7 L14 9
-> t1 trim 0:0 160:1:o
-> t2 trim 0:0 140:0 320:1:o
-> t3 trim 0:0 290:0 460:1:o
+* t1,t2,t3 draw:120 90 200
+> bar,t1,t2,t3 rot@3.2,20.8 0:0 420:0 520:4:io 640:-3:s 760:1.5:s 880:0:s
+> t1,t2,t3 s@12,12 0:1 420:1 540:1.12:o 680:1:s
 
 @crop Crop | trim frame cut resize
-: The two brackets close in on the subject and release.
+: The brackets close in on the subject, hold, and spring open.
 a line+accent M6.75 2.5 V17.25~2 H21.5
 b line+accent M2.5 6.75 H17.25~2 V21.5
-> a x 0:0 260:1.6:io 440:1.6 700:0:io
-> a y 0:0 260:-1.6:io 440:-1.6 700:0:io
-> b x 0:0 260:-1.6:io 440:-1.6 700:0:io
-> b y 0:0 260:1.6:io 440:1.6 700:0:io
+> a x 0:0 110:-0.5:io 310:2.2:io 400:1.8:s 480:1.8 680:-0.6:io 800:0.2:s 890:0:s
+> a y 0:0 110:0.5:io 310:-2.2:io 400:-1.8:s 480:-1.8 680:0.6:io 800:-0.2:s 890:0:s
+> b x 0:0 110:0.5:io 310:-2.2:io 400:-1.8:s 480:-1.8 680:0.6:io 800:-0.2:s 890:0:s
+> b y 0:0 110:-0.5:io 310:2.2:io 400:1.8:s 480:1.8 680:-0.6:io 800:0.2:s 890:0:s
 
 @layers Layers | stack arrange depth
-: The sheets lift apart so you can count them, then restack.
+: The sheets float apart one by one and drop back into the stack.
 top body+accent M12 3.25~1.4 L21 8.25~1.4 L12 13.25~1.4 L3 8.25~1.4 Z
 mid line M3 12.25 L12 17.25~1.4 L21 12.25
 low line M3 16.25 L12 21.25~1.4 L21 16.25
-> top y 0:0 240:-1:o 440:-1 640:0:i 720:0.4:o 820:0:s
-> low y 0:0 240:0.6:o 440:0.6 640:0:i
+> top y 0:0 110:0.5:io 320:-1.6:o 440:-1.2:s 520:-1.2 680:0.5:i 770:-0.2:s 850:0:s
+> mid y 0:0 110:0.2:io 340:0:s 520:0 680:0.5:i 790:0:s
+> low y 0:0 110:-0.4:io 320:1.1:o 440:0.8:s 520:0.8 680:-0.2:i 790:0:s
+> top sy@12,8.2 0:1 320:1.12:o 460:0.96:s 660:1.06:s 730:0.84:c 850:1:s
 
 @grid Grid | layout columns guides gallery
 : The cells rotate one place around the centre, each into its neighbour's slot.
@@ -97,30 +104,35 @@ d body R 3.25 13.5 7.25 7.25 2
 > d x 0:0 220:0 440:10.25:io 660:10.25 880:0:io
 
 @align-left Align Left | text layout arrange objects
-: Both blocks slide until they meet the guide.
+: Both blocks are pushed off the guide and slam back against it.
 guide line M3.25 3 V21
 a body+accent R 6.75 5 13.5 5 1.5
 b body+accent R 6.75 14 8.5 5 1.5
-> a x 0:2.5 260:-0.5:i 420:0:s
-> b x 0:5.5 330:-0.5:i 500:0:s
-> guide x 0:0 260:-0.4:h 460:0:s
-> a,b o 0:0 80:1:l
+> a x 0:0 170:1.4:io 320:-0.5:i 430:0.4:o 540:0:s
+> b x 0:0 60:0 240:4:io 420:-0.5:i 530:0.5:o 650:0:s
+> a sx@6.8,7.5 0:1 300:1.04:i 370:0.9:c 490:1.03:s 600:1:s
+> b sx@6.8,16.5 0:1 400:1.06:i 470:0.86:c 590:1.04:s 700:1:s
+> guide bx@3.2,12 0:0 310:0 370:-0.8:o 420:0:s 480:-1:o 610:0.4:s 740:0:s
 
 @align-center Align Center | text layout arrange objects middle
-: Both blocks find the centre line from opposite sides.
+: Both blocks slip off the line and swing back onto it.
 guide line M12 2.5 V21.5
 a body+halo+accent R 4.5 5.75 15 4.5 1.5
 b body+halo+accent R 7 13.75 10 4.5 1.5
-> a x 0:-3 360:0:b
-> b x 0:4 420:0:b
-> a,b o 0:0 80:1:l
+> a x 0:0 180:-2.4:io 380:1.1:io 520:-0.4:s 640:0:s
+> b x 0:0 180:2.4:io 380:-1.1:io 520:0.4:s 640:0:s
+> a,b sy@12,12 0:1 280:0.94:s 420:1.04:s 640:1:s
+> guide sy@12,12 0:1 180:0.92:io 380:1.03:io 520:1:s
 
 @distribute Distribute | spacing equal layout arrange
-: The middle block shifts until the gaps are even.
+: The middle block is batted between the walls until the gaps are even.
 l line M3 3 V21
 r line M21 3 V21
 m body+accent R 9 5.5 6 13 1.75
-> m x 0:0 200:-2.6:io 340:-2.6 600:0.8:io 760:0:s
+> m x 0:0 110:0.5:io 280:-4.6:i 460:3.6:o 620:-1.8:s 760:0.7:s 880:0:s
+> m sx@c 0:1 250:1.08:s 300:0.74:c 400:1.08:s 520:0.94:s 700:1.02:s 880:1:s
+> l bx@3,12 0:0 260:0 320:-1.4:o 440:0.7:s 560:0:s
+> l x 0:0 260:0 320:-0.7:o 440:0.2:s 560:0:s
 
 @shapes Shapes | geometry primitives square circle triangle
 : Each shape does its own trick: rolls, tips, turns.
@@ -130,6 +142,7 @@ ci body+accent O 17.25 17.25 3.6
 > tri rot!@12,7.9 0:0 500:120:b
 > sq rot!@6.75,17.25 0:0 120:0 620:-90:b
 > ci s@17.25,17.25 0:1 260:0.82:s 480:1.1:o 700:1:s
+* tri,sq,ci thud .06 @12,20.8 +420
 
 @bezier-curve Bézier Curve | vector path handles spline
 : The handles are pulled and the curve follows.
@@ -144,55 +157,60 @@ h2 dot+accent O 20.6 7.5 1.4
 > h1 x 0:0 180:4.3:io 460:-0.5:io 620:0:s
 > h2 x 0:0 180:-4.3:io 460:0.5:io 620:0:s
 > curve sy@12,18.5 0:1 180:0.7:io 460:1.04:io 620:1:s
+> h1 s@3.4,7.5 0:1 160:1.2:s 420:0.9:s 600:1:s
+> h2 s@20.6,7.5 0:1 160:1.2:s 420:0.9:s 600:1:s
 
 @artboard Frame | artboard canvas figma
-: The guides extend past the frame, then settle.
+: The guides are snapped out past the frame, one after another.
 v1 line+accent M7 2.75 V21.25
 v2 line+accent M17 2.75 V21.25
 h1 line M2.75 7 H21.25
 h2 line M2.75 17 H21.25
-> v1 trim 0:0 260:1:o
-> v2 trim 0:0 100:0 360:1:o
-> h1 trim 0:0 200:0 460:1:o
-> h2 trim 0:0 300:0 560:1:o
+* v1,v2,h1,h2 draw:90 100 240
+> v1,v2 sy@12,12 0:1 420:1 540:1.08:o 680:0.98:s 800:1:s
+> h1,h2 sx@12,12 0:1 470:1 590:1.08:o 730:0.98:s 850:1:s
 
 @component Component | symbol variant instance figma
-: Four pieces part and lock back into one.
+: The pieces are pulled apart, spun, and lock back into one.
 t body+accent N 12 6 3.4 4 0 0.9
 r body N 18 12 3.4 4 0 0.9
 b body+accent N 12 18 3.4 4 0 0.9
 l body N 6 12 3.4 4 0 0.9
-> t y 0:0 200:-0.6:o 360:-0.6 500:0.4:i 640:0:s
-> b y 0:0 200:0.6:o 360:0.6 500:-0.4:i 640:0:s
-> l x 0:0 200:-0.6:o 360:-0.6 500:0.4:i 640:0:s
-> r x 0:0 200:0.6:o 360:0.6 500:-0.4:i 640:0:s
+> t y 0:0 160:-0.9:io 420:0.7:io 540:-0.2:s 640:0:s
+> b y 0:0 160:0.9:io 420:-0.7:io 540:0.2:s 640:0:s
+> l x 0:0 160:-0.9:io 420:0.7:io 540:-0.2:s 640:0:s
+> r x 0:0 160:0.9:io 420:-0.7:io 540:0.2:s 640:0:s
+* t,r,b,l spin 90 @12,12
 
 @magnet Magnet | snap attract align
-: The field pulls and something snaps into place.
+: The field pulls, and something leaps up and snaps on.
 arch body M4 12 A8 0 1 20 12 V19~0.8 H15~0.8 V12 A3 0 0 9 12 V19~0.8 H4~0.8 Z
 c1 detail M4 15 H9
 c2 detail M15 15 H20
 s1 line+accent M12 21.25 V18.5
-> arch,c1,c2 y 0:0 160:-0.8:o 300:0.6:i 460:0:s
-> s1 y 0:1.4 180:1.4 300:-1.4:i 420:-1.4 660:0:s
-> s1 o 0:0 60:1:l
+> s1 y 0:0 130:0.6:io 290:-2:i 390:-1.2:o 500:-1.6:s 680:0.3:io 780:0:s
+> arch,c1,c2 y 0:0 130:0.7:io 290:-0.3:s 340:0.6:o 460:-0.2:s 580:0:s
+> arch,c1,c2 sx@12,4 0:1 130:0.96:io 320:1.04:o 460:0.99:s 580:1:s
 
 @scissors Scissors | cut trim clip
-: The blades close and open once.
+: The blades open wide and take two snips.
 r1 body+accent O 6 6.25 2.75
 r2 body+accent O 6 17.75 2.75
 b1 line+accent M8.2 8 L20 18.5
 b2 line+accent M8.2 16 L20 5.5
-> r1,b1 rot@12,11.4 0:0 160:9:o 340:-15:i 420:-15 640:0:s
-> r2,b2 rot@12,12.6 0:0 160:-9:o 340:15:i 420:15 640:0:s
+> r1,b1 rot@12,11.4 0:0 150:14:io 270:-14:i 420:12:io 540:-14:i 680:3:io 800:0:s
+> r2,b2 rot@12,12.6 0:0 150:-14:io 270:14:i 420:-12:io 540:14:i 680:-3:io 800:0:s
+> r1,r2,b1,b2 x 0:0 150:-0.6:io 270:0.4:i 420:-0.2:io 540:0.9:i 800:0:io
 
 @eraser Eraser | delete remove clean undo
-: It rubs over the line and the line is gone, then redrawn.
+: It scrubs the line away, and the line is drawn again.
 block body M13.4 3.7~1.8 L19.8 10.1~1.8 L11.4 18.5~0.8 H8.2~1.6 L3.9 14.1~1.8 Z
 split detail M8.9 8.3 L15.3 14.7
 line line+accent M11.5 21.1 H21
-> block,split x 0:0 160:1.8:io 320:0:io 480:1.8:io 700:0:io
-> line trim0 0:0 160:0.35:io 320:0.35 480:0.98:io 560:0.98 860:0:p
+> block,split x 0:0 130:-0.8:io 270:2.2:io 390:0.2:io 510:2.2:io 760:-0.3:io 860:0:s
+> block,split rot@11.5,18.5 0:0 130:5:io 270:-7:io 390:3:io 510:-7:io 760:2:io 860:0:s
+> block,split sy@11.5,18.5 0:1 130:0.96:io 270:0.93:s 510:0.93 700:1.03:s 860:1:s
+> line trim0 0:0 130:0 270:0.4:io 390:0.4 510:0.98:io 580:0.98 860:0:p
 
 @paint-bucket Paint Bucket | fill color pour
 : The bucket tips and one drop falls.
@@ -203,26 +221,29 @@ drop fill+accent M20.25 15.25 C21.2 16.7 22 17.7 22 18.8 C22 19.8 21.2 20.6 20.2
 > can,rim,level rot@11,12 0:0 240:11:io 520:11 780:0:io
 > drop y 0:-2.6 220:-2.6 460:0.6:i 600:0:s
 > drop s@20.25,15.25 0:0 120:0 260:1:o
+> level rot@11.2,12.4 0:0 160:-9:s 360:9:s 540:-5:s 720:0:s
 
 @gradient Gradient | color blend fade ramp
-: The stop is dragged along the ramp.
+: The stop is dragged along the ramp and the bands follow.
 box body R 2.75 4 18.5 9.5 2.75
 g1 detail M7.5 4 V13.5
 g2 detail+thin M12 4 V13.5
 track line M2.75 18.5 H21.25
 stop body+halo+accent O 9.75 18.5 2.4
-> stop x 0:0 340:7:io 500:7 840:0:io
-> g1 x 0:0 340:2:io 500:2 840:0:io
-> g2 x 0:0 340:4.4:io 500:4.4 840:0:io
+> stop x 0:0 110:-0.6:io 360:7:io 460:6.4:s 700:-0.8:io 820:0:s
+> stop sx@c 0:1 240:1.18:s 360:0.94:s 580:1.15:s 820:1:s
+> g1 x 0:0 60:0 400:3.4:io 740:-0.5:io 860:0:s
+> g2 x 0:0 90:0 430:4.4:io 770:-0.5:io 890:0:s
 
 @blend Blend | mix overlap opacity mode
-: The two discs overlap fully, then separate.
+: The two discs roll together, merge and part.
 a body O 9 12 6.25
 b body+accent O 15 12 6.25
 ea detail G 9 12 6.25 28.7 151.3
 eb detail+accent G 15 12 6.25 331.3 208.7
-> a,ea x 0:0 300:2.6:io 420:2.6 740:0:io
-> b,eb x 0:0 300:-2.6:io 420:-2.6 740:0:io
+> a,ea x 0:0 110:-0.5:io 360:3.5:io 460:3:s 540:3 780:-0.5:io 880:0:s
+> b,eb x 0:0 110:0.5:io 360:-3.5:io 460:-3:s 540:-3 780:0.5:io 880:0:s
+> a,ea,b,eb sy@12,12 0:1 260:0.96:s 400:1.06:s 540:1:s 680:0.97:s 880:1:s
 
 @corner-radius Corner Radius | round rounded border
 : The corner is softened by its handle.
@@ -232,150 +253,174 @@ dot dot+accent O 10.4 10.4 1.5
 > dot x 0:0 260:3:io 460:3 760:0:io
 > dot y 0:0 260:3:io 460:3 760:0:io
 > h s@20.5,20.5 0:1 260:0.6:io 460:0.6 760:1:io
+> dot s@10.4,10.4 0:1 160:1.25:s 420:0.9:s 620:1:s
 
 @stroke-width Stroke Width | line weight thickness border
-: The heaviest line swells as the weight is raised.
+: The weight is run up, down, and set.
 a line+thin M3.5 5 H20.5
 b line M3.5 11 H20.5
 c body+accent R 3.5 16 17 4.25 1.4
-> c sy@12,18.1 0:1 240:1.35:io 460:0.55:io 720:1:s
-> b w 0:1 240:1.5:io 460:0.8:io 720:1:s
+> c sy@12,18.1 0:1 110:0.8:io 320:1.42:io 560:0.5:io 760:1.12:o 880:1:s
+> b w 0:1 160:0.85:io 370:1.7:io 610:0.7:io 810:1.1:o 920:1:s
+> a w 0:1 210:0.9:io 420:1.7:io 660:0.7:io 860:1.1:o 960:1:s
 
 @opacity Opacity | transparency alpha drop
-: The drop drains to clear and fills again.
+: The drop drains to clear and fills again with a wobble.
 drop body M12 2.75 C15.8 7 18.75 10.4 18.75 14.2 C18.75 18.2 15.7 21.25 12 21.25 C8.3 21.25 5.25 18.2 5.25 14.2 C5.25 10.4 8.2 7 12 2.75 Z
 l1 detail+accent+clip:drop M4 13 L20 13
 l2 detail+accent+clip:drop M4 16.75 H20
-> l1 o 0:1 220:0.1:l 420:0.1 640:1:l
-> l2 o 0:1 120:1 340:0.1:l 540:0.1 760:1:l
+> l1 o 0:1 240:0.08:l 400:0.08 640:1:l
+> l2 o 0:1 120:1 340:0.08:l 500:0.08 740:1:l
+> drop sx@12,21 0:1 130:0.95:io 330:1.05:io 540:0.96:io 740:1.03:s 880:1:s
+> drop sy@12,21 0:1 130:1.05:io 330:0.94:io 540:1.05:io 740:0.98:s 880:1:s
+> l1,l2 y 0:0 330:0.7:io 540:-0.6:io 880:0:s
 
 @cursor Cursor | pointer select arrow click
-: The pointer presses and the click radiates from its tip.
+: The pointer presses down and the click cracks from its tip.
 arrow body M7.5 7.5~1.4 L21.25 12.3~1.4 L15 15~0.9 L12.3 21.25~1.4 Z
 k1 line+accent M7.4 4 V2.1
 k2 line+accent M4 7.4 H2.1
 k3 line+accent M4.5 4.5 L3.1 3.1
-> arrow s@6.75,6.75 0:1 120:0.86:o 340:1:b
-> k1,k2,k3 s@7.5,7.5 0:0.5 110:0.5 340:1.12:o 560:1:s
-> k1,k2,k3 o 0:0 110:0 200:1:l
+> arrow s@7.5,7.5 0:1 140:0.82:i 290:1.06:o 420:0.98:s 520:1:s
+> arrow rot@7.5,7.5 0:0 140:5:i 290:-3:o 440:0:s
+* k1,k2,k3 pulse .5 .1 @8,8 +130
 
 @hand Hand | grab pan drag touch
-: The fingers curl to grab, then let go.
+: The fingers spread, close on something, and let go.
 palm body M7.5 13.5 V6.25~1.35 H10.2~1.35 V11 V4.25~1.35 H12.9~1.35 V11 V5.25~1.35 H15.6~1.35 V11.5 V7.75~1.35 H18.3~1.35 V15.5 C18.3 19 15.8 21.25 12.7 21.25 C9.8 21.25 8.6 20 7.2 18 L4.2 13.6~1.3 L6.2 12.2~1.3 Z
 f1 detail+accent M10.2 6.5 V11
 f2 detail+accent M12.9 6.5 V11
 f3 detail+accent M15.6 8.5 V11.5
-> palm,f1,f2,f3 sy@12,21 0:1 180:0.84:io 420:0.84 640:1.03:o 780:1:s
+> palm,f1,f2,f3 sy@12,21 0:1 110:1.05:io 310:0.82:io 460:0.84 640:1.07:io 760:0.98:s 860:1:s
+> palm,f1,f2,f3 sx@12,21 0:1 110:1.04:io 310:0.95:io 460:0.95 640:1.03:io 860:1:s
+> f1,f2,f3 sy@12,11.5 0:1 110:1.1:io 310:0.55:io 460:0.6 640:1.1:io 860:1:s
 
 @zoom-in Zoom In | magnify enlarge plus
-: The lens moves closer and the plus grows with it.
+: The lens leans in close, and the plus grows with it.
 lens body O 10.5 10.5 7.25
 handle line M15.8 15.8 L20.75 20.75
 v detail+accent M10.5 7.5 V13.5
 h detail+accent M7.5 10.5 H13.5
-> lens s@10.5,10.5 0:1 220:1.1:io 420:1.1 660:1:s
-> v,h s@10.5,10.5 0:1 220:1.3:o 420:1.3 660:1:s
+> lens s@10.5,10.5 0:1 110:0.95:io 310:1.17:io 400:1.12:s 480:1.12 660:0.97:io 780:1:s
+> v,h s@10.5,10.5 0:1 110:0.8:io 310:1.5:io 400:1.35:s 480:1.35 660:0.92:io 780:1:s
+> handle x 0:0 110:-0.4:io 310:0.9:io 480:0.7 660:-0.2:io 780:0:s
+> handle y 0:0 110:-0.4:io 310:0.9:io 480:0.7 660:-0.2:io 780:0:s
 
 @zoom-out Zoom Out | magnify shrink minus
-: The lens draws back and the minus narrows.
+: The lens pulls away and the minus shrinks with it.
 lens body O 10.5 10.5 7.25
 handle line M15.8 15.8 L20.75 20.75
 h detail+accent M7.5 10.5 H13.5
-> lens s@10.5,10.5 0:1 220:0.88:io 420:0.88 660:1:s
-> h sx@10.5,10.5 0:1 220:0.45:io 420:0.45 660:1:s
+> lens s@10.5,10.5 0:1 110:1.05:io 310:0.8:io 400:0.86:s 480:0.86 660:1.04:io 780:1:s
+> h sx@10.5,10.5 0:1 110:1.15:io 310:0.35:io 400:0.45:s 480:0.45 660:1.1:io 780:1:s
+> handle x 0:0 110:0.4:io 310:-1.4:io 480:-1 660:0.3:io 780:0:s
+> handle y 0:0 110:0.4:io 310:-1.4:io 480:-1 660:0.3:io 780:0:s
 
 @drafting-compass Drafting Compass | circle geometry architecture
-: One leg stays planted while the other draws the arc.
+: One leg is planted, the other steps out and sweeps the arc.
 knob body O 12 4.75 2
 l1 line M12 6.75 L6 19
 l2 line+accent M12 6.75 L18 19
 arc line+accent G 12 4.75 13 215 145
-> l2 rot@12,4.75 0:0 220:22:io 640:0:p
-> arc trim 0:0 220:0 640:1:p
+> l2 rot@12,4.75 0:0 110:-5:io 300:22:io 640:-3:p 760:1:s 840:0:s
+> arc trim 0:0 300:0 640:1:p
+> knob,l1 rot@6,19 0:0 110:-3:io 300:3:io 640:-1:io 840:0:s
 
 @mask Mask | clip shape hide reveal
-: The hole travels across what lies behind it.
+: The hole slides across what lies behind it and stretches as it goes.
 box body R 2.75 2.75 18.5 18.5 3.5
 hole glyph+accent O 12 12 4.75
-> hole x 0:0 220:-3:io 560:3:io 840:0:io
+> hole x 0:0 110:0.6:io 340:-3.6:io 420:-3.2:s 720:3.7:io 800:3.3:s 1020:-0.2:io 1100:0:s
+> hole sx@12,12 0:1 230:1.12:s 380:0.94:s 570:1.18:s 760:0.94:s 910:1.1:s 1100:1:s
+> hole sy@12,12 0:1 230:0.93:s 380:1.04:s 570:0.9:s 760:1.04:s 910:0.95:s 1100:1:s
 
 @symmetry Symmetry | flip mirror reflect horizontal
-: One half is folded over to make the other.
+: One half is flipped over onto the other and thrown back.
 axis line M12 2.75 V21.25
 l body M8.75 6~1 V18~1 H3.25~1 Z
 r body+accent M15.25 6~1 V18~1 H20.75~1 Z
-> r sx@12,12 0:-1 460:1:io
-> r o 0:0 70:1:l
-> axis sy@12,12 0:1 230:1.08:s 460:1:s
+> r sx@12,12 0:1 110:1.04:io 330:-0.85:io 420:-0.92:s 640:1.06:io 760:0.98:s 860:1:s
+> l sx@12,12 0:1 330:1 430:0.94:o 560:1:s
+> axis bx@12,12 0:0 220:0.9:s 340:-0.6:s 520:0.6:s 660:-0.3:s 800:0:s
 
 @contrast Contrast | brightness half invert
-: The dark half swings to the other side and back.
+: The dark half swings across with weight, and back again.
 ring body O 12 12 9.25
 half glyph+accent M12 6.25 A5.75 0 1 12 17.75 Z
-> half rot!@12,12 0:0 420:180:io 560:180 980:360:io
+> half rot!@12,12 0:0 110:-14:io 480:194:io 590:175:s 660:180:s 720:180 1060:372:io 1150:360:s
+> ring s@12,12 0:1 300:0.97:s 480:1.03:s 660:1:s 900:0.97:s 1060:1.03:s 1150:1:s
 
 @vector-node Vector | anchor node edit path
-: A node is picked up and the edges stretch to follow.
+: A node is dragged away, let go, and the edge twangs.
 e1 line M7 17 L17 7
 n1 body+halo R 2.75 15 6.25 6.25 1.4
 n2 body+halo+accent R 15 2.75 6.25 6.25 1.4
-> n2 x 0:0 240:-3:io 460:-3 700:0:io
-> n2 y 0:0 240:3:io 460:3 700:0:io
+> n2 x 0:0 120:0.6:io 340:-4:io 440:-3.4:s 520:-3.4 660:0.9:i 760:-0.4:s 860:0:s
+> n2 y 0:0 120:-0.6:io 340:4:io 440:3.4:s 520:3.4 660:-0.9:i 760:0.4:s 860:0:s
+> e1 bx@7,17 0:0 120:-0.4:io 340:1.6:io 520:1.4 630:-1.4:i 720:1.1:s 810:-0.7:s 900:0.3:s 980:0:s
+> n1 s@c 0:1 520:1 660:0.88:c 780:1.05:s 900:1:s
 
 @image Image | photo picture gallery media
-: The sun rises behind the mountains.
+: The sun dips behind the mountains and springs up again.
 frame body R 2.75 3.75 18.5 16.5 3.5
 sun pip+accent+clip:frame O 8 8.75 1.6
 hill detail+clip:frame M2.75 17 L7.6 12.6~1.2 L11.4 16.2~0.8 L15.6 11~1.4 L21.25 16.6
-> sun y 0:0 240:7:i 640:0:o
-> hill y 0:0 180:0.7:s 480:0:s
+> sun y 0:0 110:-0.8:io 360:7:i 420:7 680:-0.9:o 800:0.3:s 900:0:s
+> sun sy@c 0:1 300:1.1:s 420:1 580:1.12:o 720:0.94:s 860:1:s
+> hill y 0:0 300:0.9:io 480:0.9 700:-0.4:o 860:0:s
 
 @color-swatches Swatches | color palette fan pantone
-: The fan opens one card at a time.
+: The cards are gathered in, then fanned open with a flourish.
 c3 body+accent M8.4 16 L16.4 16~0.5 H20~1.4 V20.75~1.4 H6~0.5 Z
 c2 body+halo+accent M7.8 12.4 L13.9 6.3~1.4 L17.6 10~1.4 L7 20.6~0.5 Z
 c1 body+halo R 3.25 3.25 5.75 17.5 1.8
 pin pip O 6.1 17.4 0.95
-> c2 rot@6.1,17.4 0:-38 360:0:b
-> c3 rot@6.1,17.4 0:-80 120:-80 520:0:b
-> c2,c3 o 0:0 40:1:l
+> c3 rot@6,17.4 0:0 280:-62:io 340:-62 580:5:o 700:-2:s 800:0:s
+> c2 rot@6,17.4 0:0 40:0 280:-34:io 340:-34 540:4:o 660:-1.5:s 760:0:s
+> c1,pin rot@6,17.4 0:0 280:2:io 340:2 520:-3:o 660:1:s 760:0:s
 
 @align-right Align Right | text layout arrange objects
-: Both blocks slide across until they meet the guide.
+: Both blocks are pushed off the guide and slam back against it.
 g line M20.75 3 V21
 a body+accent R 3.75 5 13.5 5 1.5
 b body+accent R 8.75 14 8.5 5 1.5
-> a x 0:-2.5 280:0.5:i 440:0:s
-> b x 0:-5.5 350:0.5:i 520:0:s
-> g x 0:0 280:0.4:h 480:0:s
-> a,b o 0:0 80:1:l
+> a x 0:0 170:-1.4:io 320:0.5:i 430:-0.4:o 540:0:s
+> b x 0:0 60:0 240:-4:io 420:0.5:i 530:-0.5:o 650:0:s
+> a sx@17.2,7.5 0:1 300:1.04:i 370:0.9:c 490:1.03:s 600:1:s
+> b sx@17.2,16.5 0:1 400:1.06:i 470:0.86:c 590:1.04:s 700:1:s
+> g bx@20.8,12 0:0 310:0 370:0.8:o 420:0:s 480:1:o 610:-0.4:s 740:0:s
 
 @align-top Align Top | layout arrange objects vertical
-: Both blocks rise until they meet the guide.
+: Both blocks drop away from the guide and leap back up to it.
 g line M3 3.25 H21
 a body+accent R 5 6.75 5 13.5 1.5
 b body+accent R 14 6.75 5 8.5 1.5
-> a y 0:2.5 260:-0.5:i 420:0:s
-> b y 0:5.5 330:-0.5:i 500:0:s
-> a,b o 0:0 90:1:l
+> a y 0:0 170:1.4:io 320:-0.5:i 430:0.4:o 540:0:s
+> b y 0:0 60:0 240:4:io 420:-0.5:i 530:0.5:o 650:0:s
+> a sy@7.5,6.8 0:1 300:1.04:i 370:0.9:c 490:1.03:s 600:1:s
+> b sy@16.5,6.8 0:1 400:1.06:i 470:0.86:c 590:1.04:s 700:1:s
+> g by@12,3.2 0:0 310:0 370:-0.7:o 420:0:s 480:-0.9:o 610:0.4:s 740:0:s
 
 @align-bottom Align Bottom | layout arrange objects vertical
-: Both blocks drop onto the guide.
+: Both blocks jump off the guide and land back on it.
 g line M3 20.75 H21
 a body+accent R 5 3.75 5 13.5 1.5
 b body+accent R 14 8.75 5 8.5 1.5
-> a y 0:-2.5 240:0.4:i 360:-0.3:o 460:0:i
-> b y 0:-5.5 320:0.4:i 440:-0.5:o 560:0:i
-> a,b o 0:0 70:1:l
+> a y 0:0 170:-1.4:io 320:0.5:i 430:-0.4:o 540:0:s
+> b y 0:0 60:0 240:-4:io 420:0.5:i 530:-0.5:o 650:0:s
+> a sy@7.5,17.2 0:1 300:1.04:i 370:0.9:c 490:1.03:s 600:1:s
+> b sy@16.5,17.2 0:1 400:1.06:i 470:0.86:c 590:1.04:s 700:1:s
+> g by@12,20.8 0:0 310:0 370:0.7:o 420:0:s 480:0.9:o 610:-0.4:s 740:0:s
 
 @align-middle Align Middle | layout arrange objects vertical center
-: Both blocks settle on the centre line.
+: Both blocks slip off the line and swing back onto it.
 g line M2.5 12 H21.5
 a body+halo+accent R 5.75 4.5 4.5 15 1.5
 b body+halo+accent R 13.75 7 4.5 10 1.5
-> a y 0:-3 380:0:b
-> b y 0:4 440:0:b
-> a,b o 0:0 90:1:l
+> a y 0:0 180:-2.2:io 380:1:io 520:-0.4:s 640:0:s
+> b y 0:0 180:3:io 380:-1.2:io 520:0.4:s 640:0:s
+> a,b sx@12,12 0:1 280:0.96:s 420:1.03:s 640:1:s
+> g sx@12,12 0:1 180:0.92:io 380:1.02:io 520:1:s
 
 @group Group | combine objects selection
 : The frame draws round both shapes.
@@ -385,23 +430,26 @@ f line+accent M3 6.5 V3 H6.5 M17.5 3 H21 V6.5 M21 17.5 V21 H17.5 M6.5 21 H3 V17.
 > f s@12,12 0:1 160:1.12:s 420:0.95:io 580:1:s
 > a x 0:0 160:-0.6:s 440:0:io 580:0
 > b x 0:0 160:0.6:s 440:0:io 580:0
+> a,b s@12,12 0:1 160:0.92:io 380:1.06:o 520:0.98:s 640:1:s
 
 @ungroup Ungroup | separate detach objects
-: The two shapes come free of each other.
+: The bond breaks and the shapes spring clear of each other.
 a body+accent R 3 3 8 8 2
 b body+accent R 13 13 8 8 2
-> a x 0:1.75 420:0:b
-> a y 0:1.75 420:0:b
-> b x 0:-1.75 420:0:b
-> b y 0:-1.75 420:0:b
-> a,b o 0:0 60:1:l
+> a x 0:0 140:1.6:io 200:1.6 330:-1:o 470:0.3:s 580:0:s
+> a y 0:0 140:1.6:io 200:1.6 330:-1:o 470:0.3:s 580:0:s
+> b x 0:0 140:-1.6:io 200:-1.6 330:1:o 470:-0.3:s 580:0:s
+> b y 0:0 140:-1.6:io 200:-1.6 330:1:o 470:-0.3:s 580:0:s
+> a rot@c 0:0 200:0 340:-9:o 500:4:s 640:0:s
+> b rot@c 0:0 200:0 340:9:o 500:-4:s 640:0:s
 
 @union Union | boolean combine merge shapes pathfinder
-: Two outlines become one.
+: The seam melts away and the outline takes a breath.
 u body+accent M3 5~2 V3~2 H15~2 V9 H21~2 V21~2 H9~2 V15 H3~2 Z
 i detail+thin+hidden M9 15 V9 H15 M15 9 V15 H9
-> i o 0:0 120:1:l 360:1 620:0:l
-> u s@12,12 0:1 360:1 480:1.05:o 700:1:s
+> i o 0:0 120:1:l 340:1 560:0:l
+> i s@12,12 0:0.5 180:1.1:o 340:1:s 560:1.5:io
+* u pop .1 @12,12 +240
 
 @subtract Subtract | boolean cut minus shapes pathfinder
 : The second shape is lifted out and takes a bite with it.
@@ -410,9 +458,10 @@ c line+accent M15 12 V9 H21~2 V21~2 H9~2 V15 H12
 > c x 0:0 260:1.2:o 460:1.2 700:0:io
 > c y 0:0 260:1.2:o 460:1.2 700:0:io
 > c o 0:1 260:0.4:l 460:0.4 700:1:l
+> u s@3,3 0:1 200:0.97:s 420:1.03:s 600:1:s
 
 @spray Spray Paint | graffiti airbrush color can
-: Short bursts leave the nozzle.
+: The can is shaken, pressed, and mists.
 b body R 9 9.5 9.5 11.75 2.2
 c body M11 9.5 V7~1.8 V5.5~1.8 H16.5~1.8 V9.5 Z
 n line M12 5.5 V3.25 H15.5
@@ -420,19 +469,20 @@ d1 dot+accent O 7.5 4 1
 d2 dot+accent O 4.25 2.75 1
 d3 dot+accent O 4.25 5.75 1
 d4 dot+accent O 7 7 0.8
-> d1,d4 s@11.5,4.5 0:1 100:0.3:h 320:1:o
-> d2,d3 s@11.5,4.5 0:1 100:0.3:h 180:0.3 440:1:o
-> d1,d4 o 0:1 100:0:l 180:1:l
-> d2,d3 o 0:1 100:0:l 200:0 300:1:l
-> n y 0:0 90:0.8:o 440:0.8 560:0:s
+> b,c,n rot@14,21.2 0:0 70:-5:s 140:5:s 210:-5:s 290:4:s 380:0:s
+> n y 0:0 380:0 460:0.9:o 600:0.7:s 720:0:s
+> d1,d2,d3,d4 s@11,5 0:1 90:0.6:io 420:0.6 600:1.2:o 760:1:s
+> d1,d2,d3,d4 o 0:1 90:0.15:l 400:0.15 520:1:l
 
 @rotate-object Rotate | turn transform angle object
-: The square is turned a quarter.
+: The square is swung a quarter turn, and its corner knocks.
 b body R 4.5 9.5 11 11 2.2
 a line+accent M12 4.25 C16.5 4.25 20 7.6 20 12
 t line+accent M14.5 1.75 L12 4.25~0.5 L14.5 6.75
-> b rot!@10,15 0:0 480:-90:b
-> a trim0 0:0 60:0.98:h 480:0:o
+* b spin -90 @10,15
+> b s@10,15 0:1 130:1.03:io 400:0.86:s 640:0.98:s 800:1:s
+* a draw 160 420
+> t rot@12,4.2 0:0 160:-12:io 560:10:io 700:-4:s 820:0:s
 
 @scale-object Scale | resize transform enlarge handle
 : The corner is dragged and the shape follows.
@@ -444,18 +494,20 @@ t line+accent M15.25 3.25 H20.75~0.6 V8.75
 > l,t y 0:0 260:1.6:io 640:0:b
 
 @skew Skew | shear transform distort slant
-: The top edge slides over the bottom one.
+: The top is shoved over the bottom, held, and springs back.
 b body+accent M8.5 6.5~1.2 H21~1.2 L15.5 17.5~1.2 H3~1.2 Z
 a line M4 3 H9.5
 c line M14.5 21 H20
-> b sx@12,17.5 0:1 240:0.9:io 560:1:b
-> a x 0:0 240:-1.2:io 560:0:b
-> c x 0:0 240:1.2:io 560:0:b
+> b kx@12,17.5 0:0 120:-6:io 330:16:io 430:13:s 640:-6:io 760:2:s 860:0:s
+> a x 0:0 120:-0.6:io 330:2:io 430:1.7:s 640:-0.5:io 760:0:s
+> c x 0:0 120:0.6:io 330:-2:io 430:-1.7:s 640:0.5:io 760:0:s
 
 @component-set Variants | component states design system
-: The property switches between its variants.
+: The variants hop over one another and swap.
 f line M9 2.75 H6~3 H2.75~3 V6 M2.75 9.5 V14.5 M2.75 18 V21.25~3 H6 M9.5 21.25 H14.5 M18 21.25 H21.25~3 V18 M21.25 14.5 V9.5 M21.25 6 V2.75~3 H18 M14.5 2.75 H12.5
 a body+accent N 8 12 2.7 4 0 0.6
 b body N 16 12 2.7 4 0 0.6
-> a x 0:0 360:8:io 361:0:h 640:0
-> b x 0:0 360:-8:io 361:0:h 640:0
+> a x 0:0 110:-0.5:io 480:8.5:io 580:8:s 581:0:h 680:0
+> b x 0:0 110:0.5:io 480:-8.5:io 580:-8:s 581:0:h 680:0
+> a y 0:0 110:0.3:io 300:-2.6:r 480:0.3:f 580:0:s
+> b y 0:0 110:-0.3:io 300:2.6:r 480:-0.3:f 580:0:s

@@ -1,20 +1,22 @@
 # weather | Weather | World
 
 @rain Rain | weather forecast shower cloud
-: Drops fall one after another.
+: The cloud is wrung out and the drops fall in turn.
 c body M7 15 C4.4 15 2.5 13.2 2.5 11 C2.5 8.9 4.1 7.2 6.3 7 C6.8 4.4 9.2 2.5 12.2 2.5 C15.2 2.5 17.7 4.6 18.1 7.4 C20.2 7.6 21.75 9.2 21.75 11.2 C21.75 13.4 19.9 15 17.6 15 Z
 a line+accent M8 18 L7 21
 b line+accent M12.5 18 L11.5 21
 d line+accent M17 18 L16 21
-> a trim0 0:0 180:0.96:i 181:0:h
+> c sx@12,15 0:1 130:1.05:io 330:0.95:io 520:1.03:s 700:0.99:s 860:1:s
+> c sy@12,15 0:1 130:0.94:io 330:1.05:io 520:0.97:s 700:1.01:s 860:1:s
+> a trim0 0:0 180:1:i 181:0:h
 > a trim 0:1 181:0:h 420:1:o
-> b trim0 0:0 120:0 300:0.96:i 301:0:h
-> b trim 0:1 301:0:h 540:1:o
-> d trim0 0:0 60:0 240:0.96:i 241:0:h
-> d trim 0:1 241:0:h 480:1:o
+> b trim0 0:0 140:0 320:1:i 321:0:h
+> b trim 0:1 321:0:h 560:1:o
+> d trim0 0:0 70:0 250:1:i 251:0:h
+> d trim 0:1 251:0:h 490:1:o
 
 @snow Snow | weather winter cold freeze
-: The flake turns a sixth and lands on itself.
+: The flake tumbles down on the air and turns onto itself.
 a line+accent M12 2.75 V21.25
 b line+accent M4 7.4 L20 16.6
 c line+accent M20 7.4 L4 16.6
@@ -24,74 +26,85 @@ b1 line M4.3 10.8 L7.9 9.6~0.4 L7.1 6
 b2 line M19.7 13.2 L16.1 14.4~0.4 L16.9 18
 c1 line M16.9 6 L16.1 9.6~0.4 L19.7 10.8
 c2 line M7.1 18 L7.9 14.4~0.4 L4.3 13.2
-> a,b,c,a1,a2,b1,b2,c1,c2 rot!@12,12 0:0 700:60:io
+> a,b,c,a1,a2,b1,b2,c1,c2 rot!@12,12 0:0 130:-10:io 760:128:io 880:117:s 980:120:s
+> a,b,c,a1,a2,b1,b2,c1,c2 x 0:0 250:0.9:s 520:-0.9:s 780:0.3:s 980:0:s
+> a,b,c,a1,a2,b1,b2,c1,c2 s@12,12 0:1 130:0.95:io 450:0.88:s 760:1.03:s 980:1:s
 
 @partly-cloudy Partly Cloudy | sun cloud forecast weather
-: The cloud slides across the sun.
+: The cloud bumps across the sun, and the sun peeps out.
 s line+accent G 9.5 9 3.75 -150 80
 r1 line+accent M9.5 3 V2.1
 r2 line+accent M5.25 4.75 L4.6 4.1
 r3 line+accent M3.5 9 H2.6
 r4 line+accent M13.75 4.75 L14.4 4.1
 c body+halo M8.5 20.5 C6.4 20.5 4.75 19 4.75 17 C4.75 15.1 6.2 13.6 8.1 13.5 C8.6 11.1 10.8 9.5 13.2 9.5 C15.8 9.5 17.9 11.4 18.2 13.8 C20 14 21.25 15.4 21.25 17.1 C21.25 19 19.7 20.5 17.8 20.5 Z
-> c x 0:0 340:-1.6:io 760:0:io
-> r1,r2,r3,r4 o 0:1 340:0.25:s 760:1:s
+> c x 0:0 120:0.6:io 440:-2:io 560:-1.6:s 860:0.3:io 960:0:s
+> c sx@13,20.5 0:1 120:0.97:io 440:1.04:s 560:0.97:s 700:1.02:s 960:1:s
+> s,r1,r2,r3,r4 rot@9.5,9 0:0 440:-16:io 860:4:io 960:0:s
+> r1,r2,r3,r4 s@9.5,9 0:1 160:1.08:s 440:0.86:io 720:1.14:o 860:0.97:s 960:1:s
 
 @wind Wind | breeze air gust weather
-: Three gusts blow through in turn.
+: Three gusts blow through and their tails curl.
 a line+accent M3 8.5 H13.5 C15.4 8.5 16.5 7.3 16.5 5.8 C16.5 4.3 15.4 3.25 14 3.25 C12.8 3.25 11.9 4 11.6 5
 b line+accent M3 12.5 H18 C20 12.5 21.25 11.3 21.25 9.7 C21.25 8.1 20 7 18.6 7
 c line+accent M3 16.5 H11.5 C13.4 16.5 14.5 17.6 14.5 19 C14.5 20.4 13.5 21.25 12.2 21.25 C11.1 21.25 10.3 20.6 10 19.7
-> a trim0 0:0 220:0.96:i 221:0:h
-> a trim 0:1 221:0:h 560:1:o
-> b trim0 0:0 120:0 340:0.96:i 341:0:h
-> b trim 0:1 341:0:h 700:1:o
-> c trim0 0:0 60:0 280:0.96:i 281:0:h
-> c trim 0:1 281:0:h 640:1:o
+* a draw 120 440
+* b draw 120 440 +70
+* c draw 120 440 +150
+> a x 0:0 260:-0.7:s 480:0.9:s 700:0:s
+> b x 0:0 70:0 330:-0.7:s 550:0.9:s 780:0:s
+> c x 0:0 150:0 410:-0.7:s 630:0.9:s 860:0:s
 
 @thunderstorm Thunderstorm | lightning storm weather
-: The bolt strikes out of the cloud.
+: The cloud clenches, the bolt strikes, and the sky shakes.
 c body M7 14.5 C4.4 14.5 2.5 12.8 2.5 10.7 C2.5 8.7 4.1 7.1 6.3 6.9 C6.8 4.4 9.2 2.5 12.2 2.5 C15.2 2.5 17.7 4.6 18.1 7.3 C20.2 7.5 21.75 9 21.75 11 C21.75 13 19.9 14.5 17.6 14.5 Z
 b line+halo+accent M13 11.5 L9.75 16.5~0.6 H14~0.6 L11 21.5
-> b trim 0:0 80:0 220:1:i
-> b o 0:1 220:1 300:0.2:l 360:1:h 460:0.5:l 600:1:l
-> c x 0:0 200:0 260:-0.5:o 340:0.5:s 440:0:s
+> c sx@12,14 0:1 160:1.05:io 280:0.94:i 420:1.04:o 560:0.99:s 680:1:s
+> c sy@12,14 0:1 160:0.94:io 280:1.06:i 420:0.97:o 560:1.01:s 680:1:s
+> b y 0:0 160:-1.2:io 280:1:i 390:-0.3:s 500:0:s
+> b sy@12,11.5 0:1 160:0.75:io 280:1.12:i 400:0.94:s 520:1:s
+> b o 0:1 290:1 350:0.35:l 420:1:l 500:0.5:l 590:1:l 680:1
+> c x 0:0 280:0 340:-0.6:s 410:0.6:s 480:-0.3:s 560:0:s
 
 @fog Fog | mist haze weather visibility
-: The banks drift past each other.
+: The banks drift past each other and thin out.
 c line M6.5 11.5 C4.2 11.2 2.75 9.8 2.75 8 C2.75 6.2 4.2 4.9 6 4.8 C6.6 3.2 8.6 2.25 10.8 2.5 C13 2.75 14.6 4 15.2 5.8 C18.4 5.4 21 7 21 9 C21 10.4 19.8 11.4 18 11.5
 a line+accent M3.5 14.75 H15
 a2 line+accent M18.5 14.75 H20.5
 b line M3.5 18 H6
 b2 line M9.5 18 H20.5
 d line+accent M6 21.25 H17
-> a,a2 x 0:0 400:1.4:s 860:0:s
-> b,b2 x 0:0 400:-1.4:s 860:0:s
-> d x 0:0 460:1.8:s 860:0:s
+> a,a2 x 0:0 230:-1.7:s 540:1.4:s 860:0:s
+> b,b2 x 0:0 60:0 290:1.7:s 600:-1.4:s 920:0:s
+> d x 0:0 120:0 350:-1.7:s 660:1.4:s 980:0:s
+> a,a2,d o 0:1 290:0.55:s 600:1:s
+> c sx@12,11.5 0:1 230:1.03:s 540:0.98:s 860:1:s
+> c x 0:0 260:0.7:s 580:-0.5:s 860:0:s
 
 @tornado Tornado | cyclone hurricane twister storm
-: The funnel sways from its tip.
+: The funnel whips round its tip, the top trailing the foot.
 a line+accent M3 4.25 C8 6 16 6 21 4.25
 b line+accent M5.75 8.75 C10 10.2 15.4 10.2 19.75 8.75
 c line+accent M9 13 C12 14 15 14 18 13
 d line+accent M11 17 C12.6 17.6 14 17.6 15.25 17
 e line+accent M11.25 20.75 H12.75
-> a x 0:0 200:1.4:s 440:-1.4:s 680:0:s 860:0
-> b x 0:0 60:0 260:1.4:s 500:-1.4:s 740:0:s 860:0
-> c x 0:0 120:0 320:1.2:s 560:-1.2:s 800:0:s 860:0
-> d x 0:0 180:0 380:0.8:s 620:-0.8:s 860:0:s
+> e x 0:0 120:-1.2:s 300:1.2:s 480:-1:s 660:0.6:s 820:0:s
+> d x 0:0 40:0 170:-1.4:s 350:1.4:s 530:-1.1:s 710:0.6:s 870:0:s
+> c x 0:0 80:0 220:-1.5:s 400:1.5:s 580:-1.1:s 760:0.6:s 920:0:s
+> b x 0:0 120:0 270:-1.3:s 450:1.3:s 630:-0.9:s 810:0.4:s 970:0:s
+> a x 0:0 160:0 320:-0.9:s 500:0.9:s 680:-0.6:s 860:0.3:s 1020:0:s
+> a,b,c,d sx@12,12 0:1 260:0.86:s 480:1.05:s 700:0.94:s 940:1:s
 
 @rainbow Rainbow | colorful pride weather sky
-: The bands are painted from the outside in.
+: The bands spring up from the ground, outside in.
 a line+accent M2.75 18.5 V18 A9.25 0 1 21.25 18 V18.5
 b line M6.5 18.5 V18 A5.5 0 1 17.5 18 V18.5
 c line+accent M10.25 18.5 V18 A1.75 0 1 13.75 18 V18.5
-> a trim 0:0 420:1:p
-> b trim 0:0 160:0 540:1:p
-> c trim 0:0 320:0 640:1:p
+* a,b,c draw:90 110 340
+> a,b,c sy@12,18.5 0:1 130:0.92:io 360:1.06:o 520:0.97:s 660:1.01:s 780:1:s
 
 @sunrise Sunrise | morning dawn day golden hour
-: The sun clears the horizon.
+: The sun dips below the line and bursts up over it.
 h line M2.75 17.5 H21.25
 h2 line M7 21 H17
 s line+accent+clip:1,1,22,16.5 O 12 17.5 4.75
@@ -99,12 +112,14 @@ r1 line+accent M12 9.5 V7
 r2 line+accent M6.4 11.8 L4.7 10.1
 r3 line+accent M17.6 11.8 L19.3 10.1
 a line+accent M9.75 4.25 L12 2.25~0.4 L14.25 4.25
-> s y 0:0 160:4.5:i 520:0:o
-> r1,r2,r3 trim 0:0 420:0 640:1:o
-> a y 0:0 300:0 480:-0.6:o 700:0:s
+> s y 0:0 180:4:io 240:4 500:-0.8:o 640:0.2:s 740:0:s
+> r1 y 0:0 200:2:io 260:2 540:-0.7:o 680:0:s
+> r1,r2,r3 s@12,17.5 0:1 180:0.75:io 280:0.75 540:1.12:o 680:0.98:s 780:1:s
+> a y 0:0 140:1.6:io 280:1.6 460:-0.6:o 600:0:s
+> h sx@12,17.5 0:1 180:1.03:s 460:0.98:s 640:1:s
 
 @sunset Sunset | evening dusk golden hour
-: The sun goes down and its rays draw in.
+: The sun sinks, the rays fold in, and it swells once more.
 h line M2.75 17.5 H21.25
 h2 line M7 21 H17
 s line+accent+clip:1,1,22,16.5 O 12 17.5 4.75
@@ -112,31 +127,35 @@ r1 line+accent M12 9.5 V7.5
 r2 line+accent M6.4 11.8 L4.7 10.1
 r3 line+accent M17.6 11.8 L19.3 10.1
 a line+accent M9.75 2.75 L12 4.75~0.4 L14.25 2.75
-> s y 0:0 420:2.6:io 560:2.6 880:0:io
-> r1,r2,r3 trim 0:1 320:0.1:i 600:0.1 880:1:o
-> a y 0:0 200:0.6:o 420:0:s 880:0
+> s y 0:0 110:-0.7:io 400:4:io 500:4 760:-0.3:io 860:0:s
+> r1,r2,r3 s@12,17.5 0:1 110:1.06:io 400:0.65:io 500:0.65 760:1.04:io 860:1:s
+> r1 y 0:0 400:2:io 500:2 760:0:io
+> a y 0:0 110:-0.5:io 340:1.6:io 500:1.3 740:-0.2:io 860:0:s
+> h sx@12,17.5 0:1 400:1.04:s 760:1:s
 
 @night-sky Clear Night | moon stars sky weather
-: The stars come out beside the moon.
+: The moon rocks and the stars twinkle round it.
 m body G 11 13 8.25 100 350 A7.2 0 0 19.12 14.43 Z
 a body+accent K 17.5 6 3.25
 b dot+accent O 21 11.5 0.95
-> a s@17.5,6 0:1 140:0.2:s 420:1:b
-> a rot!@17.5,6 0:0 140:0 420:90:o
-> b s@21,11.5 0:1 140:0.2:s 280:0.2 540:1:b
-> m rot@11,13 0:0 300:-4:s 640:0:s
+> m rot@11,13 0:0 160:-7:io 440:7:s 680:-3:s 860:0:s
+* a spin 90 @17.5,6
+> a s@17.5,6 0:1 130:0.8:io 420:0.6:s 640:1.2:o 780:0.96:s 880:1:s
+* b beat .5 @c +240
 
 @humidity Humidity | drop water moisture percent
-: Two drops gather, the small one first.
+: The drops swell, wobble and run together.
 a body+accent M9.5 5.5 C12.6 9 14.75 11.6 14.75 14.6 C14.75 18 12.4 20.75 9.5 20.75 C6.6 20.75 4.25 18 4.25 14.6 C4.25 11.6 6.4 9 9.5 5.5 Z
 b body M17.75 2.75 C19.4 4.7 20.5 6 20.5 7.6 C20.5 9.3 19.3 10.5 17.75 10.5 C16.2 10.5 15 9.3 15 7.6 C15 6 16.1 4.7 17.75 2.75 Z
 s detail+accent M7.25 14.5 C7.25 16.2 8.2 17.5 9.5 17.75
-> b s@17.75,2.75 0:0 260:1:b
-> a sy@9.5,5.5 0:1 200:0.9:s 440:1.06:o 680:1:s
-> s trim 0:0 340:0 640:1:p
+* b pop .16 @17.8,10.5
+* a pop .1 @9.5,20.8 +120
+> a,s kx@9.5,20.8 0:0 200:-5:s 380:5:s 560:-3:s 720:0:s
+> b y 0:0 160:-0.7:s 380:0.7:s 560:0:s
+* s draw 100 260 +240
 
 @hot-weather Heat | hot temperature sun thermometer
-: The mercury climbs beside the sun.
+: The mercury shoots up and the sun throbs beside it.
 t body M6 13.6 V5.25~2.5 V2.75~2.5 H11~2.5 V13.6 C12.3 14.4 13 15.7 13 17.1 C13 19.5 11 21.25 8.5 21.25 C6 21.25 4 19.5 4 17.1 C4 15.7 4.7 14.4 6 13.6 Z
 b pip+accent O 8.5 17 1.8
 l detail+accent M8.5 17 V7
@@ -144,11 +163,13 @@ s line+accent G 15.5 8 2.9 0 180
 r1 line+accent M18.6 3.4 L19.6 2.4
 r2 line+accent M20.6 8 H22
 r3 line+accent M18.6 12.6 L19.6 13.6
-> l sy@8.5,17 0:1 160:0.35:i 640:1:io
-> r1,r2,r3 trim 0:0 480:0 700:1:o
+> l sy@8.5,17 0:1 140:0.4:io 420:1.12:o 540:0.94:s 660:1.04:s 780:1:s
+> b s@c 0:1 140:0.8:io 420:1.2:o 600:0.96:s 740:1:s
+> s s@17,8 0:1 300:0.9:io 480:1.12:o 640:1:s
+* r1,r2,r3 pulse .25 .3 @17,8 +300
 
 @snowman Snowman | winter christmas snow cold
-: He tips his head.
+: He tips his head, looks round, and waves.
 h body+accent O 12 6.75 3.75
 b body O 12 15.75 5.5
 e1 pip+accent O 10.75 6.25 0.7
@@ -157,11 +178,13 @@ k1 pip O 12 14 0.8
 k2 pip O 12 17.25 0.8
 a1 line M6.6 14 L3 11
 a2 line M17.4 14 L21 11
-> h,e1,e2 rot@12,10.5 0:0 220:-13:io 420:-13 700:0:b
-> a2 rot@17.4,14 0:0 220:-14:io 420:10:s 700:0:s
+> h,e1,e2 rot@12,10.5 0:0 120:5:io 340:-17:io 470:-13:s 560:-13 760:4:io 880:0:s
+> e1,e2 x 0:0 340:-0.6:io 560:-0.6 760:0.2:io 880:0:s
+> a2 rot@17.4,14 0:0 120:8:io 300:-26:io 430:8:io 560:-22:io 720:6:s 860:0:s
+> a1 rot@6.6,14 0:0 340:7:io 760:-3:io 880:0:s
 
 @uv-index UV Index | sun protection skin sunscreen
-: The rays reach down towards the letters.
+: The rays beat down and the letters bake.
 s line+accent G 12 9.75 4 -90 90
 r1 line+accent M12 3 V2.25
 r2 line+accent M6.9 4.9 L6 4
@@ -170,6 +193,7 @@ r4 line+accent M5 9.75 H3.75
 r5 line+accent M19 9.75 H20.25
 u line M5.75 14 V18 C5.75 19.9 6.8 21 8.4 21 C10 21 11 19.9 11 18 V14
 v line M13.5 14 L16.1 21~0.6 L18.75 14
-> r1,r2,r3,r4,r5 s@12,9.75 0:1 160:0.8:s 380:1.14:o 620:1:s
-> u trim 0:0 340:1:p
-> v trim 0:0 220:0 520:1:p
+* r1,r2,r3,r4,r5 pulse .2 .3 @12,9.8
+> s s@12,9.8 0:1 110:0.88:io 260:1.12:o 420:0.97:s 540:1:s
+> u,v sy@12,21 0:1 200:1 330:0.88:c 470:1.05:s 600:1:s
+* u,v draw:100 110 260 +100

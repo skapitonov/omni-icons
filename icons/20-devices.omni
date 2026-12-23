@@ -1,115 +1,132 @@
 # devices | Devices | Work
 
 @laptop Laptop | computer notebook macbook device
-: The lid opens and the screen wakes.
+: The lid drops, then springs open and the screen wakes.
 s body+accent M4.5 15.75 V7~3 V4~3 H19.5~3 V15.75 Z
 b line M2.5 19 H21.5
 b2 line M4.5 15.75 L2.5 19 M19.5 15.75 L21.5 19
 c detail+accent M10 8.5 H14
-> s sy@12,15.75 0:1 80:0.1:i 420:1:o 620:1
-> c sx@12,8.5 0:1 80:0:l 400:0 620:1:b
+> s sy@12,15.75 0:1 90:1.03:io 260:0.12:i 340:0.12 540:1.08:o 660:0.97:s 760:1:s
+> c sy@12,15.75 0:1 90:1.03:io 260:0.12:i 340:0.12 540:1.08:o 660:0.97:s 760:1:s
+> c sx@12,8.5 0:1 260:0.4:i 480:0.4 660:1.3:o 780:1:s
+> b,b2 y 0:0 250:0 320:0.6:o 440:0:s
 
 @desktop Desktop | computer monitor imac screen device
-: A window opens on the screen.
+: A window springs open on the screen and the stand bounces.
 s body R 2.5 3.5 19 13 3.25
 n line M12 16.5 V20.5
 f line M8 20.5 H16
 w detail+accent R 7 6.75 10 6.5 1.4
-> w s@7,13.25 0:1 120:0.2:i 440:1.04:o 600:1:s
+> w s@7,13.25 0:1 90:1.04:io 260:0.25:io 320:0.25 500:1.1:o 630:0.96:s 740:1:s
+* s,w thud .035 @b:s +440
+> n sy@12,20.5 0:1 440:1 520:0.8:o 640:1.1:s 760:1:s
 
 @phone-device Smartphone | mobile iphone android device
-: A notification drops from the top and taps back.
+: A notification drops in and the phone buzzes.
 b body R 6 2.5 12 19 3.4
 i detail M10.5 18.5 H13.5
 n glyph+accent R 8.75 5.5 6.5 3 1.2
-> n y 0:0 160:-1.2:i 420:0.6:o 600:0:s
-> n s@12,7 0:1 160:0.6:i 420:1.04:o 600:1:s
-> b rot@12,12 0:0 420:0 480:-2:o 560:2:s 660:0:s
+> n y 0:0 120:-0.6:io 300:1.2:o 430:-0.3:s 540:0:s
+> n sx@12,7 0:1 120:0.6:io 300:1.12:o 430:0.96:s 540:1:s
+> b,i,n rot@12,12 0:0 260:0 310:-4:s 370:4:s 430:-4:s 490:3:s 560:-2:s 640:0:s
 
 @tablet Tablet | ipad device screen
-: It turns to landscape and back.
+: It is swung round to landscape, looked at, and swung back.
 b body+accent R 4.75 2.75 14.5 18.5 3.25
 i detail+accent M10.5 18 H13.5
-> b,i rot@12,12 0:0 320:90:io 540:90 880:0:io
+> b,i rot@12,12 0:0 110:-8:io 420:98:io 530:87:s 610:90:s 680:90 960:-7:io 1060:3:s 1130:0:s
+> b,i s@12,12 0:1 260:0.9:s 420:1:s 820:0.9:s 960:1:s 1130:1
+> i sx@c 0:1 530:1.4:s 680:1.4 960:1:io
 
 @smartwatch Watch | smartwatch wearable apple watch
-: The hands sweep to the hour.
+: The hands sweep to the hour and the strap flexes.
 b1 line M8.5 6 L9.25 2.5 H14.75 L15.5 6
 b2 line M8.5 18 L9.25 21.5 H14.75 L15.5 18
 c body R 5.5 6 13 12 3.75
 h detail+accent M12 9 V12~0.4 L14 13.25
 k line M20.75 10.75 V13.25
-> h rot!@12,12 0:0 760:360:s
-> k y 0:0 200:-0.6:s 500:0.6:s 760:0:s
+> h rot!@12,12 0:0 110:-14:io 700:370:io 800:356:s 880:360:s
+> k y 0:0 110:0.8:io 420:-0.8:io 700:0.5:io 880:0:s
+> b1 y 0:0 700:0 780:-0.7:o 900:0:s
+> b2 y 0:0 700:0 780:0.7:o 900:0:s
+> c s@12,12 0:1 690:1 770:1.05:o 900:1:s
 
 @vr-headset VR Headset | virtual reality vision goggles
-: The strap tightens and the view lights.
+: The strap tightens, and the view pops with depth.
 b body M4.75 7.5~3.5 H19.25~3.5 C20.6 7.5 21.5 8.6 21.5 10 V14.5 C21.5 16.4 20.2 17.75 18.4 17.75 H16.4 C14.4 17.75 13.6 15.5 12 15.5 C10.4 15.5 9.6 17.75 7.6 17.75 H5.6 C3.8 17.75 2.5 16.4 2.5 14.5 V10 C2.5 8.6 3.4 7.5 4.75 7.5 Z
 l glyph+accent O 8 12 1.6
 r glyph+accent O 16 12 1.6
 t line M6 7.5 C7.4 5.4 9.6 4.25 12 4.25 C14.4 4.25 16.6 5.4 18 7.5
-> t sy@12,7.5 0:1 160:0.7:s 400:1:o
-> l,r s@12,12 0:1 160:0.75:s 420:1.08:o 640:1:s
-> l,r o 0:1 160:0.3:s 420:1:o
+> t sy@12,7.5 0:1 120:1.3:io 290:0.8:io 420:1.05:s 540:1:s
+> b,l,r sx@12,12.6 0:1 120:1.02:io 290:0.95:io 430:1.03:o 560:1:s
+* l pop .35 @8,12 +260
+* r pop .35 @16,12 +260
+> l x 0:0 300:0.8:s 480:-0.6:s 640:0:s
+> r x 0:0 300:-0.8:s 480:0.6:s 640:0:s
 
 @webcam Webcam | camera video stream meeting
-: The lens looks left, then right.
+: The lens looks left, then right, then straight at you.
 b body O 12 10.25 7.5
 l detail O 12 10.25 3.6
 p pip+accent O 12 10.25 1.2
 s line M8 17 L6.5 21.25 H17.5 L16 17
-> p x 0:0 200:-1.5:io 360:-1.5 600:1.5:io 740:1.5 940:0:io
+> p x 0:0 80:0.3:io 280:-2:io 360:-1.8:s 420:-1.8 660:2:io 740:1.8:s 800:1.8 980:-0.2:io 1060:0:s
+> b,l,p rot@12,17.8 0:0 280:-6:io 420:-6 660:6:io 800:6 980:-1:io 1060:0:s
+> l s@12,10.3 0:1 980:1 1040:1.12:o 1160:1:s
+> p s@12,10.3 0:1 980:1 1060:1.4:o 1180:1:s
 
 @router Router | wifi network internet modem
-: The antennas send and the lights answer.
+: The antenna whips, waves go out, and the lights answer.
 b body R 2.75 13.5 18.5 7 2.5
 d1 pip+accent O 6.75 17 0.9
 d2 pip+accent O 9.75 17 0.9
 a line M17.5 13.5 V8.5
 w1 line+accent G 17.5 8 3 -48 48
 w2 line+accent G 17.5 8 5.75 -45 45
-> w1 o 0:1 80:0:l 200:0 320:1:l
-> w2 o 0:1 80:0:l 320:0 440:1:l
-> d1 o 0:1 440:1 500:0.1:h 580:1:h 700:1
-> d2 o 0:1 540:1 600:0.1:h 680:1:h 780:1
+> a rot@17.5,13.5 0:0 90:-16:io 220:13:s 350:-9:s 480:5:s 620:0:s
+* w1,w2 pulse:110 .2 .1 @17.5,8.5 +120
+* d1,d2 pop:110 .5 @c +320
 
 @usb USB Drive | flash stick memory storage
-: The stick slides into the port.
+: The stick backs off, slides into the port, and clicks.
 b body M7 9 H17 V18.5~3.4 V21.5~3.4 H7~3.4 V18.5~3.4 Z
 c body+accent M8.75 9 V2.75~0.6 H15.25~0.6 V9 Z
 p1 detail+accent M11 5.25 V6.25
 p2 detail+accent M13 5.25 V6.25
-> b,c,p1,p2 y 0:0 140:1:s 340:-1.4:i 520:-1.4 740:0:io
+> b,c,p1,p2 y 0:0 170:1.2:io 330:-1.3:i 430:-0.7:o 520:-0.9:s 600:-0.9 760:0.2:io 850:0:s
+> b sy@12,9 0:1 330:1.03:i 390:0.93:c 520:1.02:s 640:1:s
+> p1,p2 s@12,5.7 0:1 330:1 420:1.4:o 560:1:s
 
 @sd-card Memory Card | sd storage camera photo
-: The card clicks in and its contacts shine.
+: The card is pushed in, clicks, and springs up a hair.
 b body M9.4 2.75~0.8 H19~2.75 V21.25~2.75 H5~2.75 V7.2~0.8 Z
 c1 detail+accent M10.5 6 V9
 c2 detail+accent M13 6 V9
 c3 detail+accent M15.5 6 V9
-> b y 0:0 120:-0.8:s 280:0.5:i 420:0:s
-> c1,c2,c3 y 0:0 120:-0.8:s 280:0.5:i 420:0:s
-> c1 trim 0:1 280:0.05:h 420:1:o
-> c2 trim 0:1 280:0.05:h 360:0.05 500:1:o
-> c3 trim 0:1 280:0.05:h 440:0.05 580:1:o
+> b,c1,c2,c3 y 0:0 130:0.9:io 290:-1:i 390:0.3:o 500:0:s
+* b,c1,c2,c3 thud .05 @12,2.8 +270
+* c1,c2,c3 pop:60 .3 @c +300
 
 @hard-drive Hard Drive | storage disk ssd server backup
-: The light blinks while it writes.
+: It chatters while it writes, and the light keeps up.
 t body M6.2 4.5~1.8 H17.8~1.8 L21.25 13.5~2.5 V19.5~2.75 H2.75~2.75 V13.5~2.5 Z
 m detail M3.2 13.5 H20.8
 l pip+accent O 17.25 16.5 1
 d detail+accent M6.5 16.5 H11
-> l o 0:1 80:0.1:h 160:1:h 260:0.1:h 340:1:h 460:0.1:h 620:1:h 760:1
-> d trim 0:0 640:1:l
+* d draw 130 480
+* l beat .6 @c
+> t,m,l,d x 0:0 60:-0.35:s 120:0.35:s 180:-0.35:s 240:0.3:s 300:0:s 400:0 460:-0.35:s 520:0.35:s 580:-0.25:s 660:0:s
 
 @smart-speaker Smart Speaker | home assistant alexa homepod voice
-: The ring wakes and listens.
+: The top lights up, and it bounces along to what it hears.
 b body M6.5 7 V17 C6.5 19.4 9 21.25 12 21.25 C15 21.25 17.5 19.4 17.5 17 V7
 t body+halo+accent E 12 6.5 5.5 3.25
 g1 detail M10 13 V16.5
 g2 detail M14 13 V16.5
-> t sy@12,6.5 0:1 160:0.7:s 380:1.14:o 640:1:s
-> g1,g2 sy@12,14.75 0:1 200:1 320:0.5:s 480:1.3:s 680:1:s
+> t sy@12,6.5 0:1 130:0.65:io 320:1.25:o 460:0.9:s 580:1.08:s 700:1:s
+> g1 sy@10,14.75 0:1 130:0.6:io 280:1.5:o 420:0.6:s 560:1.25:s 720:1:s
+> g2 sy@14,14.75 0:1 180:0.6:io 340:1.5:o 480:0.6:s 620:1.25:s 780:1:s
+> b,t sx@12,21.2 0:1 130:1.04:io 320:0.97:o 460:1.02:s 700:1:s
 
 @drone Drone | quadcopter aerial fly camera
 : The rotors spin up and it lifts.
@@ -124,19 +141,21 @@ c pip O 12 12.5 1
 > r1 sx@5.5,7 0:1 90:0.2:s 180:1:s 270:0.2:s 360:1:s 450:0.2:s 560:1:s 760:1
 > r2 sx@18.5,7 0:1 90:0.2:s 180:1:s 270:0.2:s 360:1:s 450:0.2:s 560:1:s 760:1
 > b,a1,a2,r1,r2,l1,l2,c y 0:0 200:0 460:-1.4:o 760:0:io
+> b,a1,a2,r1,r2,l1,l2,c rot@12,13 0:0 200:-5:io 480:5:io 720:-2:s 900:0:s
 
 @graphics-card Graphics Card | gpu video card hardware gaming
-: The fans spin up.
+: The fans kick, spin up hard, and coast.
 b body R 4.5 6 17 11 2.4
 br line M2.5 4 V20
 f1 detail+accent G 9.4 11.5 2.3 40 320
 f2 detail+accent G 16.6 11.5 2.3 40 320
 p line M8 17 V19.5 H14 V17
-> f1 rot!@9.4,11.5 0:0 860:720:s
-> f2 rot!@16.6,11.5 0:0 860:-720:s
+> f1 rot!@9.4,11.5 0:0 110:-20:io 980:720:io 1080:720
+> f2 rot!@16.6,11.5 0:0 110:20:io 980:-720:io 1080:-720
+> b,br,p,f1,f2 y 0:0 360:0 410:-0.3:s 460:0.3:s 510:-0.3:s 560:0.3:s 610:-0.3:s 660:0.2:s 740:0:s
 
 @calculator Calculator | math numbers finance count
-: Two keys are pressed and the sum appears.
+: Two keys are pressed and the sum rolls in.
 b body R 4.5 2.75 15 18.5 3.25
 s detail+accent M8.5 7.25 H15.5
 k1 pip O 8.75 12 1
@@ -145,9 +164,10 @@ k3 pip O 15.25 12 1
 k4 pip O 8.75 16.25 1
 k5 pip O 12 16.25 1
 k6 pip+accent O 15.25 16.25 1
-> k2 s@12,12 0:1 80:0.5:o 220:1:b
-> k6 s@15.25,16.25 0:1 200:1 280:0.5:o 420:1:b
-> s trim 0:1 80:0:h 380:0 600:1:o
+> k2 s@12,12 0:1 90:0.55:i 230:1.3:o 360:1:s
+> k6 s@15.25,16.25 0:1 200:1 290:0.55:i 430:1.3:o 560:1:s
+> b,s,k1,k2,k3,k4,k5,k6 y 0:0 90:0.5:i 210:-0.1:s 290:0.5:i 420:0:s
+> s trim 0:0 420:0 680:1:o
 
 @charger Charger | power adapter usb-c cable
 : The cable plugs in and power runs up it.
@@ -160,17 +180,21 @@ h body+accent R 17.75 8 3.5 4.5 1
 > c trim 0:0 420:1:io
 > h y 0:0 420:0 520:-0.8:o 700:0:s
 > f o 0:1 80:0.2:l 460:0.2 560:1:l
+> h y 0:0 120:1.2:io 260:-0.5:i 380:0:s
+* f pop .2 @c +400
 
 @smart-tv Smart TV | television screen display hdmi
-: The input changes and the new picture wipes on.
+: The input flips and the new picture wipes on.
 s body R 2.5 4.5 19 13 2.75
 f1 line M7 17.5 L6 20.5
 f2 line M17 17.5 L18 20.5
 a detail+accent M6.5 14 L10.5 9.5~0.6 L13 12~0.6 L17.5 8
-> a trim 0:1 180:0:i 240:0 600:1:p
+* a draw 140 400
+> s,a sy@12,17.5 0:1 110:0.95:io 280:1.03:o 420:0.99:s 540:1:s
+> f1,f2 sy@12,20.5 0:1 110:1.2:io 280:0.9:o 420:1:s
 
 @cpu Processor | chip silicon hardware compute
-: The cores take turns.
+: The cores take turns, each with a kick.
 b body R 4.5 4.5 15 15 3
 a glyph+accent R 8 8 3 3 0.7
 c glyph+accent R 13 8 3 3 0.7
@@ -180,19 +204,24 @@ t1 line M9 4.5 V2.25
 t2 line M15 4.5 V2.25
 u1 line M9 19.5 V21.75
 u2 line M15 19.5 V21.75
-> a o 0:1 100:0.2:l 220:1:l 780:1
-> c o 0:1 160:1 260:0.2:l 380:1:l 780:1
-> d o 0:1 320:1 420:0.2:l 540:1:l 780:1
-> e o 0:1 480:1 580:0.2:l 720:1:l 780:1
+* a,c,d,e pop:130 .3 @c
+> a o 0:1 80:0.25:l 220:1:l 780:1
+> c o 0:1 130:1 210:0.25:l 350:1:l 780:1
+> d o 0:1 260:1 340:0.25:l 480:1:l 780:1
+> e o 0:1 390:1 470:0.25:l 610:1:l 780:1
+> b s@12,12 0:1 140:0.98:s 270:1.02:s 400:0.98:s 530:1.02:s 700:1:s
 
 @trackpad Trackpad | touchpad gesture input
-: Two fingers swipe across the surface.
+: Two fingers swipe across, and the surface gives.
 b body R 2.75 4 18.5 16 3.25
 l detail M2.75 15 H21.25
 m detail M12 15 V20
 f1 pip+accent O 10 9.5 1.3
 f2 pip+accent O 14 9.5 1.3
-> f1,f2 x 0:0 140:-2.4:s 480:3:io 520:3 800:0:io
+> f1,f2 x 0:0 140:-2.8:io 420:3.6:io 500:3.2:s 560:3.2 820:-0.3:io 900:0:s
+> f1,f2 sx@12,9.5 0:1 280:1.12:s 420:0.96:s 690:1.08:s 900:1:s
+> f1,f2 y 0:0 140:0.3:s 280:-0.3:s 560:-0.9:r 760:0:f 900:0
+> b,l,m x 0:0 140:-0.3:io 420:0.5:io 620:-0.1:s 800:0:s
 
 @game-console Game Console | handheld switch gaming play
 : The sticks are nudged in turn.
@@ -203,45 +232,55 @@ j2 pip+accent O 19.4 14 1.2
 > j1 y 0:0 100:-0.9:o 260:0:s 620:0
 > j2 x 0:0 200:0 300:-0.7:o 460:0:s 620:0
 > s sx@12,12 0:1 300:1 420:1.05:o 620:1:s
+> b,s,j1,j2 rot@12,18 0:0 160:-4:s 360:4:s 560:-2:s 740:0:s
+> s s@12,12 0:1 200:1.04:s 420:0.98:s 600:1:s
 
 @socket Socket | outlet power electricity wall
-: The contacts spark as the plug meets them.
+: The contacts widen with fright and spark.
 b body R 3 3 18 18 4.5
 r detail O 12 12 5
 a pip+accent O 10 12 0.9
 c pip+accent O 14 12 0.9
-> a,c s@12,12 0:1 140:0.6:s 320:1.3:o 560:1:s
-> r s@12,12 0:1 200:1 380:1.08:o 620:1:s
+* a pop .4 @c +60
+* c pop .4 @c +60
+> a,c y 0:0 110:0.3:io 240:-0.7:o 400:0:s
+> r s@12,12 0:1 110:0.95:io 270:1.07:o 420:0.98:s 560:1:s
+> b,r,a,c rot@12,12 0:0 110:-3:s 230:3:s 350:-2:s 480:0:s
 
 @battery-low Low Battery | charge power empty warning
-: The last cell blinks.
+: The last cell gasps twice.
 c body R 2.25 7 17 10 3
 t line M21.75 10.75 V13.25
 a detail+accent M6 10.5 V13.5
-> a o 0:1 140:0.1:l 320:1:l 480:0.1:l 660:1:l 820:0.1:l 1000:1:l
+> a o 0:1 170:0.12:l 340:1:l 500:0.12:l 680:1:l 960:1
+> a sy@c 0:1 170:0.5:io 340:1.25:o 500:0.5:io 680:1.2:o 820:1:s
+> c,t,a rot@12,17 0:0 170:3:s 340:-1:s 500:3:s 680:-1:s 820:0:s
 
 @battery-full Full Battery | charged power complete
-: The charge runs to the end and holds.
+: The charge surges to the end, sloshes and holds.
 c body R 2.25 7 17 10 3
 t line M21.75 10.75 V13.25
 f glyph+accent R 5.25 10 11 4 1.2
-> f sx@5.25,12 0:1 100:0.12:i 560:1:o
+* f refillx .12 @5.25,12
+> c,t x 0:0 500:0 600:0.8:o 730:-0.3:s 840:0:s
 
 @signal Signal | cellular bars reception mobile network
-: The bars come back one by one.
+: The bars jump back up, one taller than the last.
 a line+accent M4.5 16.5 V19.5
 b line+accent M9.5 12.5 V19.5
 c line+accent M14.5 8.5 V19.5
 d line+accent M19.5 4.5 V19.5
-> a o 0:1 80:0.2:l 160:0.2 180:1:h 760:1
-> b o 0:1 80:0.2:l 280:0.2 300:1:h 760:1
-> c o 0:1 80:0.2:l 400:0.2 420:1:h 760:1
-> d o 0:1 80:0.2:l 520:0.2 540:1:h 760:1
+> a sy@4.5,19.5 0:1 100:0.3:io 230:1.3:o 340:0.92:s 440:1:s
+> b sy@9.5,19.5 0:1 130:0.2:io 180:0.2 310:1.2:o 430:0.94:s 530:1:s
+> c sy@14.5,19.5 0:1 160:0.15:io 270:0.15 400:1.14:o 520:0.95:s 620:1:s
+> d sy@19.5,19.5 0:1 190:0.1:io 360:0.1 500:1.08:o 630:0.96:s 740:1:s
 
 @airplane-mode Airplane Mode | flight plane offline travel
-: The plane climbs off its line.
+: The plane dips, climbs, banks, and levels out.
 p body+accent M12 2.5 C13.1 2.5 13.75 3.6 13.75 5 V9.25 L21 13.5~0.8 V15.5~0.6 L13.75 13.4 V17.5 L16 19.25~0.5 V20.75~0.5 L12 19.6~0.3 L8 20.75~0.5 V19.25~0.5 L10.25 17.5 V13.4 L3 15.5~0.6 V13.5~0.8 L10.25 9.25 V5 C10.25 3.6 10.9 2.5 12 2.5 Z
-> p y 0:0 140:0.8:s 420:-1.8:o 760:0:io
+> p y 0:0 140:1:io 420:-1.3:io 640:0.5:s 800:0:s
+> p rot@12,12 0:0 140:-5:io 380:10:io 600:-6:s 760:2:s 880:0:s
+> p sx@12,12 0:1 300:0.9:s 480:1.02:s 640:0.95:s 880:1:s
 
 @flashlight Flashlight Off / On | torch light lamp
 : The beam opens out from the lens.
@@ -251,69 +290,80 @@ s pip O 12 15 1
 r line+accent M12 4.5 V2.25 M8 5 L6.75 3.25 M16 5 L17.25 3.25
 > r o 0|1 0-120:l
 > r s@12,8 0.6|1 0-300:o
+> b,s y 0:0 90:0.6:i 220:-0.3:o 340:0:s
+> s s@12,15 0:1 90:0.6:i 230:1.3:o 360:1:s
+> r s@12,8 0:1 180:0.9:io 330:1.14:o 460:0.97:s 560:1:s
 
 @sim-card SIM Card | mobile chip phone carrier esim
-: The card clicks into its tray.
+: The card is drawn back and clicks into its tray.
 b body M5 5.5~2.75 V2.75~2.75 H14.5~0.8 L19 7.25~0.8 V21.25~2.75 H5~2.75 Z
 c detail+accent R 8.5 11 7 6.5 1.4
 l detail+accent M12 11 V17.5
-> b,c,l y 0:0 140:-1.2:s 320:0.6:i 480:0:s
+> b,c,l y 0:0 170:-1.3:io 310:1.2:i 410:-0.3:o 520:0:s
+> b,c,l sy@12,21.2 0:1 300:1.03:i 370:0.94:c 500:1.02:s 620:1:s
+> c,l s@12,14.25 0:1 320:1 430:1.15:o 570:0.97:s 680:1:s
 
 @nfc Contactless | nfc tap pay wireless reader
-: The field spreads from the card.
+: The field ripples out from the card, ring by ring.
 a line+accent G 3.5 12 4 48 132
 b line+accent G 3.5 12 7.6 48 132
 c line+accent G 3.5 12 11.2 50 130
 d line+accent G 3.5 12 14.8 52 128
-> a o 0:1 80:0.1:l 140:0.1 260:1:l
-> b o 0:1 80:0.1:l 240:0.1 360:1:l
-> c o 0:1 80:0.1:l 340:0.1 460:1:l
-> d o 0:1 80:0.1:l 440:0.1 560:1:l
+* a,b,c,d pulse:80 .1 .12 @5,12
 
 @vibrate Vibrate | silent phone haptic buzz
-: The phone buzzes between its marks.
+: The phone buzzes hard between its marks.
 p body R 7.5 3.5 9 17 2.8
 h detail M11.25 17 H12.75
 a line+accent M4.25 7.5 V16.5
 b line+accent M19.75 7.5 V16.5
 c line M1.75 10 V14 M22.25 10 V14
-> p,h x 0:0 50:-0.9:s 110:0.9:s 170:-0.9:s 230:0.9:s 290:-0.6:s 350:0.6:s 440:0:s
-> a,b sy@12,12 0:1 110:0.7:s 230:1.1:s 350:0.8:s 500:1:s
+> p,h x 0:0 45:-1.1:s 95:1.1:s 145:-1.1:s 195:1.1:s 245:-1:s 295:0.9:s 345:-0.7:s 395:0.5:s 460:0:s
+> p,h rot@12,12 0:0 45:-3:s 95:3:s 145:-3:s 195:3:s 245:-3:s 295:2:s 345:-2:s 460:0:s
+> a,b sy@12,12 0:1 95:0.6:s 195:1.12:s 295:0.6:s 395:1.1:s 520:1:s
+> c sy@12,12 0:1 145:0.4:s 245:1.4:s 345:0.5:s 445:1.2:s 580:1:s
 
 @camera-flip Flip Camera | selfie switch front rear
-: The camera turns to face the other way.
+: The arrows whip half round and the camera flips with them.
 b body M2.5 9~3 V7~3 H7.2~1 L9 4.25~1 H15~1 L16.8 7~1 H21.5~3 V19.75~3 H2.5~3 Z
 a detail+accent G 12 13.25 3.5 -60 95
 at detail+accent M13.6 12.6 L15.5 13.9~0.3 L17 12.2
 c detail+accent G 12 13.25 3.5 120 275
 ct detail+accent M10.4 13.9 L8.5 12.6~0.3 L7 14.3
-> a,at,c,ct rot!@12,13.25 0:0 520:180:io 600:180
+* a,at,c,ct spin 180 @12,13.25
+> b sx@12,12 0:1 130:1.03:io 380:0.8:io 600:1.05:io 720:0.98:s 820:1:s
 
 @cable Cable | wire cord connector usb charge
-: The plug is pushed home.
+: The plug is drawn back, pushed home, and the slack swings.
 a body+accent R 3.5 3 6 6.5 1.4
 p line+accent M5.25 3 V1.75 M7.75 3 V1.75
 c line M6.5 9.5 V14.5~3.4 V18~3.4 H12~3.4 V6~3.4 H17.5~3.4 V14.5
 b body R 14.5 14.5 6 6.5 1.4
-> a,p y 0:0 160:0.8:s 320:-0.7:i 480:0:s
+> a,p y 0:0 170:1.1:io 310:-0.9:i 410:0.3:o 520:0:s
+> c bx@12,18 0:0 170:-2:s 320:2:s 460:-1.4:s 600:0.8:s 740:0:s
+> b s@c 0:1 300:1 390:1.12:o 520:0.97:s 640:1:s
 
 @scanner Scanner | document scan copy office
-: The light bar passes under the glass.
+: The lid lifts, the light runs under the glass, and it shuts.
 b body R 2.75 12.5 18.5 7.5 2.5
 l line M3.75 12.5 L18.5 5.5
 g detail+accent M6 16.25 H9
 p pip O 17.75 16.25 0.95
-> g x 0:0 360:6.5:io 760:0:io
-> l rot@3.75,12.5 0:0 160:-4:o 760:0:io
+> l rot@3.75,12.5 0:0 100:2:io 280:-8:io 640:-8 800:2:i 880:-1.5:s 960:0:s
+> g x 0:0 130:-0.5:io 480:6.8:io 560:6.5:s 820:-0.3:io 900:0:s
+> g sx@c 0:1 310:1.4:s 480:0.9:s 690:1.4:s 900:1:s
+> b,p y 0:0 790:0 860:0.4:o 980:0:s
 
 @screen-share Share Screen | present cast display meeting
-: The arrow goes up onto the screen.
+: The arrow crouches, shoots up off the screen, and the next arrives.
 s body R 2.5 4 19 13 3.25
 f line M8 20.5 H16
 a detail+accent M12 14 V7.5
 h detail+accent M8.75 10.5 L12 7.25~0 L15.25 10.5
-> a,h y 0:0 120:0.8:s 280:-3:i 281:3.5:h 540:0:o
-> a,h o 0:1 190:1 275:0:l 300:0 430:1:l
+> a,h y 0:0 140:1.2:io 300:-3.4:i 301:4:h 520:-0.5:o 640:0:s
+> a,h o 0:1 215:1 295:0:l 310:0 420:1:l
+> a sy@b 0:1 140:0.84:io 290:1.15:i 520:0.96:s 640:1:s
+> s,f y 0:0 140:0.4:io 260:-0.5:o 400:0:s
 
 @camera-state Camera On / Off | photo disabled privacy
 : A stroke is drawn across the lens.
@@ -322,6 +372,8 @@ b body M2.5 9~3 V7~3 H7.2~1 L9 4.25~1 H15~1 L16.8 7~1 H21.5~3 V19.75~3 H2.5~3 Z
 l detail O 12 13.25 3.75
 s line+halo+accent M3.5 2.75 L20.75 21.25
 > s trim 0|1 0-340:p
+> b,l rot@12,12 0:0 130:-2:io 290:4:o 430:-2:s 560:0:s
+> l s@12,13.2 0:1 130:0.85:io 300:1.08:o 440:1:s
 
 @bluetooth-state Bluetooth On / Off | wireless disconnect
 : A stroke cuts across the rune.
@@ -329,11 +381,13 @@ s line+halo+accent M3.5 2.75 L20.75 21.25
 r line M6.5 7.25 L17.25 16.5~0.6 L12 21~0.6 V3~0.6 L17.25 7.5~0.6 L6.5 16.75
 s line+halo+accent M4 3.5 L20 20.5
 > s trim 0|1 0-340:p
+> r rot@12,12 0:0 130:-5:io 290:8:o 430:-4:s 560:1:s 660:0:s
 
 @monitor Monitor | screen display computer desktop
-: The screen wakes from its centre.
+: It is flicked on, and the glare slides across.
 s body R 2.5 3.5 19 13.5 3
 f line M12 17 V20.75 M7.75 20.75 H16.25
 g detail+accent M7 12 L10 8.5 M11.5 12 L14.5 8.5
-> g o 0:0 160:0 360:1:l
-> g x 0:-2.5 160:-2.5 460:0:o
+> g x 0:0 130:-0.6:io 360:3.4:i 361:-3.4:h 640:0.5:o 760:0:s
+> g o 0:1 230:1 350:0:l 370:0 500:1:l
+> s,g sy@12,17 0:1 110:0.96:io 260:1.03:o 400:0.99:s 520:1:s

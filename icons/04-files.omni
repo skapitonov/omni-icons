@@ -1,31 +1,33 @@
 # files | Files & Folders | Essentials
 
 @screenplay Screenplay | script writing dialogue film
-: Scene heading, then dialogue, typed in order.
+: Scene heading, then dialogue, typed in order as the page ticks up.
 page body M5 5.5~3 V2.75~3 H14~1 L19 7.75~1 V21.25~3 H5~3 Z
 fold detail M14 2.75 V7.75~1.4 H19
 l1 detail+accent M8.5 11 H12
 l2 detail+accent M10 14.25 H15.5
 l3 detail+accent M10 17.5 H14
-> l1 trim 0:0 180:1:l
-> l2 trim 0:0 240:0 500:1:l
-> l3 trim 0:0 560:0 740:1:l
+* l1,l2,l3 draw:170 110 240
+> page,fold,l1,l2,l3 y 0:0 330:0 400:-0.7:o 500:0:i 570:-0.7:o 670:0:i 740:-0.7:o 860:0:i
 
 @sticky-note Sticky Note | memo reminder post-it annotate
-: The corner lifts and is pressed down.
+: The corner peels up in the draft and is pressed flat.
 b body M3.5 3.5~3 H20.5~3 V14 L14 20.5 H3.5~3 Z
 c detail+accent M20.5 14 H17~3 H14~3 V20.5
 l1 detail M7.5 8 H16.5
 l2 detail M7.5 12 H11.5
-> c s@20.5,20.5 0:1 220:1.35:o 400:1.35 600:1:b
+> c s@br 0:1 100:0.88:io 330:1.22:io 430:1.16:s 490:1.17 620:0.84:i 720:1.06:s 820:1:s
+> b,c,l1,l2 rot@3.5,3.5 0:0 100:1:io 330:-4:io 490:-4 620:2:i 740:-0.8:s 860:0:s
+> l1 sx@l 0:1 330:0.9:io 490:0.9 660:1:io
 
 @lottie-file Motion File | animation json export lottie
-: The curve on the page plays from corner to corner.
+: The curve plays from corner to corner and the page bounces along.
 page body M5 5.5~3 V2.75~3 H14~1 L19 7.75~1 V21.25~3 H5~3 Z
 fold detail M14 2.75 V7.75~1.4 H19
 curve detail+accent M8.25 17.25 C12.5 17.25 11 11.5 15.5 11.5
-> curve trim 0:0 560:1:io
-> fold s@19,7.75 0:1 180:0.75:s 420:1:s
+* curve draw 160 480
+* page,fold,curve hop 1.4 @b:page +120
+> fold s@19,7.75 0:1 240:0.8:s 440:1.1:s 600:1:s
 
 @copy-done Copy / Copied | duplicate clipboard success
 : The back sheet slides under and a tick is written on the front.
@@ -39,67 +41,77 @@ tick detail+accent M11.75 14.9 L14 17.1~0.5 L17.9 12.6
 > front,tick x 0|-2.75 60-320:io
 > front,tick y 0|-2.75 60-320:io
 > tick trim 0|1 180-420:p
+> front,tick s@14.8,14.8 0:1 130:0.93:io 340:1.07:o 470:0.98:s 580:1:s
+* tick pop .16 @14.8,14.8 +260
 
 @trash Trash | delete remove bin garbage
-: The lid lifts, something drops in, the lid closes.
+: The lid is flung open, something drops in, and it slams shut.
 can body M5.5 7 L6.4 18~3 V21~3 H17.6~3 V18~3 L18.5 7 Z
 lid line+accent M3.75 7 H20.25
 grip line+accent M8.75 7 V5.5~2.5 V3~2.5 H15.25~2.5 V7
 g1 detail M10 11.5 V16.5
 g2 detail M14 11.5 V16.5
-> lid,grip rot@20.25,7 0:0 200:16:o 440:16 600:-2:i 720:0:s
-> g1,g2 y 0:0 200:-2.4:o 420:0.9:i 560:0:s
+> lid,grip rot@20.25,7 0:0 100:-2:io 290:15:o 400:12:s 460:12 580:0:i 650:3:r 720:0:f
+> g1,g2 y 0:0 170:-2.2:io 440:1.4:i 540:-0.4:s 640:0:s
+* can,g1,g2 thud .07 @b:can +440
 
 @attach Attachment | paperclip file
-: The clip is slid onto the page.
+: The clip slides up, flexes, and bites on.
 clip line+accent M19.5 11 L12 18.5 C9.9 20.6 6.8 20.6 4.9 18.7 C3 16.8 3 13.7 5.1 11.6 L12.9 3.9 C14.3 2.5 16.4 2.5 17.7 3.8 C19 5.1 19 7.2 17.6 8.6 L10 16.1 C9.3 16.8 8.3 16.8 7.6 16.1 C6.9 15.4 6.9 14.4 7.6 13.7 L14.4 7
-> clip trim0 0:0 60:0.96:h 660:0:io
+> clip x 0:0 130:0.9:io 330:-1.5:io 450:0.3:s 560:0:s
+> clip y 0:0 130:-0.9:io 330:1.5:io 450:-0.3:s 560:0:s
+> clip rot@12,12 0:0 130:7:io 330:-9:io 470:5:s 600:-2:s 720:0:s
+> clip sx@12,12 0:1 330:0.94:io 460:1.05:s 600:1:s
 
 @clipboard Clipboard | paste copy board notes
-: The page is slipped under the clip.
+: The clip springs open, and the page is snapped under it.
 b body M8 4.5 H5~2.75 H4.25~2.75 V21.25~2.75 H19.75~2.75 V4.5~2.75 H16
 c body+halo+accent R 8 2.75 8 3.75 1.4
 l1 detail M8 11 H16
 l2 detail M8 15 H13
-> c y 0:0 140:-1.3:o 380:-1.3 520:0.3:i 640:0:s
-> l1,l2 y 0:0 1:3:h 420:0:o
-> l1,l2 o 0:1 1:0:h 100:0 300:1:l
+> c y 0:0 110:0.4:io 270:-1.5:o 380:-1.3 500:0.5:i 600:-0.2:s 690:0:s
+> c rot@12,6 0:0 270:-6:o 380:-6 500:2:i 620:0:s
+> l1,l2 y 0:0 260:0 400:2.2:io 520:-0.5:i 640:0:s
+* b,l1,l2 thud .05 @b:b +480
 
 @contract Contract | agreement signature sign legal document
-: The name is signed on the line.
+: The name is signed with a flourish, and the page nods.
 page body M4.75 5.5~3 V2.75~3 H13.75~1 L19.25 8.25~1 V21.25~3 H4.75~3 Z
 fold detail M13.75 2.75 V8.25~1.4 H19.25
 t detail M8.25 11 H12
 sig detail+accent M8 17.5 C9.2 14.6 10.4 14.4 10.4 16 C10.4 17.8 11.6 17.6 12.4 16.6 C13.2 15.6 13.6 17.6 15.75 17
-> sig trim 0:0 340:0.6:p 430:0.6 700:1:p
+* sig draw 170 520
+> page,fold,t,sig rot@12,21 0:0 170:-2:io 420:1.5:s 690:0:s
+> sig sy@12,16.5 0:1 700:1 790:1.3:o 920:1:s
 
 @invoice Invoice | bill payment finance document
-: The items are listed and the total is underlined.
+: The items are listed, the total is underlined, and the page flicks.
 page body M4.75 5.5~2.75 V2.75~2.75 H19.25~2.75 V21.25~0.6 L16.8 19.6~0.6 L14.4 21.25~0.6 L12 19.6~0.6 L9.6 21.25~0.6 L7.2 19.6~0.6 L4.75 21.25~0.6 Z
 l1 detail M8.5 7.25 H15.5
 l2 detail M8.5 10.75 H13
 tot detail+accent M12.5 15 H15.5
-> l1 trim 0:0 180:1:o
-> l2 trim 0:0 120:0 300:1:o
-> tot trim 0:0 300:0 460:1:o
-> tot y 0:0 460:0 540:0.8:o 700:0:s
+* l1,l2,tot draw:130 100 220
+* tot pop .2 @c +480
+> page,l1,l2,tot bx@12,3 0:0 160:0.7:s 340:-0.7:s 520:0.4:s 700:0:s
 
 @receipt Receipt | purchase paper print payment
-: The paper feeds out of the printer in short steps.
+: The paper is ripped upwards and more feeds out in short steps.
 slot line M2.75 5 H21.25
 paper body+accent+clip:2,5,20,18 M5.75 5~0 H18.25~0 V20.75~0.6 L16.2 19.2~0.6 L14.1 20.75~0.6 L12 19.2~0.6 L9.9 20.75~0.6 L7.8 19.2~0.6 L5.75 20.75~0.6 Z
 l1 detail+accent+clip:2,5,20,18 M9 9.5 H15
 l2 detail+accent+clip:2,5,20,18 M9 13.5 H13
-> paper,l1,l2 y 0:0 1:-15:h 140:-11:o 220:-11 340:-7:o 420:-7 540:-3:o 620:-3 760:0:o
+> paper,l1,l2 y 0:0 110:0.8:io 300:-9.5:i 380:-9.5 500:-6.5:o 560:-6.5 680:-3:o 740:-3 880:0.7:o 980:0:s
+> slot y 0:0 300:0 420:0.5:o 520:0:s 600:0.5:o 700:0:s 790:0.5:o 900:0:s
 
 @inbox Inbox | tray received messages mail
 : A message drops in and the tray gives.
 tray body M6.6 4.5~1.6 H17.4~1.6 L21.25 13.5~0.8 V20~3 H2.75~3 V13.5~0.8 Z
 lip detail M2.75 13.5 H8 L9.6 16.4~0.8 H14.4~0.8 L16 13.5 H21.25
 msg detail+accent M9.5 8.75 H14.5
-> msg y 0:-3 260:2.2:i 440:0:o
-> msg o 0:0 100:1:l
-> tray,lip y 0:0 250:0 340:0.8:o 540:0:s
+> msg y 0:0 150:-2.4:io 210:-2.4 380:2.6:i 500:-0.8:o 620:0.2:s 720:0:s
+> msg by@12,8.8 0:0 210:0.5:s 370:-0.5:s 500:0.4:s 660:0:s
+* tray,lip thud .08 @b:tray +350
+> lip by@12,14.9 0:0 350:0 440:1:o 560:-0.5:s 700:0:s
 
 @folder-state Folder / Open Folder | directory files open
 : The front swings down and you can see inside.
@@ -107,47 +119,52 @@ msg detail+accent M9.5 8.75 H14.5
 back body M2.75 10.5~0 V4.5~2.75 H9~1.2 L11.25 7~1.2 H21.25~2.75 V10.5~0 Z || M2.75 14~0 V4.5~2.75 H9~1.2 L11.25 7~1.2 H18.75~2.75 V14~0 Z
 front body+halo+accent M2.75 10.5~0 H21.25~0 V19.5~2.75 H2.75~2.75 Z || M6 11~1.6 H22.25~1.6 L19.5 19.5~2 H3~1.6 Z
 > back,front d 0-340:io
+> back,front sy@12,19.5 0:1 120:0.94:io 330:1.06:o 460:0.98:s 560:1:s
+> back,front kx@12,19.5 0:0 120:2:io 330:-3:o 460:1:s 560:0:s
 
 @document Document | file page paper text
-: The corner is turned to check the next page.
+: The corner is thumbed, the page leans and falls flat.
 page body M4.75 5.5~3 V2.75~3 H13.75~1 L19.25 8.25~1 V21.25~3 H4.75~3 Z
 fold detail+accent M13.75 2.75 V8.25~1.4 H19.25
 l1 detail M8.5 13 H15.5
 l2 detail M8.5 16.75 H13
-> fold s@16.5,5.5 0:1 200:1.35:io 380:1.35 620:1:b
-> l1 trim 0:1 200:1 201:0:h 460:1:o
-> l2 trim 0:1 300:1 301:0:h 560:1:o
+> page,fold,l1,l2 kx@12,21.2 0:0 120:2.5:io 330:-5:io 510:3:s 670:-1:s 800:0:s
+> fold s@19.2,8.2 0:1 130:1 330:0.62:io 450:0.7:s 620:1:io
+* l1,l2 draw:90 110 240 +180
 
 @archive Archive | box storage store old
-: The lid comes off, the files go in, the lid goes on.
+: The lid pops off, the files go in, and it is slapped shut.
 box body M4.25 8.5 H19.75 V20.5~3 H4.25~3 Z
 lid body+accent R 2.75 3.5 18.5 5 1.6
 slot detail M9.75 12.5 H14.25
-> lid y 0:0 200:-1.8:o 420:-1.8 560:0.4:i 680:0:s
-> lid rot@21,8 0:0 200:5:o 420:5 560:0:i
-> slot y 0:0 200:-2.6:o 420:0:i 600:0
+> lid y 0:0 100:0.4:io 290:-1.2:o 420:-1:s 540:0.4:i 640:-0.2:s 720:0:s
+> lid rot@21,8 0:0 290:4:o 420:3:s 540:0:i 610:1:r 690:0:f
+> slot y 0:0 270:-2.4:o 440:0.8:i 560:0:s
+* box,slot thud .08 @b:box +520
 
 @code-file Source File | code script document programming
-: The brackets are opened on the page.
+: The brackets are pulled wide and snap back on the page.
 p body M4.75 5.5~3 V2.75~3 H13.75~1 L19.25 8.25~1 V21.25~3 H4.75~3 Z
 f detail M13.75 2.75 V8.25~1.4 H19.25
 a detail+accent M10 11.5 L7.75 14.25~0.5 L10 17
 b detail+accent M14 11.5 L16.25 14.25~0.5 L14 17
-> a x 0:2 340:-0.3:o 520:0:s
-> b x 0:-2 340:0.3:o 520:0:s
-> a,b o 0:0 140:1:l
+> a x 0:0 130:0.8:io 300:-1.1:o 420:0.4:s 540:0:s
+> b x 0:0 130:-0.8:io 300:1.1:o 420:-0.4:s 540:0:s
+> a,b sy@12,14.2 0:1 130:0.86:io 300:1.12:o 420:0.96:s 540:1:s
+* p,f,a,b thud .05 @b:p +240
 
 @folder-code Repository | folder project source code
-: The code slides up inside the folder.
+: The code peeps out of the folder and drops back in.
 f body M2.75 12 V4.5~2.75 H9~1.2 L11.25 7~1.2 H21.25~2.75 V19.5~2.75 H2.75~2.75 Z
 a detail+accent M9.75 10.75 L7.5 13.25~0.5 L9.75 15.75
 b detail+accent M14.25 10.75 L16.5 13.25~0.5 L14.25 15.75
-> a,b y 0:3 380:-0.3:o 540:0:s
-> a,b o 0:0 180:1:l
-> f sy@12,19.5 0:1 160:0.97:s 400:1:s
+> a,b y 0:0 130:0.8:io 330:-1.8:r 510:0.5:f 610:0:s
+> a rot@c 0:0 330:-8:s 510:4:s 640:0:s
+> b rot@c 0:0 330:8:s 510:-4:s 640:0:s
+* f thud .06 @b +490
 
 @log Logs | output console history trace
-: New lines scroll in from below.
+: New lines jump in from below, step by step.
 b body R 3.5 2.75 17 18.5 3
 a detail+accent+clip:4,5,16,14 M7.5 7 H14
 c detail+accent+clip:4,5,16,14 M7.5 11 H16.5
@@ -155,368 +172,410 @@ d detail+accent+clip:4,5,16,14 M7.5 15 H12
 e detail+accent+hidden+clip:4,5,16,14 M7.5 19 H14
 g detail+accent+hidden+clip:4,5,16,14 M7.5 23 H16.5
 h detail+accent+hidden+clip:4,5,16,14 M7.5 27 H12
-> a,c,d,e,g,h y 0:0 160:-4:io 260:-4 420:-8:io 520:-8 680:-12:io 681:0:h 760:0
-> e,g,h o 0:1 680:1 681:0:h 760:0
+> a,c,d,e,g,h y 0:0 90:0.3:io 220:-4.4:io 300:-4:s 340:-4 430:-3.7:io 560:-8.4:io 640:-8:s 680:-8 770:-7.7:io 900:-12.3:io 980:-12:s 981:0:h 1060:0
+> e,g,h o 0:1 980:1 981:0:h 1060:0
+> b y 0:0 170:0 220:-0.5:o 340:0:s 510:0 560:-0.5:o 680:0:s 850:0 900:-0.5:o 1040:0:s
 
 @document-add Document Add | file page paper new plus create
-: The page is squared up and the plus lands on it.
+: The page leans, and the plus spins in.
 b body M4.75 5.5~3 V2.75~3 H13.75~1 L19.25 8.25~1 V21.25~3 H4.75~3 Z
 c detail M13.75 2.75 V8.25~1.4 H19.25
 m detail+accent M9.3 14.6 H14.7 M12 11.9 V17.3
-> b,c y 0:0 90:-0.7:o 240:0:i
-> m s@12,14.6 0:0 170:0 470:1:b
+* b,c,m lean 5 @12,21.25
+* m spin 90 @12,14.6 x.8
+* m pop .2 @12,14.6 +170
 
 @document-remove Document Remove | file page paper minus delete less
-: The page is squared up and the minus draws away.
+: The page leans, and the minus is squeezed and springs out.
 b body M4.75 5.5~3 V2.75~3 H13.75~1 L19.25 8.25~1 V21.25~3 H4.75~3 Z
 c detail M13.75 2.75 V8.25~1.4 H19.25
 m detail+accent M9.3 14.6 H14.7
-> b,c y 0:0 90:-0.7:o 240:0:i
-> m sx@14.7,14.6 0:0 180:0 480:1:o
+* b,c,m lean 5 @12,21.25
+> m sx@12,14.6 0:1 110:1.12:io 280:0.22:i 440:1.24:o 570:0.94:s 680:1:s
 
 @document-check Document Checked | file page paper done approved complete tick success
-: The page is squared up and the tick is written on it.
+: The page leans, and the tick is written with a kick.
 b body M4.75 5.5~3 V2.75~3 H13.75~1 L19.25 8.25~1 V21.25~3 H4.75~3 Z
 c detail M13.75 2.75 V8.25~1.4 H19.25
 m detail+accent M9.3 14.87 L11.19 16.76~0.5 L14.7 12.71
-> b,c y 0:0 90:-0.7:o 240:0:i
-> m trim 0:0 190:0 490:1:p
+* b,c,m lean 5 @12,21.25
+* m draw 150 290
+* m pop .18 @12,14.74 +360
 
 @document-x Document Cancel | file page paper delete close reject failed cross error
-: The page is squared up and the cross turns in and settles.
+: The page leans, and the cross spins shut.
 b body M4.75 5.5~3 V2.75~3 H13.75~1 L19.25 8.25~1 V21.25~3 H4.75~3 Z
 c detail M13.75 2.75 V8.25~1.4 H19.25
 m detail+accent M9.89 12.49 L14.11 16.71 M14.11 12.49 L9.89 16.71
-> b,c y 0:0 90:-0.7:o 240:0:i
-> m rot!@12,14.6 0:-90 170:-90 500:0:b
-> m s@12,14.6 0:0 170:0 500:1:o
+* b,c,m lean 5 @12,21.25
+* m spin 90 @12,14.6 x.8
+* m pop .2 @12,14.6 +170
 
 @document-alert Document Alert | file page paper warning problem important exclamation
-: The page is squared up and the mark drops with a knock.
+: The page leans, and the mark jumps.
 b body M4.75 5.5~3 V2.75~3 H13.75~1 L19.25 8.25~1 V21.25~3 H4.75~3 Z
 c detail M13.75 2.75 V8.25~1.4 H19.25
 m detail+accent M12 11.9 V15
 n pip+accent O 12 17.3 0.95
-> b,c y 0:0 90:-0.7:o 240:0:i
-> m,n y 0:0 120:-0.9:o 240:0.5:i 510:0:s
+* b,c,m,n lean 5 @12,21.25
+* m hop 1.8 @b
+* n hop 1 @b +110
 
 @document-search Document Search | file page paper find look magnify
-: The page is squared up and the lens looks from side to side.
+: The page leans, and the lens circles and finds it.
 b body M4.75 5.5~3 V2.75~3 H13.75~1 L19.25 8.25~1 V21.25~3 H4.75~3 Z
 c detail M13.75 2.75 V8.25~1.4 H19.25
 m detail+accent O 11.51 14.11 1.84
 n detail+accent M12.84 15.44 L14.7 17.3
-> b,c y 0:0 90:-0.7:o 240:0:i
-> m,n x 0:0 130:-1:io 250:0.8:io 520:0:io
-> m,n y 0:0 130:0.5:io 250:-0.5:io 520:0:io
+* b,c,m,n lean 5 @12,21.25
+> m,n x 0:0 150:-1:s 350:1.1:s 530:-0.4:s 660:0:s
+> m,n y 0:0 90:-0.4:s 250:0.8:s 440:-0.7:s 660:0:s
+* m,n pop .14 @12.18,14.79 +430
 
 @document-lock Document Locked | file page paper private secure protected
-: The page is squared up and the shackle lifts and snaps shut.
+: The page leans, and the shackle lifts and snaps shut.
 b body M4.75 5.5~3 V2.75~3 H13.75~1 L19.25 8.25~1 V21.25~3 H4.75~3 Z
 c detail M13.75 2.75 V8.25~1.4 H19.25
 n detail+accent M10.52 14.6 V13.65 C10.52 11.36 13.48 11.36 13.48 13.65 V14.6
 m glyph+accent R 9.3 14.46 5.4 3.65 0.8
-> b,c y 0:0 90:-0.7:o 240:0:i
-> n y 0:0 110:-0.8:o 170:-0.8 530:0:b
+* b,c,m,n lean 5 @12,21.25
+> n y 0:0 160:-1.4:io 260:-1.4 370:0.3:i 460:-0.1:s 540:0:s
+* m,n thud .11 @b:m +350
 
 @document-heart Document Favorite | file page paper love like
-: The page is squared up and the heart beats once.
+: The page leans, and the heart beats.
 b body M4.75 5.5~3 V2.75~3 H13.75~1 L19.25 8.25~1 V21.25~3 H4.75~3 Z
 c detail M13.75 2.75 V8.25~1.4 H19.25
 m glyph+accent M12 17.3 C9.97 15.95 8.89 14.73 8.89 13.47 C8.89 12.39 9.62 11.76 10.49 11.76 C11.19 11.76 11.73 12.17 12 12.76 C12.27 12.17 12.81 11.76 13.51 11.76 C14.38 11.76 15.11 12.39 15.11 13.47 C15.11 14.73 14.03 15.95 12 17.3 Z
-> b,c y 0:0 90:-0.7:o 240:0:i
-> m s@12,14.6 0:1 120:1.25:o 240:0.95:s 470:1:s
+* b,c,m lean 5 @12,21.25
+* m beat .26 @12,14.53 +40
 
 @document-download Document Download | file page paper save arrow down export
-: The page is squared up and the arrow comes down.
+: The page leans, and the arrow drops in from above.
 b body M4.75 5.5~3 V2.75~3 H13.75~1 L19.25 8.25~1 V21.25~3 H4.75~3 Z
 c detail M13.75 2.75 V8.25~1.4 H19.25
 m detail+accent M12 11.9 V17.3 M9.84 15.14 L12 17.3~0 L14.16 15.14
-> b,c y 0:0 90:-0.7:o 240:0:i
-> m y 0:0 130:-0.8:s 250:1:o 480:0:s
+* b,c,m lean 5 @12,21.25
+* m fly 0,3.2
 
 @document-upload Document Upload | file page paper send arrow up import
-: The page is squared up and the arrow goes up.
+: The page leans, and the arrow shoots out of the top.
 b body M4.75 5.5~3 V2.75~3 H13.75~1 L19.25 8.25~1 V21.25~3 H4.75~3 Z
 c detail M13.75 2.75 V8.25~1.4 H19.25
 m detail+accent M12 17.3 V11.9 M9.84 14.06 L12 11.9~0 L14.16 14.06
-> b,c y 0:0 90:-0.7:o 240:0:i
-> m y 0:0 110:0.8:s 230:-1:o 490:0:s
+* b,c,m lean 5 @12,21.25
+* m fly 0,-3.2
 
 @folder-add Folder Add | directory files new plus create
-: The folder gives a little and the plus lands on it.
+: The folder gives, and the plus spins in.
 b body M2.75 12 V4.5~2.75 H9~1.2 L11.25 7~1.2 H21.25~2.75 V19.5~2.75 H2.75~2.75 Z
 m detail+accent M9.3 13.4 H14.7 M12 10.7 V16.1
-> b sy@12,19.5 0:1 110:0.95:s 280:1:s
-> m s@12,13.4 0:0 170:0 500:1:b
+* b,m thud .08 @12,19.5 +60
+> b,m kx@12,19.5 0:0 90:2:io 250:-3:o 400:2:s 540:0:s
+* m spin 90 @12,13.4 x.8
+* m pop .2 @12,13.4 +170
 
 @folder-remove Folder Remove | directory files minus delete less
-: The folder gives a little and the minus draws away.
+: The folder gives, and the minus is squeezed and springs out.
 b body M2.75 12 V4.5~2.75 H9~1.2 L11.25 7~1.2 H21.25~2.75 V19.5~2.75 H2.75~2.75 Z
 m detail+accent M9.3 13.4 H14.7
-> b sy@12,19.5 0:1 110:0.95:s 280:1:s
-> m sx@14.7,13.4 0:0 180:0 510:1:o
+* b,m thud .08 @12,19.5 +60
+> b,m kx@12,19.5 0:0 90:2:io 250:-3:o 400:2:s 540:0:s
+> m sx@12,13.4 0:1 110:1.12:io 280:0.22:i 440:1.24:o 570:0.94:s 680:1:s
 
 @folder-check Folder Checked | directory files done approved complete tick success
-: The folder gives a little and the tick is written on it.
+: The folder gives, and the tick is written with a kick.
 b body M2.75 12 V4.5~2.75 H9~1.2 L11.25 7~1.2 H21.25~2.75 V19.5~2.75 H2.75~2.75 Z
 m detail+accent M9.3 13.67 L11.19 15.56~0.5 L14.7 11.51
-> b sy@12,19.5 0:1 110:0.95:s 280:1:s
-> m trim 0:0 190:0 520:1:p
+* b,m thud .08 @12,19.5 +60
+> b,m kx@12,19.5 0:0 90:2:io 250:-3:o 400:2:s 540:0:s
+* m draw 150 290
+* m pop .18 @12,13.54 +360
 
 @folder-x Folder Cancel | directory files delete close reject failed cross error
-: The folder gives a little and the cross turns in and settles.
+: The folder gives, and the cross spins shut.
 b body M2.75 12 V4.5~2.75 H9~1.2 L11.25 7~1.2 H21.25~2.75 V19.5~2.75 H2.75~2.75 Z
 m detail+accent M9.89 11.29 L14.11 15.51 M14.11 11.29 L9.89 15.51
-> b sy@12,19.5 0:1 110:0.95:s 280:1:s
-> m rot!@12,13.4 0:-90 170:-90 530:0:b
-> m s@12,13.4 0:0 170:0 530:1:o
+* b,m thud .08 @12,19.5 +60
+> b,m kx@12,19.5 0:0 90:2:io 250:-3:o 400:2:s 540:0:s
+* m spin 90 @12,13.4 x.8
+* m pop .2 @12,13.4 +170
 
 @folder-alert Folder Alert | directory files warning problem important exclamation
-: The folder gives a little and the mark drops with a knock.
+: The folder gives, and the mark jumps.
 b body M2.75 12 V4.5~2.75 H9~1.2 L11.25 7~1.2 H21.25~2.75 V19.5~2.75 H2.75~2.75 Z
 m detail+accent M12 10.7 V13.8
 n pip+accent O 12 16.1 0.95
-> b sy@12,19.5 0:1 110:0.95:s 280:1:s
-> m,n y 0:0 120:-0.9:o 240:0.5:i 470:0:s
+* b,m,n thud .08 @12,19.5 +60
+> b,m,n kx@12,19.5 0:0 90:2:io 250:-3:o 400:2:s 540:0:s
+* m hop 1.8 @b
+* n hop 1 @b +110
 
 @folder-search Folder Search | directory files find look magnify
-: The folder gives a little and the lens looks from side to side.
+: The folder gives, and the lens circles and finds it.
 b body M2.75 12 V4.5~2.75 H9~1.2 L11.25 7~1.2 H21.25~2.75 V19.5~2.75 H2.75~2.75 Z
 m detail+accent O 11.51 12.91 1.84
 n detail+accent M12.84 14.24 L14.7 16.1
-> b sy@12,19.5 0:1 110:0.95:s 280:1:s
-> m,n x 0:0 130:-1:io 250:0.8:io 480:0:io
-> m,n y 0:0 130:0.5:io 250:-0.5:io 480:0:io
+* b,m,n thud .08 @12,19.5 +60
+> b,m,n kx@12,19.5 0:0 90:2:io 250:-3:o 400:2:s 540:0:s
+> m,n x 0:0 150:-1:s 350:1.1:s 530:-0.4:s 660:0:s
+> m,n y 0:0 90:-0.4:s 250:0.8:s 440:-0.7:s 660:0:s
+* m,n pop .14 @12.18,13.59 +430
 
 @folder-lock Folder Locked | directory files private secure protected
-: The folder gives a little and the shackle lifts and snaps shut.
+: The folder gives, and the shackle lifts and snaps shut.
 b body M2.75 12 V4.5~2.75 H9~1.2 L11.25 7~1.2 H21.25~2.75 V19.5~2.75 H2.75~2.75 Z
 n detail+accent M10.52 13.4 V12.46 C10.52 10.16 13.48 10.16 13.48 12.46 V13.4
 m glyph+accent R 9.3 13.27 5.4 3.65 0.8
-> b sy@12,19.5 0:1 110:0.95:s 280:1:s
-> n y 0:0 110:-0.8:o 170:-0.8 490:0:b
+* b,m,n thud .08 @12,19.5 +60
+> b,m,n kx@12,19.5 0:0 90:2:io 250:-3:o 400:2:s 540:0:s
+> n y 0:0 160:-1.4:io 260:-1.4 370:0.3:i 460:-0.1:s 540:0:s
+* m,n thud .11 @b:m +350
 
 @folder-heart Folder Favorite | directory files love like
-: The folder gives a little and the heart beats once.
+: The folder gives, and the heart beats.
 b body M2.75 12 V4.5~2.75 H9~1.2 L11.25 7~1.2 H21.25~2.75 V19.5~2.75 H2.75~2.75 Z
 m glyph+accent M12 16.1 C9.97 14.75 8.89 13.54 8.89 12.27 C8.89 11.19 9.62 10.56 10.49 10.56 C11.19 10.56 11.73 10.97 12 11.56 C12.27 10.97 12.81 10.56 13.51 10.56 C14.38 10.56 15.11 11.19 15.11 12.27 C15.11 13.54 14.03 14.75 12 16.1 Z
-> b sy@12,19.5 0:1 110:0.95:s 280:1:s
-> m s@12,13.4 0:1 120:1.25:o 240:0.95:s 500:1:s
+* b,m thud .08 @12,19.5 +60
+> b,m kx@12,19.5 0:0 90:2:io 250:-3:o 400:2:s 540:0:s
+* m beat .26 @12,13.33 +40
 
 @folder-download Folder Download | directory files save arrow down export
-: The folder gives a little and the arrow comes down.
+: The folder gives, and the arrow drops in from above.
 b body M2.75 12 V4.5~2.75 H9~1.2 L11.25 7~1.2 H21.25~2.75 V19.5~2.75 H2.75~2.75 Z
 m detail+accent M12 10.7 V16.1 M9.84 13.94 L12 16.1~0 L14.16 13.94
-> b sy@12,19.5 0:1 110:0.95:s 280:1:s
-> m y 0:0 130:-0.8:s 250:1:o 510:0:s
+* b,m thud .08 @12,19.5 +60
+> b,m kx@12,19.5 0:0 90:2:io 250:-3:o 400:2:s 540:0:s
+* m fly 0,3.2
 
 @folder-upload Folder Upload | directory files send arrow up import
-: The folder gives a little and the arrow goes up.
+: The folder gives, and the arrow shoots out of the top.
 b body M2.75 12 V4.5~2.75 H9~1.2 L11.25 7~1.2 H21.25~2.75 V19.5~2.75 H2.75~2.75 Z
 m detail+accent M12 16.1 V10.7 M9.84 12.86 L12 10.7~0 L14.16 12.86
-> b sy@12,19.5 0:1 110:0.95:s 280:1:s
-> m y 0:0 110:0.8:s 230:-1:o 520:0:s
+* b,m thud .08 @12,19.5 +60
+> b,m kx@12,19.5 0:0 90:2:io 250:-3:o 400:2:s 540:0:s
+* m fly 0,-3.2
 
 @clipboard-add Clipboard Add | paste board notes new plus create
-: The clip is pressed and the plus lands on it.
+: The board rocks on its clip, and the plus spins in.
 b body M8 4.5 H4.25~2.75 V21.25~2.75 H19.75~2.75 V4.5~2.75 H16
 c body+halo R 8 2.75 8 3.75 1.4
 m detail+accent M9.2 14 H14.8 M12 11.2 V16.8
-> c y 0:0 100:0.7:o 260:0:b
-> m s@12,14 0:0 170:0 530:1:b
+* b,c,m swing 5 5 @12,4.5
+* m spin 90 @12,14 x.8
+* m pop .2 @12,14 +170
 
 @clipboard-check Clipboard Checked | paste board notes done approved complete tick success
-: The clip is pressed and the tick is written on it.
+: The board rocks on its clip, and the tick is written with a kick.
 b body M8 4.5 H4.25~2.75 V21.25~2.75 H19.75~2.75 V4.5~2.75 H16
 c body+halo R 8 2.75 8 3.75 1.4
 m detail+accent M9.2 14.28 L11.16 16.24~0.5 L14.8 12.04
-> c y 0:0 100:0.7:o 260:0:b
-> m trim 0:0 180:0 470:1:p
+* b,c,m swing 5 5 @12,4.5
+* m draw 150 290
+* m pop .18 @12,14.14 +360
 
 @clipboard-x Clipboard Cancel | paste board notes delete close reject failed cross error
-: The clip is pressed and the cross turns in and settles.
+: The board rocks on its clip, and the cross spins shut.
 b body M8 4.5 H4.25~2.75 V21.25~2.75 H19.75~2.75 V4.5~2.75 H16
 c body+halo R 8 2.75 8 3.75 1.4
 m detail+accent M9.82 11.82 L14.18 16.18 M14.18 11.82 L9.82 16.18
-> c y 0:0 100:0.7:o 260:0:b
-> m rot!@12,14 0:-90 190:-90 480:0:b
-> m s@12,14 0:0 190:0 480:1:o
+* b,c,m swing 5 5 @12,4.5
+* m spin 90 @12,14 x.8
+* m pop .2 @12,14 +170
 
 @clipboard-alert Clipboard Alert | paste board notes warning problem important exclamation
-: The clip is pressed and the mark drops with a knock.
+: The board rocks on its clip, and the mark jumps.
 b body M8 4.5 H4.25~2.75 V21.25~2.75 H19.75~2.75 V4.5~2.75 H16
 c body+halo R 8 2.75 8 3.75 1.4
 m detail+accent M12 11.2 V14.42
 n pip+accent O 12 16.8 0.95
-> c y 0:0 100:0.7:o 260:0:b
-> m,n y 0:0 110:-0.9:o 230:0.5:i 490:0:s
+* b,c,m,n swing 5 5 @12,4.5
+* m hop 1.8 @b
+* n hop 1 @b +110
 
 @clipboard-search Clipboard Search | paste board notes find look magnify
-: The clip is pressed and the lens looks from side to side.
+: The board rocks on its clip, and the lens circles and finds it.
 b body M8 4.5 H4.25~2.75 V21.25~2.75 H19.75~2.75 V4.5~2.75 H16
 c body+halo R 8 2.75 8 3.75 1.4
 m detail+accent O 11.5 13.5 1.9
 n detail+accent M12.87 14.87 L14.8 16.8
-> c y 0:0 100:0.7:o 260:0:b
-> m,n x 0:0 120:-1:io 240:0.8:io 500:0:io
-> m,n y 0:0 120:0.5:io 240:-0.5:io 500:0:io
+* b,c,m,n swing 5 5 @12,4.5
+> m,n x 0:0 150:-1:s 350:1.1:s 530:-0.4:s 660:0:s
+> m,n y 0:0 90:-0.4:s 250:0.8:s 440:-0.7:s 660:0:s
+* m,n pop .14 @12.2,14.2 +430
 
 @image-add Image Add | photo picture gallery new plus create
-: The hills draw across and the plus lands on it.
+: The picture swells, and the plus spins in.
 b line M13.5 3.75 H6~3 H2.75~3 V20.25~3 H21.25~3 V12
 h line M3.2 17.4 L7.8 12.8~1.2 L11.4 16.2~0.8 L15 12.6~1.2 L20.6 18
 m line+accent M15.75 6 H21.25 M18.5 3.25 V8.75
-> h trim 0:0 260:1:o
-> m s@18.5,6 0:0 170:0 510:1:b
+* b,h pop .06 @12,12
+* m spin 90 @18.5,6 x.8
+* m pop .2 @18.5,6 +170
 
 @image-remove Image Remove | photo picture gallery minus delete less
-: The hills draw across and the minus draws away.
+: The picture swells, and the minus is squeezed and springs out.
 b line M13.5 3.75 H6~3 H2.75~3 V20.25~3 H21.25~3 V12
 h line M3.2 17.4 L7.8 12.8~1.2 L11.4 16.2~0.8 L15 12.6~1.2 L20.6 18
 m line+accent M15.75 6 H21.25
-> h trim 0:0 260:1:o
-> m sx@21.25,6 0:0 180:0 520:1:o
+* b,h pop .06 @12,12
+> m sx@18.5,6 0:1 110:1.12:io 280:0.22:i 440:1.24:o 570:0.94:s 680:1:s
 
 @image-check Image Checked | photo picture gallery done approved complete tick success
-: The hills draw across and the tick is written on it.
+: The picture swells, and the tick is written with a kick.
 b line M13.5 3.75 H6~3 H2.75~3 V20.25~3 H21.25~3 V12
 h line M3.2 17.4 L7.8 12.8~1.2 L11.4 16.2~0.8 L15 12.6~1.2 L20.6 18
 m line+accent M15.75 6.28 L17.68 8.2~0.5 L21.25 4.08
-> h trim 0:0 260:1:o
-> m trim 0:0 190:0 530:1:p
+* b,h pop .06 @12,12
+* m draw 150 290
+* m pop .18 @18.5,6.14 +360
 
 @image-x Image Cancel | photo picture gallery delete close reject failed cross error
-: The hills draw across and the cross turns in and settles.
+: The picture swells, and the cross spins shut.
 b line M13.5 3.75 H6~3 H2.75~3 V20.25~3 H21.25~3 V12
 h line M3.2 17.4 L7.8 12.8~1.2 L11.4 16.2~0.8 L15 12.6~1.2 L20.6 18
 m line+accent M16.36 3.85 L20.64 8.14 M20.64 3.85 L16.36 8.14
-> h trim 0:0 260:1:o
-> m rot!@18.5,6 0:-90 170:-90 470:0:b
-> m s@18.5,6 0:0 170:0 470:1:o
+* b,h pop .06 @12,12
+* m spin 90 @18.5,6 x.8
+* m pop .2 @18.5,6 +170
 
 @image-search Image Search | photo picture gallery find look magnify
-: The hills draw across and the lens looks from side to side.
+: The picture swells, and the lens circles and finds it.
 b line M13.5 3.75 H6~3 H2.75~3 V20.25~3 H21.25~3 V12
 h line M3.2 17.4 L7.8 12.8~1.2 L11.4 16.2~0.8 L15 12.6~1.2 L20.6 18
 m line+accent O 18 5.5 1.87
 n line+accent M19.35 6.85 L21.25 8.75
-> h trim 0:0 260:1:o
-> m,n x 0:0 120:-1:io 240:0.8:io 480:0:io
-> m,n y 0:0 120:0.5:io 240:-0.5:io 480:0:io
+* b,h pop .06 @12,12
+> m,n x 0:0 150:-1:s 350:1.1:s 530:-0.4:s 660:0:s
+> m,n y 0:0 90:-0.4:s 250:0.8:s 440:-0.7:s 660:0:s
+* m,n pop .14 @18.69,6.19 +430
 
 @image-heart Image Favorite | photo picture gallery love like
-: The hills draw across and the heart beats once.
+: The picture swells, and the heart beats.
 b line M13.5 3.75 H6~3 H2.75~3 V20.25~3 H21.25~3 V12
 h line M3.2 17.4 L7.8 12.8~1.2 L11.4 16.2~0.8 L15 12.6~1.2 L20.6 18
 m fill+accent M18.5 8.75 C16.44 7.38 15.34 6.14 15.34 4.84 C15.34 3.75 16.08 3.11 16.96 3.11 C17.68 3.11 18.23 3.52 18.5 4.13 C18.77 3.52 19.32 3.11 20.04 3.11 C20.92 3.11 21.66 3.75 21.66 4.84 C21.66 6.14 20.56 7.38 18.5 8.75 Z
-> h trim 0:0 260:1:o
-> m s@18.5,6 0:1 130:1.25:o 250:0.95:s 490:1:s
+* b,h pop .06 @12,12
+* m beat .26 @18.5,5.93 +40
 
 @image-download Image Download | photo picture gallery save arrow down export
-: The hills draw across and the arrow comes down.
+: The picture swells, and the arrow drops in from above.
 b line M13.5 3.75 H6~3 H2.75~3 V20.25~3 H21.25~3 V12
 h line M3.2 17.4 L7.8 12.8~1.2 L11.4 16.2~0.8 L15 12.6~1.2 L20.6 18
 m line+accent M18.5 3.25 V8.75 M16.3 6.55 L18.5 8.75~0 L20.7 6.55
-> h trim 0:0 260:1:o
-> m y 0:0 110:-0.8:s 230:1:o 500:0:s
+* b,h pop .06 @12,12
+* m fly 0,3.2
 
 @bookmark-remove Bookmark Remove | saved ribbon read later minus delete less
-: The ribbon drops and the minus draws away.
+: The ribbon flutters, and the minus is squeezed and springs out.
 b body M5.5 5.75~3 V3~3 H18.5~3 V20.75~1.2 L12 16.5~1.2 L5.5 20.75~1.2 Z
 m detail+accent M9.3 9.9 H14.7
-> b sy@12,3 0:1 110:0.95:s 290:1:b
-> m sx@14.7,9.9 0:0 170:0 520:1:o
+* b,m whip .9 5 @12,3
+> b,m sy@12,3 0:1 110:0.95:io 280:1.04:o 440:0.99:s 580:1:s
+> m sx@12,9.9 0:1 110:1.12:io 280:0.22:i 440:1.24:o 570:0.94:s 680:1:s
 
 @bookmark-check Bookmark Checked | saved ribbon read later done approved complete tick success
-: The ribbon drops and the tick is written on it.
+: The ribbon flutters, and the tick is written with a kick.
 b body M5.5 5.75~3 V3~3 H18.5~3 V20.75~1.2 L12 16.5~1.2 L5.5 20.75~1.2 Z
 m detail+accent M9.3 10.17 L11.19 12.06~0.5 L14.7 8.01
-> b sy@12,3 0:1 110:0.95:s 290:1:b
-> m trim 0:0 180:0 530:1:p
+* b,m whip .9 5 @12,3
+> b,m sy@12,3 0:1 110:0.95:io 280:1.04:o 440:0.99:s 580:1:s
+* m draw 150 290
+* m pop .18 @12,10.04 +360
 
 @bookmark-x Bookmark Cancel | saved ribbon read later delete close reject failed cross error
-: The ribbon drops and the cross turns in and settles.
+: The ribbon flutters, and the cross spins shut.
 b body M5.5 5.75~3 V3~3 H18.5~3 V20.75~1.2 L12 16.5~1.2 L5.5 20.75~1.2 Z
 m detail+accent M9.89 7.79 L14.11 12.01 M14.11 7.79 L9.89 12.01
-> b sy@12,3 0:1 110:0.95:s 290:1:b
-> m rot!@12,9.9 0:-90 190:-90 470:0:b
-> m s@12,9.9 0:0 190:0 470:1:o
+* b,m whip .9 5 @12,3
+> b,m sy@12,3 0:1 110:0.95:io 280:1.04:o 440:0.99:s 580:1:s
+* m spin 90 @12,9.9 x.8
+* m pop .2 @12,9.9 +170
 
 @bookmark-heart Bookmark Favorite | saved ribbon read later love like
-: The ribbon drops and the heart beats once.
+: The ribbon flutters, and the heart beats.
 b body M5.5 5.75~3 V3~3 H18.5~3 V20.75~1.2 L12 16.5~1.2 L5.5 20.75~1.2 Z
 m glyph+accent M12 12.6 C9.97 11.25 8.89 10.04 8.89 8.77 C8.89 7.69 9.62 7.06 10.49 7.06 C11.19 7.06 11.73 7.47 12 8.06 C12.27 7.47 12.81 7.06 13.51 7.06 C14.38 7.06 15.11 7.69 15.11 8.77 C15.11 10.04 14.03 11.25 12 12.6 Z
-> b sy@12,3 0:1 110:0.95:s 290:1:b
-> m s@12,9.9 0:1 110:1.25:o 230:0.95:s 480:1:s
+* b,m whip .9 5 @12,3
+> b,m sy@12,3 0:1 110:0.95:io 280:1.04:o 440:0.99:s 580:1:s
+* m beat .26 @12,9.83 +40
 
 @bookmark-star Bookmark Starred | saved ribbon read later favorite featured important
-: The ribbon drops and the star turns into place.
+: The ribbon flutters, and the star spins and flares.
 b body M5.5 5.75~3 V3~3 H18.5~3 V20.75~1.2 L12 16.5~1.2 L5.5 20.75~1.2 Z
 m glyph+accent S 12 10.04 3.1 1.46 5 0.35
-> b sy@12,3 0:1 110:0.95:s 290:1:b
-> m rot@12,9.9 0:-72 180:-72 490:0:o
-> m s@12,9.9 0:0 180:0 490:1:b
+* b,m whip .9 5 @12,3
+> b,m sy@12,3 0:1 110:0.95:io 280:1.04:o 440:0.99:s 580:1:s
+* m spin 72 @12.000,10.040 x.9
+* m pop .25 @12,10.04 +240
 
 @files Files | documents copy multiple stack pages
-: The pages are tapped into one stack.
+: The pages are fanned out and tapped into one stack.
 b line+accent M8 3 H15.5~1 L20.5 8~1 V17.5
 f body M3.5 9.5~2.75 V6.75~2.75 H11~1 L16.5 12.25~1 V21.25~2.75 H3.5~2.75 Z
 c detail M11 6.75 V12.25~1.2 H16.5
-> b x 0:0 180:0.9:o 360:0:b
-> b y 0:0 180:-0.9:o 360:0:b
+> b x 0:0 110:-0.5:io 310:1.3:io 420:1.1:s 580:-0.4:i 680:0:s
+> b y 0:0 110:0.5:io 310:-1.1:io 420:-0.9:s 580:0.4:i 680:0:s
+> f,c rot@3.5,21 0:0 310:-5:io 420:-4:s 580:1:i 700:0:s
+* f,c thud .06 @b:f +560
 
 @file-pdf PDF | document file acrobat export
-: The label is stamped on the page.
+: The label is lifted and stamped down letter by letter.
 b line M4.75 10.5 V5.5~3 V2.75~3 H13.75~1 L19.25 8.25~1 V10.5
 c line M13.75 2.75 V8.25~1.4 H19.25
 p line+accent M4 20.5 V14.25 H5.75 C7 14.25 7.75 15 7.75 16.1 C7.75 17.2 7 18 5.75 18 H4
 d line+accent M10.25 14.25 V20.5 H11.25 C13 20.5 14 19.3 14 17.4 C14 15.4 13 14.25 11.25 14.25 Z
 f line+accent M16.75 20.5 V14.25 H20 M16.75 17.4 H19.4
-> p,d,f y 0:-2 240:0.5:i 380:0:s
-> p,d,f o 0:0 100:1:l
+* p,d,f hop:80 2.4 @b
+> b,c y 0:0 500:0 560:0.6:o 640:0:s 650:0.6:o 780:0:s
 
 @file-csv Spreadsheet File | csv excel table document data
-: The cells are ruled on the page.
+: The cells are ruled one line at a time and click into place.
 b body M4.75 5.5~3 V2.75~3 H13.75~1 L19.25 8.25~1 V21.25~3 H4.75~3 Z
 c detail M13.75 2.75 V8.25~1.4 H19.25
 r detail+accent R 8 11.5 8 6.5 1
 h detail+accent M8 14.75 H16
 v detail+accent M12 11.5 V18
-> r s@12,14.75 0:0.4 260:1:o
-> r o 0:0 120:1:l
-> h sx@8,14.75 0:0 200:0 400:1:o
-> v sy@12,11.5 0:0 300:0 500:1:o
+> h sx@8,14.8 0:1 130:0.2:io 330:1.12:o 460:0.97:s 570:1:s
+> v sy@12,11.5 0:1 90:1 220:0.2:io 420:1.15:o 550:0.97:s 660:1:s
+> r s@12,14.8 0:1 130:0.94:io 400:1.05:s 660:1:s
+> b,c,r,h,v rot@12,21 0:0 200:-2.5:s 420:2.5:s 640:0:s
 
 @file-music Audio File | music sound mp3 document
-: The note rocks on the page.
+: The note taps its foot, and the page keeps time.
 b body M4.75 5.5~3 V2.75~3 H13.75~1 L19.25 8.25~1 V21.25~3 H4.75~3 Z
 c detail M13.75 2.75 V8.25~1.4 H19.25
 n detail+accent M12 17 V11.5 C12 12.8 14.5 12.8 14.5 14.5
 h pip+accent O 10.6 17 1.6
-> n,h rot@10.6,18.5 0:0 160:-10:s 360:8:s 560:0:s
+> n,h rot@10.6,18.5 0:0 130:-15:io 320:13:s 500:-8:s 680:4:s 840:0:s
+> n,h y 0:0 130:-0.9:o 260:0.2:i 400:-0.7:o 530:0.2:i 700:0:s
+> b,c sy@b:b 0:1 260:1 320:0.96:o 420:1.01:s 530:1 590:0.97:o 740:1:s
 
 @file-video Video File | movie mp4 film document
-: The play mark lands on the page.
+: The play mark pulls back and kicks forward.
 b body M4.75 5.5~3 V2.75~3 H13.75~1 L19.25 8.25~1 V21.25~3 H4.75~3 Z
 c detail M13.75 2.75 V8.25~1.4 H19.25
 p glyph+accent M10 11.5~0.7 L15 14.75~0.7 L10 18~0.7 Z
-> p x 0:-2 340:0.4:o 500:0:s
-> p o 0:0 140:1:l
+> p x 0:0 140:-1.4:io 310:1.1:o 440:-0.3:s 560:0:s
+> p sx@l 0:1 140:0.82:io 290:1.18:o 430:0.94:s 560:1:s
+> b,c kx@b:b 0:0 140:2:io 320:-3:o 470:1.4:s 620:0:s
 
 @file-image Image File | picture photo jpg png document
-: The hills draw in under the sun.
+: The sun hops over the hills as they draw in.
 b body M4.75 5.5~3 V2.75~3 H13.75~1 L19.25 8.25~1 V21.25~3 H4.75~3 Z
 c detail M13.75 2.75 V8.25~1.4 H19.25
 s pip+accent O 9 11 1.15
 h detail+accent M7.75 18 L10.5 15~0.8 L12.25 16.75~0.5 L14 14.5~0.8 L16.25 17.25
-> h trim 0:0 360:1:p
-> s y 0:0 120:2:i 420:0:o
+* h draw 150 380
+> s y 0:0 130:0.6:io 330:-1.8:r 510:0.3:f 620:0:s
+> s x 0:0 130:0 510:5:s 740:0:io
 
 @file-zip Archive File | zip compress document package
-: The zip runs down the page.
+: The zip is run up and yanked down again.
 b body M4.75 5.5~3 V2.75~3 H13.75~1 L19.25 8.25~1 V21.25~3 H4.75~3 Z
 c detail M13.75 2.75 V8.25~1.4 H19.25
 z detail M9.5 3 V4 M9.5 6 V7 M9.5 9 V10
 t glyph+accent R 8.1 11.5 2.8 4.5 1
-> t y 0:0 220:-5:io 520:0:io
+> t y 0:0 100:0.6:io 340:-5.4:io 420:-5:s 470:-5 650:1:i 750:-0.3:s 840:0:s
+> t sy@t 0:1 200:0.88:s 340:1.1:s 460:1:s 600:1.12:s 680:0.84:s 840:1:s
+* b,c,z thud .05 @b:b +630

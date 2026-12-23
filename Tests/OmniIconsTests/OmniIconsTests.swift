@@ -1,5 +1,6 @@
 import Foundation
 import JavaScriptCore
+import Observation
 import Testing
 @testable import OmniIcons
 
@@ -65,6 +66,12 @@ private func text(_ ops: [PaintOp]) -> String {
         let paint = switch o.paint { case .color: "color"; case .accent: "accent"; case .fill: "fill" }
         return [o.part, o.mode == .fill ? "fill" : "stroke", "\(o.erase)", paint, OmniSVG.n(o.alpha), OmniSVG.n(o.width), OmniSVG.n(o.t0), OmniSVG.n(o.t1), OmniSVG.data(o.path), o.clip.map { OmniSVG.data($0.path) } ?? ""].joined(separator: "|")
     }.joined(separator: "\n")
+}
+
+private final class LockedFlag: @unchecked Sendable {
+    private let lock = NSLock(); private var on = false
+    var value: Bool { lock.withLock { on } }
+    func set() { lock.withLock { on = true } }
 }
 
 @Suite struct Parity {
@@ -142,6 +149,18 @@ private func text(_ ops: [PaintOp]) -> String {
         #expect(try JSONDecoder().decode(OmniConfig.self, from: JSONEncoder().encode(c)) == c)
     }
 
+    /// An idle view must redraw when its name changes to another icon, or to another state with Reduce Motion on.
+    @Test @MainActor func playerAnnouncesChangesWithoutMotion() async {
+        for (from, to) in [(OmniIconName.menu, OmniIconName("towel")), (.play, .pause)] {
+            let player = OmniPlayer()
+            player.show(from, config: .init(), reduceMotion: true)
+            let changed = LockedFlag()
+            withObservationTracking { _ = player.icon; _ = player.pose(.init(), at: .now) } onChange: { changed.set() }
+            player.show(to, config: .init(), reduceMotion: true)
+            #expect(changed.value, "\(from.rawValue) to \(to.rawValue)")
+        }
+    }
+
     @Test func swiftNamesMatchTheGeneratedConstants() throws {
         let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
         let source = try String(contentsOf: root.appending(path: "Sources/OmniIcons/OmniIconName+Generated.swift"), encoding: .utf8)
@@ -162,6 +181,34 @@ private func text(_ ops: [PaintOp]) -> String {
         ctx.setFillColor(gray: 1, alpha: 1); ctx.fill(CGRect(x: 0, y: 0, width: s, height: s))
         icon.draw(in: ctx, rect: CGRect(x: 0, y: 0, width: s, height: s), at: ms, foreground: CGColor(gray: 0, alpha: 1))
         return Array(UnsafeBufferPointer(start: ctx.data!.assumingMemoryBound(to: UInt8.self), count: s * s))
+    }
+}
+
+/// Every icon is watched at 60 frames a second, in every style: nothing may blink, jump or leave its canvas, and nothing may barely move.
+@Suite struct Motion {
+    /// Moves that are sudden on purpose: a spinner that steps, a marker that hits a wall.
+    static let intended: Set<String> = ["spinner jump", "loop-section jump"]
+    static let looks: [OmniConfig] = [.init(), .init { $0.roundness = 0; $0.stroke = 2.5 }, .init { $0.roundness = 2; $0.stroke = 1; $0.balance = 0.8 }]
+
+    @Test(arguments: [OmniConfig.Variant.outline, .duotone, .solid], looks.indices) func isSmooth(_ variant: OmniConfig.Variant, _ look: Int) async {
+        var config = Self.looks[look]; config.variant = variant
+        let flaws = await withTaskGroup(of: [String].self) { group in
+            for icon in library.icons { group.addTask { [config] in
+                let audit = MotionAudit(icon, config)
+                var out = audit.findings().filter { !Self.intended.contains("\($0.glyph) \($0.kind)") && !Self.intended.contains("\(icon.id) \($0.kind)") }.map { "\($0.glyph): \($0.kind), \($0.detail)" }
+                if audit.reach < 22 { out.append("\(icon.id): barely moves, \(Int(audit.reach)) px") }
+                return out
+            } }
+            return await group.reduce(into: []) { $0 += $1 }
+        }
+        for flaw in flaws.sorted() { Issue.record("\(flaw)") }
+    }
+
+    /// The detector has to be able to fail. This is how most gestures began in 1.2: the part vanishes in the first frame, then fades in.
+    @Test func catchesABlink() throws {
+        let json = #"{"id":"x","title":"","cat":"","tags":[],"about":"","dur":400,"tracks":[{"p":["a"],"k":"o","t":[[0,0,"l"],[400,1,"l"]]}],"parts":[{"id":"a","role":"line","g":[{"v":[[4,12,0],[20,12,0]]}]}]}"#
+        let audit = MotionAudit(try JSONDecoder().decode(OmniIconData.self, from: Data(json.utf8)), .init())
+        #expect(audit.findings().contains { $0.kind == "blink" })
     }
 }
 

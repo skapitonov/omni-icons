@@ -1,64 +1,75 @@
 # development | Development & Cloud | Work
 
 @terminal Terminal | console shell command line cli
-: A command is entered and the cursor waits.
+: A command is entered with a jab and the cursor blinks.
 f body R 2.5 4 19 16 3.5
 c detail M6.75 9 L10 12~0.6 L6.75 15
 u detail+accent M12.5 15.25 H17
-> c x 0:0 100:0.8:o 280:0:s
-> u trim 0:1 100:0:h 360:1:l
-> u o 0:1 480:1 481:0:h 640:0 641:1:h 800:1
+> c x 0:0 110:-0.7:io 260:1.4:o 380:-0.2:s 480:0:s
+> c sx@l 0:1 110:0.85:io 250:1.12:o 400:1:s
+> u trim 0:1 140:0.1:io 220:0.1 440:1:o
+> u o 0:1 560:1 610:0:l 700:0 750:1:l 900:1
+* f pop .03 @c +180
 
 @code Code | developer programming brackets html
-: The brackets open to make room for the slash.
+: The brackets are thrown open and the slash slams down.
 l line M7.5 6.5 L2.75 12~0.8 L7.5 17.5
 r line M16.5 6.5 L21.25 12~0.8 L16.5 17.5
 s line+accent M13.75 4.5 L10.25 19.5
-> l x 0:0 160:1.4:s 380:-0.6:o 560:0:s
-> r x 0:0 160:-1.4:s 380:0.6:o 560:0:s
-> s trim 0:0 180:0 460:1:p
+> l x 0:0 130:0.9:io 300:-1.1:o 430:0.4:s 540:0:s
+> r x 0:0 130:-0.9:io 300:1.1:o 430:-0.4:s 540:0:s
+> l,r sy@12,12 0:1 130:0.88:io 300:1.1:o 430:0.97:s 540:1:s
+> s rot@12,12 0:0 130:-12:io 320:14:o 460:-6:s 600:0:s
+* s draw 110 260 +40
 
 @git-branch Branch | git version control fork
-: The branch grows off the trunk and gets its head.
+: The branch grows off the trunk and its head pops open.
 t line M6 7.75 V16.25
 a body O 6 5 2.5
 b body O 6 19 2.5
 c line+accent M6 14.5 C6 12.2 7.6 11.75 10 11.75 H14 C16.4 11.75 18 11.3 18 8.75
 h body+accent O 18 6 2.5
-> c trim 0:0 420:1:p
-> h s@18,6 0:0 360:0 580:1:b
+* c draw 140 380
+* h pop .28 @18,6 +380
+> a s@6,5 0:1 480:1 580:1.12:o 700:1:s
+> t bx@6,16 0:0 300:0 420:0.9:s 560:-0.6:s 700:0:s
 
 @git-merge Merge | git version control join
-: The side line curves in and joins the main one.
+: The side line curves in and joins the main one with a bump.
 t line M6 7.75 V16.25
 a body O 6 5 2.5
 b body O 6 19 2.5
 c line+accent M6 7.75 C6 11.5 9.5 14 15.25 14
 h body+accent O 18 14 2.5
-> h y 0:-8 340:0:i 460:-0.6:o 580:0:s
-> h o 0:0 60:0 160:1:l
-> c trim0 0:0 60:0.98:h 460:0:o
+> h y 0:0 130:-1.2:io 420:0:i
+> h x 0:0 130:1:io 400:-0.8:i 520:0.3:o 620:0:s
+* c draw 130 330
+* h pop .2 @c +360
+* a,b pop .14 @c +440
 
 @pull-request Pull Request | git review code merge
-: The change is offered up to the main line.
+: The change is offered up and taken in by the main line.
 t line M6 7.75 V16.25
 a body O 6 5 2.5
 b body O 6 19 2.5
 c line+accent M18 16.25 V9 C18 6.6 16.9 5.25 14.5 5.25 H12.25
 tip line+accent M14.75 2.25 L11.75 5.25~0.5 L14.75 8.25
 h body O 18 19 2.5
-> c trim 0:0 420:1:p
-> tip x 0:1.5 360:1.5 560:0:b
-> tip o 0:0 360:0 440:1:l
+* c draw 130 340
+> tip x 0:0 140:1.6:io 420:-1.1:o 550:0.3:s 660:0:s
+* a pop .2 @c +380
+* h pop .16 @c
+> t bx@6,16.2 0:0 400:0 500:-0.7:o 620:0.4:s 740:0:s
 
 @git-commit Commit | git save version snapshot
-: The change slides along the line and is fixed in place.
+: The change slides along the line and is hammered in place.
 l line M2.5 12 H7.75
 r line M16.25 12 H21.5
 n body+accent O 12 12 4
-> n s@12,12 0:1 140:0.8:s 300:1.15:o 480:1:s
-> l trim 0:0 240:1:o
-> r trim 0:0 260:0 480:1:o
+> n x 0:0 150:-2.6:io 330:0.8:io 450:-0.3:s 550:0:s
+> l sx@2.5,12 0:1 150:0.5:io 330:1.15:io 450:0.95:s 550:1:s
+> r sx@21.5,12 0:1 150:1.5:io 330:0.85:io 450:1.05:s 550:1:s
+* n pop -.18 @c +330
 
 @bug Bug | debug issue error insect
 : It scuttles: legs move in alternate pairs.
@@ -74,39 +85,46 @@ r3 line+accent M16.6 18 L20 20
 > l1,r2,l3 rot@12,14.5 0:0 110:7:s 260:-6:s 410:6:s 560:-4:s 720:0:s
 > r1,l2,r3 rot@12,14.5 0:0 110:-7:s 260:6:s 410:-6:s 560:4:s 720:0:s
 > b,s,h y 0:0 180:-0.7:s 400:0.4:s 720:0:s
+> b,s,h y 0:0 100:-0.6:s 200:0.3:s 300:-0.6:s 400:0.3:s 520:0:s
+> b,s,h rot@12,14 0:0 100:-4:s 200:4:s 300:-4:s 400:3:s 540:0:s
+> h rot@12,8.2 0:0 150:6:s 350:-6:s 540:0:s
 
 @cloud Cloud | storage online weather saas
-: The cloud drifts and gathers itself.
+: The cloud puffs itself up, drifts, and settles.
 c body+accent M7 19.25 C4.4 19.25 2.5 17.3 2.5 14.9 C2.5 12.6 4.2 10.8 6.4 10.6 C6.8 7.4 9.3 5 12.5 5 C15.6 5 18.1 7.2 18.6 10.2 C20.5 10.6 21.75 12.3 21.75 14.4 C21.75 17.1 19.7 19.25 17.1 19.25 Z
-> c sx@12,19.25 0:1 260:1.05:s 520:0.97:s 760:1:s
-> c sy@12,19.25 0:1 260:0.94:s 520:1.04:s 760:1:s
+> c sx@12,19.25 0:1 120:0.95:io 330:1.07:io 540:0.97:s 720:1.02:s 860:1:s
+> c sy@12,19.25 0:1 120:0.95:io 270:1.06:io 480:0.94:s 680:1.03:s 860:1:s
+> c x 0:0 330:0.7:s 620:-0.4:s 860:0:s
 
 @cloud-upload Cloud Upload | sync backup save storage
-: The arrow rises into the cloud.
+: The arrow crouches, shoots up into the cloud, and it puffs.
 c line M7.5 17.5 C4.6 17.6 2.5 15.7 2.5 13.2 C2.5 10.9 4.2 9.2 6.4 9 C6.9 5.9 9.3 3.75 12.5 3.75 C15.6 3.75 18.1 5.9 18.6 8.8 C20.5 9.2 21.75 10.9 21.75 13 C21.75 15.6 19.6 17.6 16.75 17.5
 s line+accent M12 21 V12
 t line+accent M8.75 14.75 L12 11.5~0.6 L15.25 14.75
-> s,t y 0:0 120:0.9:s 340:-1.8:o 600:0:s
-> s trim0 0:0 120:0.2:s 340:0:o
+> s,t y 0:0 140:1.4:io 310:-1.6:o 440:0.5:s 550:0:s
+> s sy@12,12 0:1 140:0.85:io 300:1.12:o 440:0.97:s 560:1:s
+> c sy@12,17.5 0:1 260:1 350:1.08:o 490:0.96:s 620:1:s
+> c sx@12,17.5 0:1 260:1 350:0.97:o 490:1.03:s 620:1:s
 
 @cloud-sync Cloud Sync | refresh update backup storage
-: The arrows go half a turn inside the cloud and land on each other.
+: The arrows whip round inside the cloud and it breathes with them.
 c body M7 19.25 C4.4 19.25 2.5 17.3 2.5 14.9 C2.5 12.6 4.2 10.8 6.4 10.6 C6.8 7.4 9.3 5 12.5 5 C15.6 5 18.1 7.2 18.6 10.2 C20.5 10.6 21.75 12.3 21.75 14.4 C21.75 17.1 19.7 19.25 17.1 19.25 Z
 a detail+accent G 12 13.1 3.3 92 420
 at detail+accent M15.15 9.3 V11.5~0.4 H12.95
-> a,at rot!@12,13.1 0:0 120:-20:s 680:360:p
+* a,at spin 360 @12,13.1
+> c sx@12,19.25 0:1 130:0.97:io 420:1.05:s 700:0.98:s 880:1:s
+> c sy@12,19.25 0:1 130:0.97:io 420:1.04:s 700:0.97:s 880:1:s
 
 @api API | braces json object endpoint
-: A request goes in, the response comes out.
+: A request goes in and the response bounces out.
 l line M8.5 3.75 C6.2 3.75 5.75 5 5.75 6.75 V9 C5.75 10.7 5 12 3 12 C5 12 5.75 13.3 5.75 15 V17.25 C5.75 19 6.2 20.25 8.5 20.25
 r line M15.5 3.75 C17.8 3.75 18.25 5 18.25 6.75 V9 C18.25 10.7 19 12 21 12 C19 12 18.25 13.3 18.25 15 V17.25 C18.25 19 17.8 20.25 15.5 20.25
 a dot+accent O 9 12 1.15
 b dot+accent O 12 12 1.15
 c dot+accent O 15 12 1.15
-> a o 0:1 60:0.1:l 140:0.1 220:1:l
-> b o 0:1 60:0.1:l 260:0.1 340:1:l
-> c o 0:1 60:0.1:l 380:0.1 460:1:l
-> r x 0:0 460:0 560:0.8:o 740:0:s
+* a,b,c hop:95 2 @b
+> l x 0:0 110:0.6:io 280:-0.7:o 420:0.2:s 540:0:s
+> r x 0:0 300:0 410:-0.6:io 560:0.7:o 700:0:s
 
 @webhook Webhook | event callback trigger integration
 : An event at one node sets off the next, round the triangle.
@@ -116,72 +134,83 @@ c line+accent M16.79 15.28 L13.21 7.97
 n1 body O 12 5.5 2.75
 n2 body O 6 17.75 2.75
 n3 body O 18 17.75 2.75
-> a trim 0:0 220:1:io
-> b trim 0:0 220:0 440:1:io
-> c trim 0:0 440:0 660:1:io
-> n2 s@6,17.75 0:1 180:1 280:1.15:o 440:1:s
-> n3 s@18,17.75 0:1 400:1 500:1.15:o 660:1:s
-> n1 s@12,5.5 0:1 620:1 720:1.15:o 880:1:s
+* n1 pop .2 @c
+* c draw 90 220 +80
+* n3 pop .2 @c +200
+* b draw 90 220 +280
+* n2 pop .2 @c +400
+* a draw 90 220 +480
 
 @plug Plug | connect power integration electric
-: The plug goes in, and current runs down the cable.
+: The plug is drawn back, driven home, and current kicks down the cable.
 p1 line+accent M9 2.75 V7
 p2 line+accent M15 2.75 V7
 b body+accent M5.75 7~1 H18.25~1 V11 C18.25 14.4 15.6 16.75 12 16.75 C8.4 16.75 5.75 14.4 5.75 11 Z
 c line M12 16.75 V21.25
-> p1,p2,b y 0:0 180:1.6:o 340:-1.2:i 460:0:s
-> c sy@12,21.25 0:1 180:0.7:o 340:1.22:i 460:1:s
+> p1,p2,b y 0:0 190:2:io 330:-1.4:i 430:0.4:o 540:-0.1:s 640:0:s
+> b sy@12,7 0:1 330:1.03:i 390:0.9:c 520:1.04:s 640:1:s
+> c sy@12,21.25 0:1 190:0.6:io 330:1.3:i 470:0.94:s 580:1:s
+> c bx@12,21.25 0:0 190:5:s 340:-5:s 470:4:s 600:-2:s 740:0:s
 
 @server Server | host rack backend infrastructure
-: Activity lights flicker down the rack.
+: Activity flickers down the rack, and the units rattle.
 a body R 2.75 3.5 18.5 7.5 2.5
 b body R 2.75 13 18.5 7.5 2.5
 l1 pip+accent O 7 7.25 1.15
 l2 pip+accent O 7 16.75 1.15
 d1 detail M13 7.25 H17
 d2 detail M13 16.75 H17
-> l1 o 0:1 80:0.1:h 170:1:h 260:0.1:h 420:1:h 780:1
-> l2 o 0:1 240:0.1:h 330:1:h 470:0.1:h 560:1:h 650:0.1:h 740:1:h 780:1
+* l1,l2 pop:180 .5 @c
+> l1 o 0:1 80:0.15:l 160:1:l 280:0.15:l 380:1:l 820:1
+> l2 o 0:1 240:0.15:l 330:1:l 460:0.15:l 560:1:l 820:1
+> d1 sx@l 0:1 130:0.4:io 330:1.15:o 480:0.7:s 640:1:s
+> d2 sx@l 0:1 130:1 290:0.4:io 490:1.15:o 640:0.7:s 800:1:s
+> a,l1,d1 x 0:0 90:-0.4:s 190:0.4:s 300:0:s
+> b,l2,d2 x 0:0 230:0 320:0.4:s 420:-0.4:s 530:0:s
 
 @database Database | storage sql data table
-: A record ripples down from the top.
+: A record ripples down from the top and the stack settles.
 t body+accent E 12 5.75 8 3
 s1 line M4 5.75 V12 C4 13.7 7.6 15 12 15 C16.4 15 20 13.7 20 12 V5.75
 s2 line M4 12 V18.25 C4 19.9 7.6 21.25 12 21.25 C16.4 21.25 20 19.9 20 18.25 V12
-> t y 0:0 120:1.2:s 320:0:o
-> s1 y 0:0 90:0 220:0.8:s 420:0:o
-> s2 sy@12,12 0:1 200:1 320:1.05:s 520:1:o
+> t y 0:0 110:-1.1:io 270:0.9:i 390:-0.3:s 500:0:s
+> s1 y 0:0 60:0 170:-0.8:io 320:0.7:i 440:-0.2:s 560:0:s
+> s2 y 0:0 120:0 230:-0.4:io 370:0.3:i 490:-0.1:s 620:0:s
+> t,s1,s2 sx@12,21 0:1 270:1.03:s 390:0.985:s 560:1:s
 
 @rocket Launch | rocket deploy ship startup release
-: It strains on the pad, then goes, and comes back round.
+: It strains on the pad, blasts off, and drops back into place.
 r body M12 2.5 C15.4 5 16.75 8.4 16.75 12 L15.4 17.25~1 H8.6~1 L7.25 12 C7.25 8.4 8.6 5 12 2.5 Z
 w detail+accent O 12 10 1.8
 f1 line M7.3 12 L4 15~1 V18.5
 f2 line M16.7 12 L20 15~1 V18.5
 fl line+accent M12 19.5 V21.75
-> r,w,f1,f2 y 0:0 60:0.5:s 120:-0.3:s 180:0.6:s 240:-0.2:s 480:-3.4:o 820:0:io
-> fl sy@12,19.5 0:1 120:0.5:s 240:0.8:s 480:1.9:o 820:1:io
-> fl y 0:0 240:0 480:-2.6:o 820:0:io
+> r,w,f1,f2 y 0:0 60:0.6:s 120:0:s 180:0.8:s 240:0.3:s 300:1.1:s 480:-1.6:io 640:-1.2:s 900:0.3:io 1000:0:s
+> r,w,f1,f2 x 0:0 70:-0.3:s 140:0.3:s 210:-0.3:s 290:0.2:s 380:0:s
+> r,w,f1,f2 sy@12,18 0:1 280:0.93:io 440:1.06:s 640:1:s 900:0.97:s 1000:1:s
+> fl sy@12,19.5 0:1 60:0.6:s 120:1.1:s 180:0.6:s 240:1.2:s 440:1.7:o 540:1.2:s 640:1.6:s 900:0.7:io 1000:1:s
+> fl y 0:0 300:0.8:s 480:-1.4:io 640:-1:s 900:0.2:io 1000:0:s
 
 @container Container | docker kubernetes deploy ship
-: One more container is lowered onto the stack.
+: One more container is swung over, lowered and dropped.
 a body+accent R 8.75 3 6.5 6.5 1.4
 b body R 2.75 13 7.5 7.5 1.5
 c body R 13.75 13 7.5 7.5 1.5
-> a y 0:0 200:-1.4:s 420:1.5:i 560:1.5 760:0:io
-> b x 0:0 420:0 500:-0.5:o 680:0:s
-> c x 0:0 420:0 500:0.5:o 680:0:s
+> a y 0:0 200:-1.3:io 260:-1.3 390:0.5:f 480:-0.3:r 570:0:f
+> a rot@12,2 0:0 130:-6:io 270:5:s 390:0:s
+> b,c y 0:0 380:0 450:0.4:o 560:0:s
+* b,c thud .06 @12,20.5 +370
 
 @function Function | formula math fx lambda
-: The curve is written, then its argument.
+: The curve is written, then its argument, and it bows.
 f line+accent M4.5 20.25 C7.3 20.6 7.9 18.8 8.4 16 L9.9 7.6 C10.4 4.8 11.4 3.4 14 3.75
 b line M6 10.25 H13
 x1 line+accent M14.5 13.5 L20 20.5
 x2 line+accent M20 13.5 L14.5 20.5
-> f trim 0:0 360:1:p
-> b trim 0:0 280:0 440:1:o
-> x1 trim 0:0 420:0 560:1:o
-> x2 trim 0:0 520:0 660:1:o
+* f draw 150 340
+* b draw 120 180 +260
+* x1,x2 draw:90 110 180 +360
+> f,b kx@9,20 0:0 480:0 610:-8:o 750:4:s 880:0:s
 
 @git-fork Fork | git copy repository branch
 : One repo becomes two.
@@ -190,34 +219,36 @@ b body+accent O 18 5 2.5
 c body O 12 19 2.5
 l line+accent M12 16.5 V14.5 C12 12.6 11 11.75 9 11.75 C7 11.75 6 10.8 6 9 V7.5
 r line+accent M12 16.5 V14.5 C12 12.6 13 11.75 15 11.75 C17 11.75 18 10.8 18 9 V7.5
-> l,r trim 0:0 380:1:p
-> a s@6,5 0:0 320:0 540:1:b
-> b s@18,5 0:0 380:0 600:1:b
+* c pop .16 @c
+* l,r draw 110 300 +110
+* a,b pop .24 @c +330
 
 @test-pass Tests Passed | check suite ci green qa
-: Each check turns green in order.
+: Each check is ticked and its line jumps.
 a line+accent M3.5 5.5 L5.25 7.25~0.4 L8.5 3.75
 b line+accent M3.5 12 L5.25 13.75~0.4 L8.5 10.25
 c line+accent M3.5 18.5 L5.25 20.25~0.4 L8.5 16.75
 l1 line M12.5 5.5 H20.5
 l2 line M12.5 12 H20.5
 l3 line M12.5 18.5 H17
-> a trim 0:0 180:1:p
-> b trim 0:0 160:0 340:1:p
-> c trim 0:0 320:0 500:1:p
-> l3 trim 0:1 460:1 560:0.8:s 700:1:s
+* a,b,c draw:130 100 200
+* a,b,c pop:130 .16 @c +190
+> l1 x 0:0 230:0 310:0.9:o 430:0:s
+> l2 x 0:0 360:0 440:0.9:o 560:0:s
+> l3 x 0:0 490:0 570:0.9:o 690:0:s
 
 @deploy Deploy | ship release publish production
-: The build is lifted onto the platform.
+: The build is hoisted and set down on the platform.
 b body+accent M12 2.5~1 L18 5.75~1 V12.25~1 L12 15.5~1 L6 12.25~1 V5.75~1 Z
 e detail+accent M6.3 5.9 L12 9~0.4 L17.7 5.9
 s detail+accent M12 9 V15.2
 p line M3.5 15.5 L12 20.75~1.2 L20.5 15.5
-> b,e,s y 0:0 200:-0.8:o 420:1.2:i 560:0:s
-> p y 0:0 410:0 490:0.6:o 640:0:s
+* b,e,s hop 1.3 @b:b
+> p y 0:0 480:0 560:1:o 680:-0.2:s 780:0:s
+> p sx@12,15.5 0:1 480:1 560:1.05:o 700:1:s
 
 @load-balancer Load Balancer | traffic distribute scale routing
-: Requests are shared out in turn.
+: Requests are dealt out in turn.
 s body R 8.75 2.75 6.5 5 1.6
 a dot O 4.5 18.5 1.9
 b dot O 12 18.5 1.9
@@ -225,319 +256,355 @@ c dot O 19.5 18.5 1.9
 l1 line+accent M12 7.75 V12~1.6 H4.5~1.6 V16.5
 l2 line+accent M12 7.75 V16.5
 l3 line+accent M12 7.75 V12~1.6 H19.5~1.6 V16.5
-> l1 trim 0:0 260:1:io
-> l2 trim 0:0 180:0 440:1:io
-> l3 trim 0:0 360:0 620:1:io
-> a s@4.5,18.5 0:1 220:1 320:1.4:o 500:1:s
-> b s@12,18.5 0:1 400:1 500:1.4:o 680:1:s
-> c s@19.5,18.5 0:1 580:1 680:1.4:o 860:1:s
+> s y 0:0 100:0.5:s 200:0:s 300:0.5:s 400:0:s 500:0.4:s 620:0:s
+* l1,l2,l3 draw:140 120 240
+* a,b,c pop:140 .4 @c +240
 
 @cache Cache | memory speed store fast bolt
-: The bolt skips straight to the answer.
+: The bolt cuts straight through and the box jumps.
 b body R 3 3 18 18 4
 z detail+accent M13 6.5 L8.75 12.75~0.4 H15.25~0.4 L11 17.5
-> z trim 0:0 200:1:i
-> z o 0:1 200:1 280:0.4:l 360:1:l 520:1
-> b s@12,12 0:1 180:0.96:s 420:1:b
+* z draw 120 260
+* z pop .2 @c +300
+* b,z thud .06 @b:b +300
 
 @variable Variable | x value parameter math code
-: The value inside the brackets changes.
+: The value flips over inside the brackets.
 l line M7.5 3.5 C5 6 4 8.8 4 12 C4 15.2 5 18 7.5 20.5
 r line M16.5 3.5 C19 6 20 8.8 20 12 C20 15.2 19 18 16.5 20.5
 a line+accent M9 8.75 L15 15.25
 b line+accent M15 8.75 L9 15.25
-> a,b sx@12,12 0:1 180:0.1:i 420:1:o 440:1
-> a,b s@12,12 0:1 420:1 520:1.1:o 700:1:s
+> a,b sx@12,12 0:1 90:1.1:io 230:0.05:i 390:1.15:o 520:0.94:s 620:1:s
+> l x 0:0 90:0.5:io 280:-0.8:o 430:0.2:s 540:0:s
+> r x 0:0 90:-0.5:io 280:0.8:o 430:-0.2:s 540:0:s
 
 @bug-fix Bug Fixed | debug resolved patch qa
-: The bug is ticked off.
+: The bug scuttles, is ticked off, and stops dead.
 b body M10 7.5 C13 7.5 14.75 9.8 14.75 13.25 C14.75 17 12.8 20.25 10 20.25 C7.2 20.25 5.25 17 5.25 13.25 C5.25 9.8 7 7.5 10 7.5 Z
 h line M7 8.25 C7 6 8.2 4.75 10 4.75 C11.8 4.75 13 6 13 8.25
 l1 line M5.3 11.5 L2.5 10 M5.25 14.5 H2.25 M5.9 17.5 L3.25 19
 r1 line M14.7 11.5 L17 10
 t line+halo+accent M14.25 18 L16.75 20.5~0.6 L21.75 14.75
-> t trim 0:0 160:0 480:1:p
-> b,h,l1,r1 rot@10,20 0:0 120:-3:s 240:3:s 380:0:s 480:0
+> b,h,l1,r1 rot@10,20 0:0 80:-6:s 170:6:s 260:-6:s 350:5:s 450:0:s
+> b,h,l1,r1 x 0:0 80:-0.5:s 170:0.5:s 260:-0.5:s 350:0.4:s 450:0:s
+> l1,r1 sx@10,14 0:1 80:1.1:s 170:0.88:s 260:1.1:s 350:0.9:s 450:1:s
+* t draw 130 280 +280
+* t pop .14 @c +600
 
 @cloud-add Cloud Add | storage online backup sync new plus create
-: The cloud drifts and the plus lands on it.
+: The cloud puffs itself up, and the plus spins in.
 b body M7 19.25 C4.4 19.25 2.5 17.3 2.5 14.9 C2.5 12.6 4.2 10.8 6.4 10.6 C6.8 7.4 9.3 5 12.5 5 C15.6 5 18.1 7.2 18.6 10.2 C20.5 10.6 21.75 12.3 21.75 14.4 C21.75 17.1 19.7 19.25 17.1 19.25 Z
 m detail+accent M9.5 13 H14.9 M12.2 10.3 V15.7
-> b x 0:0 140:-0.6:s 340:0:s
-> m s@12.2,13 0:0 170:0 480:1:b
+> b,m sx@12.12,19.25 0:1 110:0.96:io 280:1.05:io 440:0.98:s 600:1:s
+> b,m sy@12.12,19.25 0:1 110:0.96:io 240:1.06:io 400:0.96:s 600:1:s
+* m spin 90 @12.2,13 x.8
+* m pop .2 @12.2,13 +170
 
 @cloud-remove Cloud Remove | storage online backup sync minus delete less
-: The cloud drifts and the minus draws away.
+: The cloud puffs itself up, and the minus is squeezed and springs out.
 b body M7 19.25 C4.4 19.25 2.5 17.3 2.5 14.9 C2.5 12.6 4.2 10.8 6.4 10.6 C6.8 7.4 9.3 5 12.5 5 C15.6 5 18.1 7.2 18.6 10.2 C20.5 10.6 21.75 12.3 21.75 14.4 C21.75 17.1 19.7 19.25 17.1 19.25 Z
 m detail+accent M9.5 13 H14.9
-> b x 0:0 140:-0.6:s 340:0:s
-> m sx@14.9,13 0:0 180:0 490:1:o
+> b,m sx@12.12,19.25 0:1 110:0.96:io 280:1.05:io 440:0.98:s 600:1:s
+> b,m sy@12.12,19.25 0:1 110:0.96:io 240:1.06:io 400:0.96:s 600:1:s
+> m sx@12.2,13 0:1 110:1.12:io 280:0.22:i 440:1.24:o 570:0.94:s 680:1:s
 
 @cloud-check Cloud Checked | storage online backup sync done approved complete tick success
-: The cloud drifts and the tick is written on it.
+: The cloud puffs itself up, and the tick is written with a kick.
 b body M7 19.25 C4.4 19.25 2.5 17.3 2.5 14.9 C2.5 12.6 4.2 10.8 6.4 10.6 C6.8 7.4 9.3 5 12.5 5 C15.6 5 18.1 7.2 18.6 10.2 C20.5 10.6 21.75 12.3 21.75 14.4 C21.75 17.1 19.7 19.25 17.1 19.25 Z
 m detail+accent M9.5 13.27 L11.39 15.16~0.5 L14.9 11.11
-> b x 0:0 140:-0.6:s 340:0:s
-> m trim 0:0 190:0 500:1:p
+> b,m sx@12.12,19.25 0:1 110:0.96:io 280:1.05:io 440:0.98:s 600:1:s
+> b,m sy@12.12,19.25 0:1 110:0.96:io 240:1.06:io 400:0.96:s 600:1:s
+* m draw 150 290
+* m pop .18 @12.2,13.13 +360
 
 @cloud-x Cloud Cancel | storage online backup sync delete close reject failed cross error
-: The cloud drifts and the cross turns in and settles.
+: The cloud puffs itself up, and the cross spins shut.
 b body M7 19.25 C4.4 19.25 2.5 17.3 2.5 14.9 C2.5 12.6 4.2 10.8 6.4 10.6 C6.8 7.4 9.3 5 12.5 5 C15.6 5 18.1 7.2 18.6 10.2 C20.5 10.6 21.75 12.3 21.75 14.4 C21.75 17.1 19.7 19.25 17.1 19.25 Z
 m detail+accent M10.09 10.89 L14.31 15.11 M14.31 10.89 L10.09 15.11
-> b x 0:0 140:-0.6:s 340:0:s
-> m rot!@12.2,13 0:-90 170:-90 510:0:b
-> m s@12.2,13 0:0 170:0 510:1:o
+> b,m sx@12.12,19.25 0:1 110:0.96:io 280:1.05:io 440:0.98:s 600:1:s
+> b,m sy@12.12,19.25 0:1 110:0.96:io 240:1.06:io 400:0.96:s 600:1:s
+* m spin 90 @12.2,13 x.8
+* m pop .2 @12.2,13 +170
 
 @cloud-alert Cloud Alert | storage online backup sync warning problem important exclamation
-: The cloud drifts and the mark drops with a knock.
+: The cloud puffs itself up, and the mark jumps.
 b body M7 19.25 C4.4 19.25 2.5 17.3 2.5 14.9 C2.5 12.6 4.2 10.8 6.4 10.6 C6.8 7.4 9.3 5 12.5 5 C15.6 5 18.1 7.2 18.6 10.2 C20.5 10.6 21.75 12.3 21.75 14.4 C21.75 17.1 19.7 19.25 17.1 19.25 Z
 m detail+accent M12.2 10.3 V13.4
 n pip+accent O 12.2 15.7 0.95
-> b x 0:0 140:-0.6:s 340:0:s
-> m,n y 0:0 120:-0.9:o 240:0.5:i 520:0:s
+> b,m,n sx@12.12,19.25 0:1 110:0.96:io 280:1.05:io 440:0.98:s 600:1:s
+> b,m,n sy@12.12,19.25 0:1 110:0.96:io 240:1.06:io 400:0.96:s 600:1:s
+* m hop 1.8 @b
+* n hop 1 @b +110
 
 @cloud-search Cloud Search | storage online backup sync find look magnify
-: The cloud drifts and the lens looks from side to side.
+: The cloud puffs itself up, and the lens circles and finds it.
 b body M7 19.25 C4.4 19.25 2.5 17.3 2.5 14.9 C2.5 12.6 4.2 10.8 6.4 10.6 C6.8 7.4 9.3 5 12.5 5 C15.6 5 18.1 7.2 18.6 10.2 C20.5 10.6 21.75 12.3 21.75 14.4 C21.75 17.1 19.7 19.25 17.1 19.25 Z
 m detail+accent O 11.71 12.51 1.84
 n detail+accent M13.04 13.84 L14.9 15.7
-> b x 0:0 140:-0.6:s 340:0:s
-> m,n x 0:0 130:-1:io 250:0.8:io 530:0:io
-> m,n y 0:0 130:0.5:io 250:-0.5:io 530:0:io
+> b,m,n sx@12.12,19.25 0:1 110:0.96:io 280:1.05:io 440:0.98:s 600:1:s
+> b,m,n sy@12.12,19.25 0:1 110:0.96:io 240:1.06:io 400:0.96:s 600:1:s
+> m,n x 0:0 150:-1:s 350:1.1:s 530:-0.4:s 660:0:s
+> m,n y 0:0 90:-0.4:s 250:0.8:s 440:-0.7:s 660:0:s
+* m,n pop .14 @12.38,13.18 +430
 
 @cloud-lock Cloud Locked | storage online backup sync private secure protected
-: The cloud drifts and the shackle lifts and snaps shut.
+: The cloud puffs itself up, and the shackle lifts and snaps shut.
 b body M7 19.25 C4.4 19.25 2.5 17.3 2.5 14.9 C2.5 12.6 4.2 10.8 6.4 10.6 C6.8 7.4 9.3 5 12.5 5 C15.6 5 18.1 7.2 18.6 10.2 C20.5 10.6 21.75 12.3 21.75 14.4 C21.75 17.1 19.7 19.25 17.1 19.25 Z
 n detail+accent M10.71 13 V12.05 C10.71 9.76 13.68 9.76 13.68 12.05 V13
 m glyph+accent R 9.5 12.87 5.4 3.65 0.8
-> b x 0:0 140:-0.6:s 340:0:s
-> n y 0:0 110:-0.8:o 170:-0.8 470:0:b
+> b,m,n sx@12.12,19.25 0:1 110:0.96:io 280:1.05:io 440:0.98:s 600:1:s
+> b,m,n sy@12.12,19.25 0:1 110:0.96:io 240:1.06:io 400:0.96:s 600:1:s
+> n y 0:0 160:-1.4:io 260:-1.4 370:0.3:i 460:-0.1:s 540:0:s
+* m,n thud .11 @b:m +350
 
 @cloud-download Cloud Download | storage online backup sync save arrow down export
-: The cloud drifts and the arrow comes down.
+: The cloud puffs itself up, and the arrow drops in from above.
 b body M7 19.25 C4.4 19.25 2.5 17.3 2.5 14.9 C2.5 12.6 4.2 10.8 6.4 10.6 C6.8 7.4 9.3 5 12.5 5 C15.6 5 18.1 7.2 18.6 10.2 C20.5 10.6 21.75 12.3 21.75 14.4 C21.75 17.1 19.7 19.25 17.1 19.25 Z
 m detail+accent M12.2 10.3 V15.7 M10.04 13.54 L12.2 15.7~0 L14.36 13.54
-> b x 0:0 140:-0.6:s 340:0:s
-> m y 0:0 120:-0.8:s 240:1:o 480:0:s
+> b,m sx@12.12,19.25 0:1 110:0.96:io 280:1.05:io 440:0.98:s 600:1:s
+> b,m sy@12.12,19.25 0:1 110:0.96:io 240:1.06:io 400:0.96:s 600:1:s
+* m fly 0,3.2
 
 @database-add Database Add | storage sql data table new plus create
-: The top layer bobs and the plus lands on it.
+: The stack is squashed, and the plus spins in.
 t body E 10.5 5.75 7.5 3
 b line M3 5.75 V18.25 C3 19.7 5.6 20.9 9 21.2 M18 5.75 V10.5
 c line M3 12 C3 13.6 5.8 14.8 9.4 15
 m line+accent M15.1 17.25 H20.9 M18 14.35 V20.15
-> t y 0:0 110:-0.7:o 270:0:i
-> m s@18,17.25 0:0 170:0 490:1:b
+* t,b,c thud .09 @10.5,21.2 +60
+* m spin 90 @18,17.25 x.8
+* m pop .2 @18,17.25 +170
 
 @database-remove Database Remove | storage sql data table minus delete less
-: The top layer bobs and the minus draws away.
+: The stack is squashed, and the minus is squeezed and springs out.
 t body E 10.5 5.75 7.5 3
 b line M3 5.75 V18.25 C3 19.7 5.6 20.9 9 21.2 M18 5.75 V10.5
 c line M3 12 C3 13.6 5.8 14.8 9.4 15
 m line+accent M15.1 17.25 H20.9
-> t y 0:0 110:-0.7:o 270:0:i
-> m sx@20.9,17.25 0:0 180:0 500:1:o
+* t,b,c thud .09 @10.5,21.2 +60
+> m sx@18,17.25 0:1 110:1.12:io 280:0.22:i 440:1.24:o 570:0.94:s 680:1:s
 
 @database-check Database Checked | storage sql data table done approved complete tick success
-: The top layer bobs and the tick is written on it.
+: The stack is squashed, and the tick is written with a kick.
 t body E 10.5 5.75 7.5 3
 b line M3 5.75 V18.25 C3 19.7 5.6 20.9 9 21.2 M18 5.75 V10.5
 c line M3 12 C3 13.6 5.8 14.8 9.4 15
 m line+accent M15.1 17.54 L17.13 19.57~0.5 L20.9 15.22
-> t y 0:0 110:-0.7:o 270:0:i
-> m trim 0:0 190:0 510:1:p
+* t,b,c thud .09 @10.5,21.2 +60
+* m draw 150 290
+* m pop .18 @18,17.39 +360
 
 @database-x Database Cancel | storage sql data table delete close reject failed cross error
-: The top layer bobs and the cross turns in and settles.
+: The stack is squashed, and the cross spins shut.
 t body E 10.5 5.75 7.5 3
 b line M3 5.75 V18.25 C3 19.7 5.6 20.9 9 21.2 M18 5.75 V10.5
 c line M3 12 C3 13.6 5.8 14.8 9.4 15
 m line+accent M15.74 14.99 L20.26 19.51 M20.26 14.99 L15.74 19.51
-> t y 0:0 110:-0.7:o 270:0:i
-> m rot!@18,17.25 0:-90 170:-90 520:0:b
-> m s@18,17.25 0:0 170:0 520:1:o
+* t,b,c thud .09 @10.5,21.2 +60
+* m spin 90 @18,17.25 x.8
+* m pop .2 @18,17.25 +170
 
 @database-alert Database Alert | storage sql data table warning problem important exclamation
-: The top layer bobs and the mark drops with a knock.
+: The stack is squashed, and the mark jumps.
 t body E 10.5 5.75 7.5 3
 b line M3 5.75 V18.25 C3 19.7 5.6 20.9 9 21.2 M18 5.75 V10.5
 c line M3 12 C3 13.6 5.8 14.8 9.4 15
 m line+accent M18 14.35 V17.68
 n dot+accent O 18 20.15 0.95
-> t y 0:0 110:-0.7:o 270:0:i
-> m,n y 0:0 120:-0.9:o 240:0.5:i 530:0:s
+* t,b,c thud .09 @10.5,21.2 +60
+* m hop 1.8 @b
+* n pop .4 @c +330
 
 @database-search Database Search | storage sql data table find look magnify
-: The top layer bobs and the lens looks from side to side.
+: The stack is squashed, and the lens circles and finds it.
 t body E 10.5 5.75 7.5 3
 b line M3 5.75 V18.25 C3 19.7 5.6 20.9 9 21.2 M18 5.75 V10.5
 c line M3 12 C3 13.6 5.8 14.8 9.4 15
 m line+accent O 17.48 16.73 1.97
 n line+accent M18.9 18.15 L20.9 20.15
-> t y 0:0 110:-0.7:o 270:0:i
-> m,n x 0:0 130:-1:io 250:0.8:io 470:0:io
-> m,n y 0:0 130:0.5:io 250:-0.5:io 470:0:io
+* t,b,c thud .09 @10.5,21.2 +60
+> m,n x 0:0 150:-1:s 350:1.1:s 530:-0.4:s 660:0:s
+> m,n y 0:0 90:-0.4:s 250:0.8:s 440:-0.7:s 660:0:s
+* m,n pop .14 @18.2,17.45 +430
 
 @database-lock Database Locked | storage sql data table private secure protected
-: The top layer bobs and the shackle lifts and snaps shut.
+: The stack is squashed, and the shackle lifts and snaps shut.
 t body E 10.5 5.75 7.5 3
 b line M3 5.75 V18.25 C3 19.7 5.6 20.9 9 21.2 M18 5.75 V10.5
 c line M3 12 C3 13.6 5.8 14.8 9.4 15
 n line+accent M16.41 17.25 V16.23 C16.41 13.77 19.59 13.77 19.59 16.23 V17.25
 m fill+accent R 15.1 17.11 5.8 3.92 0.8
-> t y 0:0 110:-0.7:o 270:0:i
-> n y 0:0 110:-0.8:o 170:-0.8 480:0:b
+* t,b,c thud .09 @10.5,21.2 +60
+> n y 0:0 160:-1.4:io 260:-1.4 370:0.3:i 460:-0.1:s 540:0:s
+* m,n thud .11 @b:m +350
 
 @server-add Server Add | host rack backend infrastructure new plus create
-: The light blinks and the plus lands on it.
+: The rack rattles, and the plus spins in.
 a body R 2.75 3.5 18.5 7 2.5
 p pip O 6.75 7 1.05
 b line M11 20.5 H5.25~2.5 H2.75~2.5 V13.5~2.5 H21.25
 m line+accent M14.95 18.4 H19.55 M17.25 16.1 V20.7
-> p o 0:1 60:0.1:h 160:1:h 250:0.1:h 340:1:h 760:1
-> m s@17.25,18.4 0:0 170:0 470:1:b
+* a,p,b rattle .4 6
+* p pop .5 @c +60
+* m spin 90 @17.25,18.4 x.8
+* m pop .2 @17.25,18.4 +170
 
 @server-remove Server Remove | host rack backend infrastructure minus delete less
-: The light blinks and the minus draws away.
+: The rack rattles, and the minus is squeezed and springs out.
 a body R 2.75 3.5 18.5 7 2.5
 p pip O 6.75 7 1.05
 b line M11 20.5 H5.25~2.5 H2.75~2.5 V13.5~2.5 H21.25
 m line+accent M14.95 18.4 H19.55
-> p o 0:1 60:0.1:h 160:1:h 250:0.1:h 340:1:h 760:1
-> m sx@19.55,18.4 0:0 180:0 480:1:o
+* a,p,b rattle .4 6
+* p pop .5 @c +60
+> m sx@17.25,18.4 0:1 110:1.12:io 280:0.22:i 440:1.24:o 570:0.94:s 680:1:s
 
 @server-check Server Checked | host rack backend infrastructure done approved complete tick success
-: The light blinks and the tick is written on it.
+: The rack rattles, and the tick is written with a kick.
 a body R 2.75 3.5 18.5 7 2.5
 p pip O 6.75 7 1.05
 b line M11 20.5 H5.25~2.5 H2.75~2.5 V13.5~2.5 H21.25
 m line+accent M14.95 18.63 L16.56 20.24~0.5 L19.55 16.79
-> p o 0:1 60:0.1:h 160:1:h 250:0.1:h 340:1:h 760:1
-> m trim 0:0 190:0 490:1:p
+* a,p,b rattle .4 6
+* p pop .5 @c +60
+* m draw 150 290
+* m pop .18 @17.25,18.52 +360
 
 @server-x Server Cancel | host rack backend infrastructure delete close reject failed cross error
-: The light blinks and the cross turns in and settles.
+: The rack rattles, and the cross spins shut.
 a body R 2.75 3.5 18.5 7 2.5
 p pip O 6.75 7 1.05
 b line M11 20.5 H5.25~2.5 H2.75~2.5 V13.5~2.5 H21.25
 m line+accent M15.46 16.61 L19.04 20.19 M19.04 16.61 L15.46 20.19
-> p o 0:1 60:0.1:h 160:1:h 250:0.1:h 340:1:h 760:1
-> m rot!@17.25,18.4 0:-90 170:-90 500:0:b
-> m s@17.25,18.4 0:0 170:0 500:1:o
+* a,p,b rattle .4 6
+* p pop .5 @c +60
+* m spin 90 @17.25,18.4 x.8
+* m pop .2 @17.25,18.4 +170
 
 @server-alert Server Alert | host rack backend infrastructure warning problem important exclamation
-: The light blinks and the mark drops with a knock.
+: The rack rattles, and the mark jumps.
 a body R 2.75 3.5 18.5 7 2.5
 p pip O 6.75 7 1.05
 b line M11 20.5 H5.25~2.5 H2.75~2.5 V13.5~2.5 H21.25
 m line+accent M17.25 16.1 V18.74
 n dot+accent O 17.25 20.7 0.95
-> p o 0:1 60:0.1:h 160:1:h 250:0.1:h 340:1:h 760:1
-> m,n y 0:0 120:-0.9:o 240:0.5:i 510:0:s
+* a,p,b rattle .4 6
+* p pop .5 @c +60
+* m hop 1.8 @b
+* n pop .4 @c +330
 
 @server-lock Server Locked | host rack backend infrastructure private secure protected
-: The light blinks and the shackle lifts and snaps shut.
+: The rack rattles, and the shackle lifts and snaps shut.
 a body R 2.75 3.5 18.5 7 2.5
 p pip O 6.75 7 1.05
 b line M11 20.5 H5.25~2.5 H2.75~2.5 V13.5~2.5 H21.25
 n line+accent M15.98 18.4 V17.59 C15.98 15.64 18.52 15.64 18.52 17.59 V18.4
 m fill+accent R 14.95 18.29 4.6 3.1 0.8
-> p o 0:1 60:0.1:h 160:1:h 250:0.1:h 340:1:h 760:1
-> n y 0:0 130:-0.8:o 190:-0.8 520:0:b
+* a,p,b rattle .4 6
+* p pop .5 @c +60
+> n y 0:0 160:-1.4:io 260:-1.4 370:0.3:i 460:-0.1:s 540:0:s
+* m,n thud .11 @b:m +350
 
 @server-search Server Search | host rack backend infrastructure find look magnify
-: The light blinks and the lens looks from side to side.
+: The rack rattles, and the lens circles and finds it.
 a body R 2.75 3.5 18.5 7 2.5
 p pip O 6.75 7 1.05
 b line M11 20.5 H5.25~2.5 H2.75~2.5 V13.5~2.5 H21.25
 m line+accent O 16.84 17.99 1.56
 n line+accent M17.96 19.11 L19.55 20.7
-> p o 0:1 60:0.1:h 160:1:h 250:0.1:h 340:1:h 760:1
-> m,n x 0:0 110:-1:io 230:0.8:io 530:0:io
-> m,n y 0:0 110:0.5:io 230:-0.5:io 530:0:io
+* a,p,b rattle .4 6
+* p pop .5 @c +60
+> m,n x 0:0 150:-1:s 350:1.1:s 530:-0.4:s 660:0:s
+> m,n y 0:0 90:-0.4:s 250:0.8:s 440:-0.7:s 660:0:s
+* m,n pop .14 @17.41,18.56 +430
 
 @brackets Brackets | code array square developer
-: The brackets close on what is between.
+: The brackets clench what is between and let go.
 l line+accent M8.5 3.75 H4.5~0.8 V20.25~0.8 H8.5
 r line+accent M15.5 3.75 H19.5~0.8 V20.25~0.8 H15.5
 d dot O 12 12 1.4
-> l x 0:0 200:1.6:io 460:0:b
-> r x 0:0 200:-1.6:io 460:0:b
-> d s@12,12 0:1 200:0.7:io 460:1:b
+> l x 0:0 110:-0.6:io 300:2:io 390:1.6:s 450:1.6 620:-0.6:io 740:0:s
+> r x 0:0 110:0.6:io 300:-2:io 390:-1.6:s 450:-1.6 620:0.6:io 740:0:s
+> d s@12,12 0:1 110:1.1:io 300:0.55:io 450:0.6 610:1.3:o 740:1:s
+> l,r sy@12,12 0:1 300:1.05:io 450:1.04 620:0.98:io 740:1:s
 
 @binary Binary | code zero one data digital
-: The bits flip.
+: The bits flip over in turn, each with a hop.
 a line+accent O 7 7 3.25
 b line M15.5 5.25 L17.5 3.75 V10.25
 c line M6 15.25 L8 13.75 V20.25
 d line+accent O 17 17 3.25
-> a sx@7,7 0:1 160:0.05:i 340:1:o 560:1
-> d sx@17,17 0:1 160:1 320:0.05:i 560:1:o
-> b sx@17,7 0:1 80:1 240:0.05:i 420:1:o 560:1
-> c sx@7.5,17 0:1 240:1 400:0.05:i 560:1:o
+> a sx@7,7 0:1 80:1.1:io 220:0.05:i 380:1.12:o 520:1:s
+> b sx@17,7 0:1 80:1 160:1.2:io 300:0.05:i 460:1.12:o 600:1:s
+> c sx@7.5,17 0:1 160:1 240:1.2:io 380:0.05:i 540:1.12:o 680:1:s
+> d sx@17,17 0:1 240:1 320:1.1:io 460:0.05:i 620:1.12:o 760:1:s
+* a,b,c,d hop:80 1.4 @b
 
 @regex Regex | pattern search code expression
-: The star matches and turns.
+: The star spins, and the dot is matched.
 d dot O 6.5 17.5 1.9
 a line+accent M15.5 4 V14
 b line+accent M11.17 6.5 L19.83 11.5
 c line+accent M19.83 6.5 L11.17 11.5
-> a,b,c rot!@15.5,9 0:0 100:-10:s 420:60:b
-> d s@6.5,17.5 0:1 260:1 380:1.3:o 580:1:s
+* a,b,c spin 120 @15.5,9
+* d hop 2 @b +300
 
 @sitemap Sitemap | structure pages navigation tree website
-: The pages branch off the home page.
+: The home page nods and its pages drop into line.
 a body+accent R 8.5 3 7 5 1.4
 b body R 2.5 16 7 5 1.4
 c body R 14.5 16 7 5 1.4
 l line+accent M12 8 V12 M12 12 H6~1.6 V16 M12 12 H18~1.6 V16
-> l sy@12,8 0:0 280:1:o
-> b y 0:-2 200:-2 440:0:b
-> c y 0:-2 260:-2 500:0:b
-> b o 0:0 200:0 300:1:l
-> c o 0:0 260:0 360:1:l
+> a y 0:0 110:-0.7:io 230:0.6:i 350:-0.2:s 450:0:s
+> l sy@12,8 0:1 110:0.92:io 280:1.05:o 420:1:s
+* b,c hop:80 1.5 @b +150
 
 @memory Memory | ram hardware module performance
-: Data runs along the chips.
+: Data runs along the chips and the pins twitch.
 b body M2.5 7.5~1.4 H21.5~1.4 V16.5 H2.5 Z
 a detail+accent M6.5 10.25 V13.5
 c detail+accent M10.17 10.25 V13.5
 d detail+accent M13.83 10.25 V13.5
 e detail+accent M17.5 10.25 V13.5
 p line M5 16.5 V19 M9.7 16.5 V19 M14.3 16.5 V19 M19 16.5 V19
-> a o 0:1 60:0.15:l 180:1:l 600:1
-> c o 0:1 120:1 200:0.15:l 320:1:l 600:1
-> d o 0:1 260:1 340:0.15:l 460:1:l 600:1
-> e o 0:1 400:1 480:0.15:l 600:1:l
+* a,c,d,e pop:90 .3 @c
+> a o 0:1 60:0.2:l 200:1:l 700:1
+> c o 0:1 90:1 150:0.2:l 290:1:l 700:1
+> d o 0:1 180:1 240:0.2:l 380:1:l 700:1
+> e o 0:1 270:1 330:0.2:l 470:1:l 700:1
+> p x 0:0 90:-0.3:s 180:0.3:s 270:-0.3:s 360:0.3:s 470:0:s
 
 @satellite-dish Satellite Dish | broadcast signal antenna receive
-: The signal comes down into the dish.
+: The signal comes down, hits the dish, and it rings.
 d body M4.2 8.4 L15.6 19.8 C11.4 21.8 6.6 21 3.8 17.8 C1.4 15 1.6 11 4.2 8.4 Z
 s line M9.9 14.1 L13.75 10.25
 h dot O 14.25 9.75 1.4
 a line+accent M13.5 5.75 C16.2 5.75 18.25 7.8 18.25 10.5
 b line+accent M13.5 2.25 C18.2 2.25 21.75 5.8 21.75 10.5
-> b o 0:1 80:0:l 160:0 280:1:l
-> a o 0:1 80:0:l 280:0 400:1:l
-> h s@14.25,9.75 0:1 380:1 480:1.4:o 680:1:s
+* b,a pulse:110 -.12 .15 @14.2,9.8
+> h s@14.2,9.8 0:1 260:1 380:1.5:o 520:0.9:s 640:1:s
+> d,s,h rot@7,20 0:0 280:0 380:-5:o 510:4:s 640:-2:s 760:0:s
 
 @git-compare Compare | git diff changes branches code
-: The two branches are held up to each other.
+: The two branches are held up to each other and swapped.
 a body O 5.75 5.75 2.5
 b body O 18.25 18.25 2.5
 l line+accent M5.75 8.25 V15.5~3 V18.25~3 H11
 lt line+accent M8.75 15.25 L11.75 18.25~0 L8.75 21.25
 r line+accent M18.25 15.75 V8.5~3 V5.75~3 H13
 rt line+accent M15.25 2.75 L12.25 5.75~0 L15.25 8.75
-> l,r trim 0:0 380:1:p
-> lt x 0:-1.5 320:-1.5 500:0:b
-> rt x 0:1.5 320:1.5 500:0:b
-> lt,rt o 0:0 320:0 400:1:l
+* l draw 130 320
+* r draw 130 320
+> lt x 0:0 140:-1.4:io 380:1:o 510:-0.3:s 620:0:s
+> rt x 0:0 140:1.4:io 380:-1:o 510:0.3:s 620:0:s
+* a,b pop .2 @c +60
 
 @blocks Blocks | modules components stack build
-: One more block is slotted in.
+: One more block is lifted, turned, and slotted in.
 a body M3 10.5 H10.5 V13.5 H13.5 V21 H3 Z
 g detail M10.5 13.5 H3 M10.5 13.5 V21
 b body+accent R 14.5 3 6.5 6.5 1.4
-> b x 0:0 200:0.9:o 440:-0.6:i 620:0:s
-> b y 0:0 200:-0.9:o 440:0.6:i 620:0:s
+> b x 0:0 210:0.7:io 400:-1:i 500:0.2:o 600:0:s
+> b y 0:0 210:-0.7:io 400:1:i 500:-0.2:o 600:0:s
+> b rot@c 0:0 210:14:io 390:0:i
+* a,g thud .08 @b:a +380

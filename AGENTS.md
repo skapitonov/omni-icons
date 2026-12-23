@@ -85,7 +85,7 @@ Same names everywhere. On the web attribute form, `fill` is `fill-color` and `fi
 1. Set one style at the root. Do not restyle single icons.
 2. For icons with states, change the state. Never cross-fade two icons or toggle visibility.
 3. State shows what the app is doing, so stateful icons ignore hover. Drive them from your data.
-4. Motion plays once per event. Loop only for real progress.
+4. Motion plays once per event, about 0.9 s. Loop only for real progress. For icons people pass over all day, lower `intensity` to 0.5 or raise `speed` to 1.4.
 5. Do not wrap icons in your own animation. Reduced motion is already handled.
 6. Label icons that stand alone. Leave the label out beside visible text.
 7. Do not edit generated files: `web/icons.js`, `web/names.d.ts`, `Sources/OmniIcons/Resources`, `OmniIconName+Generated.swift`, `svg/`.

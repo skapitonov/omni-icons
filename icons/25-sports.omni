@@ -1,17 +1,18 @@
 # sports | Sports & Games | World
 
 @dumbbell Fitness | gym workout exercise weight
-: One slow press.
+: It is heaved up, held trembling, and let down.
 b line M8 12 H16
 l1 body+accent R 4.75 6 3.25 12 1.4
 r1 body+accent R 16 6 3.25 12 1.4
 l2 line M2.25 10 V14
 r2 line M21.75 10 V14
-> b,l1,r1,l2,r2 y 0:0 120:0.8:s 420:-2.2:io 560:-2.2 860:0:io
-> b,l1,r1,l2,r2 rot@12,12 0:0 300:-3:s 560:2:s 860:0:s
+> b,l1,r1,l2,r2 y 0:0 130:0.9:io 420:-2:io 500:-1.7:s 560:-1.9:s 620:-1.7:s 820:0.5:i 920:-0.2:s 1000:0:s
+> b,l1,r1,l2,r2 rot@12,12 0:0 130:3:io 360:-8:io 500:3:s 560:-2:s 620:2:s 820:0:s
+> b by@12,12 0:0 130:-0.8:io 360:1.4:s 620:1:s 830:-1.4:i 930:0.7:s 1040:0:s
 
 @soccer Football | soccer ball sport goal
-: The ball is struck, spins and stops dead.
+: The ball is struck, flies and spins to a stop.
 b body O 12 12 9.25
 p glyph+accent N 12 12 3.4 5 0 0.5
 l1 detail M12.000 8.600 L12.000 2.800
@@ -19,17 +20,20 @@ l2 detail M15.234 10.949 L20.750 9.157
 l3 detail M13.998 14.751 L17.408 19.443
 l4 detail M10.002 14.751 L6.592 19.443
 l5 detail M8.766 10.949 L3.250 9.157
-> p,l1,l2,l3,l4,l5 rot!@12,12 0:0 100:-10:s 620:72:o
+> p,l1,l2,l3,l4,l5 rot!@12,12 0:0 110:-14:io 560:156:o 700:144:s 860:144
+> b,p,l1,l2,l3,l4,l5 y 0:0 110:0.4:io 300:-1.6:r 480:0.4:f 580:-0.5:r 680:0:f 860:0
+> b,p,l1,l2,l3,l4,l5 sx@12,12 0:1 100:1.06:io 220:0.95:s 480:1:s 550:1.05:c 680:1:s
 
 @basketball Basketball | ball sport hoop nba
-: It drops, bounces once and spins back.
+: It is dribbled twice, squashing on the boards.
 b body O 12 12 9.25
 v detail M12 2.75 V21.25
 h detail M2.75 12 H21.25
 c1 detail+accent M5.4 5.4 C9 9 9 15 5.4 18.6
 c2 detail+accent M18.6 5.4 C15 9 15 15 18.6 18.6
-> v,h,c1,c2 rot!@12,12 0:0 640:180:io
-> b,v,h,c1,c2 y 0:0 160:-0.8:o 320:0.8:i 480:-0.4:o 640:0:i
+* b,v,h,c1,c2 hop 1.7 @b:b x.85
+> b,v,h,c1,c2 y 0:0 560:0 680:-0.9:r 800:0:f 920:0
+> v,h,c1,c2 rot!@12,12 0:0 120:-10:io 500:120:s 820:180:s 920:180
 
 @tennis Tennis | racket ball sport court
 : The racket swings through and the ball leaves the strings.
@@ -43,24 +47,27 @@ b dot+accent O 19.25 5 1.9
 > r,g1,g2,g3,g4,h rot@20,20 0:0 160:-9:s 300:6:i 540:0:s
 > b x 0:0 160:0 300:-1.2:i 460:1.4:o 700:0:s
 > b y 0:0 160:0 300:0.8:i 460:-1.2:o 700:0:s
+> r,g1,g2,g3,g4,h bx@20.5,20.5 0:0 160:-0.7:s 320:0.7:s 480:-0.3:s 640:0:s
 
 @baseball Baseball | ball sport pitch
-: The seams roll over.
+: The ball drops spinning and thuds into the glove.
 b body O 12 12 9.25
 s1 detail+accent M6.4 4.6 C9.4 8.6 9.4 15.4 6.4 19.4
 s2 detail+accent M17.6 4.6 C14.6 8.6 14.6 15.4 17.6 19.4
-> s1 x 0:0 300:-2.4:i 301:2.6:h 640:0:o
-> s2 x 0:0 300:2.4:i 301:-2.6:h 640:0:o
-> s1,s2 o 0:1 240:1 300:0:l 340:0 460:1:l
+* b,s1,s2 hop 1.7 @b:b
+* s1,s2 spin 180 @12,12 x.85
 
 @american-football American Football | nfl ball sport
-: It is thrown in a spiral.
+: It is thrown in a tight spiral.
 b body M4.2 19.8 C2 13.6 4 8.4 7.6 5.6 C10.8 3.2 15.4 2.4 20 4 C21.6 8.6 20.8 13.2 18.4 16.4 C15.6 20 10.4 22 4.2 19.8 Z
 l detail+accent M8.6 15.4 L15.4 8.6
 t1 detail+accent M9.6 11.8 L12.2 14.4
 t2 detail+accent M11.8 9.6 L14.4 12.2
-> t1,t2 x 0:0 180:1.3:i 181:-1.3:h 360:0:o 540:1.3:i 541:-1.3:h 720:0:o
-> t1,t2 y 0:0 180:1.3:i 181:-1.3:h 360:0:o 540:1.3:i 541:-1.3:h 720:0:o
+> t1,t2 x 0:0 200:1.4:s 201:-1.4:h 400:1.4:l 401:-1.4:h 640:0:o
+> t1,t2 y 0:0 200:1.4:s 201:-1.4:h 400:1.4:l 401:-1.4:h 640:0:o
+> t1,t2 s@12,12 0:1 130:0.6:s 201:0.4:h 300:1:s 400:0.4:s 520:1:s 640:1
+> b,l,t1,t2 x 0:0 130:-1:io 380:1.1:io 560:-0.2:io 700:0:s
+> b,l,t1,t2 y 0:0 130:1:io 380:-1.1:io 560:0.2:io 700:0:s
 
 @golf Golf | flag hole sport course
 : The ball rolls to the cup and drops.
@@ -71,50 +78,62 @@ b dot+accent O 19.5 18.5 1.5
 > b x 0:0 420:-8.5:s 421:0:h 820:0
 > b y 0:0 420:0.6:s 520:0.6 521:0:h 820:0
 > b s@19.5,18.5 0:1 420:1 460:0:i 560:0 820:1:b
+> f by@9,6.5 0:0 170:-1.6:s 350:1.6:s 530:-1:s 720:0:s
+> p bx@9,19.5 0:0 170:0.4:s 350:-0.4:s 530:0.2:s 720:0:s
 
 @bowling Bowling | pins strike ball sport
-: The ball rolls in and the pin tips.
+: The ball rolls in and the pin wobbles, almost falling.
 p body+accent M15.5 3 C17 3 17.8 4.2 17.6 5.6 C17.4 7 17 7.6 17.4 9.4 C17.8 11.2 19.25 13 19.25 16 C19.25 18.6 18.4 21.25 17.4 21.25 H13.6 C12.6 21.25 11.75 18.6 11.75 16 C11.75 13 13.2 11.2 13.6 9.4 C14 7.6 13.6 7 13.4 5.6 C13.2 4.2 14 3 15.5 3 Z
 s detail+accent M13.8 8.25 H17.2
 b body+halo O 7.5 16.5 4.75
 h1 pip O 6.25 15 0.8
 h2 pip O 8.75 14.8 0.8
-> b,h1,h2 x 0:0 140:-1.4:s 300:1.4:i 620:0:s
-> p,s rot@17.4,21.25 0:0 280:0 420:11:o 600:-4:s 760:0:s
+> b,h1,h2 x 0:0 160:-1.4:io 330:1.4:i 480:-0.4:o 620:0:s
+> h1,h2 rot@7.5,16.5 0:0 160:-60:io 330:60:i 560:0:o
+> p,s rot@17.4,21.25 0:0 320:0 440:17:o 580:-7:i 700:5:s 820:-2:s 940:0:s
 
 @medal Medal | award winner first gold
-: The medal swings and shows its number.
+: The medal swings, turns and shows its number.
 r line M8 2.75 L12 10~0.6 L16 2.75
 m body+accent O 12 15.5 5.75
 n detail+accent M11 14.2 L12.4 13.2 V17.8
-> m,n rot@12,8 0:0 200:12:s 420:-9:s 620:5:s 800:0:s
+* m,n swing 14 6 @12,8
+> r rot@12,2.8 0:0 170:4:s 360:-3:s 560:2:s 800:0:s
+> m,n sx@12,15.5 0:1 200:0.75:s 400:1.04:s 600:0.88:s 800:1:s
 
 @whistle Whistle | referee coach sport start
-: It is blown and the pea rattles.
+: It is blown hard and the pea rattles.
 b body M8.5 8 H21~1 V12~1 H14.4 C14.6 12.6 14.75 13.3 14.75 14 C14.75 17.6 12 20.25 8.5 20.25 C5 20.25 2.25 17.6 2.25 14.1 C2.25 10.6 5 8 8.5 8 Z
 p pip+accent O 8.5 14 1.7
 s1 line+accent M10 4.75 V3
 s2 line+accent M14 4.75 L15 3
 s3 line+accent M6 5 L5 3.4
-> p x 0:0 80:1:s 160:-1:s 240:0.9:s 320:-0.8:s 420:0:s
-> s1,s2,s3 trim 0:0 60:0 260:1:o
+> p x 0:0 60:1.3:s 130:-1.3:s 200:1.2:s 270:-1.2:s 340:1:s 410:-0.8:s 500:0:s
+> p y 0:0 60:-0.7:s 130:0.7:s 200:-0.6:s 270:0.6:s 340:-0.4:s 500:0:s
+> b,p rot@15,14 0:0 110:-6:io 240:5:o 380:-3:s 520:0:s
+* s3,s1,s2 pulse:50 .35 .2 @10,9 +90
 
 @skateboard Skateboard | skate street sport tricks
-: The nose is popped and the board levels out.
+: The tail is popped, the board leaps and lands.
 d line+accent M2.75 9.5 C3.4 11.4 4.4 12.25 6.4 12.25 H17.6 C19.6 12.25 20.6 11.4 21.25 9.5
 w1 body O 7.25 16.75 1.9
 w2 body O 16.75 16.75 1.9
-> d,w1,w2 rot@16.75,17.5 0:0 220:13:o 420:-3:i 580:1:s 700:0:s
+> d,w1,w2 y 0:0 120:0.4:io 320:-2.6:r 510:0.5:f 610:-0.2:s 700:0:s
+> d,w1,w2 rot@12,14 0:0 120:7:io 260:-19:o 420:-4:s 510:3:i 620:-2:s 720:0:s
+> d by@12,12 0:0 510:0 580:1.4:o 690:-0.7:s 800:0:s
 
 @bicycle Bicycle | bike cycling ride transport
-: The wheels turn under the frame.
+: The wheels turn and the bike surges with each push.
 w1 body O 5.75 16 3.5
 w2 body O 18.25 16 3.5
 f line M5.75 16 L9.5 9~0.4 H15.5 L12 16~0.4 H5.75
 f2 line M15 6.25 H17 M15 6.25 L18.25 16
 s line M8 6.5 H11
 k1 line+accent M12 16 L13.6 17.6
-> k1 rot!@12,16 0:0 900:360:s
+> k1 rot!@12,16 0:0 120:-24:io 900:366:io 1000:360:s
+> w1,w2,f,f2,s,k1 x 0:0 120:-0.7:io 420:0.9:io 640:0.2:s 820:0.6:s 1000:0:s
+> f,f2,s y 0:0 300:-0.4:s 460:0.2:s 640:-0.3:s 820:0.1:s 1000:0:s
+> f2,s rot@18,16 0:0 120:2:io 420:-3:io 820:1:s 1000:0:s
 
 @running Running | run jog cardio sport athlete
 : The stride opens and closes.
@@ -127,6 +146,7 @@ k line+accent M11 13.5 L9.5 17~0.8 H4.75
 > a,l rot@12.5,11 0:0 220:9:io 460:-5:io 700:0:s
 > b,k rot@12.5,11 0:0 220:-9:io 460:5:io 700:0:s
 > h y 0:0 220:-0.6:s 460:0.3:s 700:0:s
+> h,t,a,b,l,k rot@12,14 0:0 200:3:s 460:-3:s 700:0:s
 
 @swimming Swimming | swim pool water sport
 : The arm comes over and the water rolls past.
@@ -137,96 +157,111 @@ w2 line M6 21 C7.5 19.8 9 19.8 10.5 21 C12 22 13.5 22 15 21
 > a rot@11,10 0:0 260:-16:io 540:8:io 780:0:s
 > w1 x 0:0 390:-1.2:s 780:0:s
 > w2 x 0:0 390:1.2:s 780:0:s
+> w1,w2 by@12,18.5 0:0 200:0.8:s 440:-0.8:s 660:0.4:s 860:0:s
 
 @podium Podium | winner ranking first place leaderboard
-: Third, second, then first is raised.
+: Third, second, then first is thrust up, and the star leaps.
 a body R 2.75 13.5 6 7.25 1
 b body+accent R 9 8.5 6 12.25 1
 c body R 15.25 16 6 4.75 1
 s fill+accent S 12 4.6 2.6 1.2 5 0.3
-> c sy@18.25,20.75 0:0 220:1:o
-> a sy@5.75,20.75 0:0 140:0 360:1:o
-> b sy@12,20.75 0:0 280:0 520:1:b
-> s s@12,4.6 0:0 480:0 700:1:b
+> c sy@18.2,20.8 0:1 110:0.5:io 280:1.25:o 400:0.95:s 500:1:s
+> a sy@5.8,20.8 0:1 90:1 200:0.5:io 380:1.18:o 500:0.95:s 600:1:s
+> b sy@12,20.8 0:1 180:1 290:0.6:io 480:1.06:o 600:0.98:s 700:1:s
+> s y 0:0 180:0 290:4.4:io 480:-0.4:o 640:0:s
+* s spin 72 @12,4.6 +200
 
 @chess Chess | knight pawn strategy game
-: The pawn steps forward one square.
+: The pawn is lifted and planted one square on.
 h body+accent O 12 6.5 3.25
 c line+accent M8.5 11 H15.5
 s body+accent M10 11 H14 C14 14 15 16 17 17.75 H7 C9 16 10 14 10 11 Z
 b line M5.75 21 H18.25
-> h,c,s y 0:0 160:-1.8:o 320:-1.8 480:0:i
-> h,c,s x 0:0 160:-0.8:io 320:0.8:io 480:0:io
+* h,c,s hop 2.4 @b:s
+> h,c,s rot@12,17.8 0:0 120:0 260:-8:io 480:2:io 600:0:s
+> h y 0:0 490:0 570:0.7:o 690:-0.3:s 800:0:s
+> b sx@c 0:1 480:1 570:1.07:o 700:1:s
 
 @boxing Boxing | glove fight punch sport
-: The punch is thrown and pulled back.
+: The glove is cocked, thrown, and pulled back.
 g body+accent M6.5 16 L5 11.5 C4 7.6 6.4 3.5 11 3.25 H14.5 C18 3.25 20 5.6 20 8.6 C20 11.8 18.6 13.8 17.5 16 Z
 t detail+accent M10 11.5 C8 11.6 7.6 8.6 9.6 8.2 H13.5
 w body M6.5 16 H17.5 V20.75~1.4 H6.5~1.4 Z
-> g,t,w rot@8,21 0:0 160:-9:s 280:13:i 420:9:s 640:0:s
+> g,t,w rot@8,21 0:0 170:-12:io 310:6:i 420:3:o 540:4:s 740:-2:io 840:0:s
+> g,t s@9,16 0:1 170:0.9:io 310:1.08:i 400:0.94:c 520:1.03:s 740:1:io
+> g,t x 0:0 170:-0.8:io 310:0.5:i 500:0.3:s 740:0:io
 
 @climbing Climbing | mountain hiking summit peak
-: The flag is planted at the top.
+: The flag is planted at the summit and snaps in the wind.
 m body M2.75 20.5~1 L9.5 7.5~1.2 L13 14~0.6 L15.25 10.75~1 L21.25 20.5~1 Z
 p line+accent M9.5 7.25 V2.75
 f fill+accent M9.5 2.4 L14.5 4 L9.5 5.6 Z
-> p sy@9.5,7.25 0:0 260:1:o
-> f sx@9.5,4 0:0 220:0 420:1.15:o 580:0.9:s 720:1:s
+> p,f y 0:0 160:-1.4:io 290:0.6:i 390:-0.2:s 480:0:s
+> f sx@9.5,4 0:1 160:0.6:io 420:1.2:o 540:0.75:s 660:1.1:s 780:0.9:s 900:1:s
+> f ky@9.5,4 0:0 290:0 420:-14:o 540:13:s 660:-9:s 780:5:s 900:0:s
+> m sy@b 0:1 280:1 360:0.97:c 480:1.01:s 600:1:s
 
 @game-controller Games | controller gaming play joystick
-: The pad is pressed left, then the buttons fire.
+: The pad is rocked, the buttons are mashed, and it rumbles.
 b body M7.5 6 H16.5 C19 6 20.4 7.6 20.9 10 L22 15.5 C22.4 17.6 21.2 19 19.6 19 C18.4 19 17.7 18.4 17 17.4 L15.75 15.5~0.8 H8.25~0.8 L7 17.4 C6.3 18.4 5.6 19 4.4 19 C2.8 19 1.6 17.6 2 15.5 L3.1 10 C3.6 7.6 5 6 7.5 6 Z
 v detail+accent M8.25 8.75 V12.25
 h detail+accent M6.5 10.5 H10
 p1 pip+accent O 15 11.5 1.05
 p2 pip+accent O 17.5 9.5 1.05
-> v,h x 0:0 100:-0.8:o 260:0:s
-> p1 s@15,11.5 0:1 220:1 290:0.5:o 420:1:b
-> p2 s@17.5,9.5 0:1 340:1 410:0.5:o 540:1:b
-> b rot@12,12 0:0 100:-2:o 290:2:s 540:0:s
+> v,h rot@8.2,10.5 0:0 100:-10:io 220:10:io 340:0:s
+* p1,p2 pop:80 -.4 @c +160
+* p2,p1 press:80 .8 +160
+> b,v,h,p1,p2 rot@12,14 0:0 110:-5:io 260:5:io 380:-3:s 440:3:s 500:-3:s 560:2:s 660:0:s
 
 @dice Dice | game chance random casino luck
-: It rolls a quarter turn and comes to rest.
+: It is thrown, tumbles a quarter turn, and knocks to rest.
 b body R 3.25 3.25 17.5 17.5 4
 a pip+accent O 8 8 1.3
 c pip+accent O 16 8 1.3
 e pip+accent O 12 12 1.3
 f pip+accent O 8 16 1.3
 g pip+accent O 16 16 1.3
-> b,a,c,e,f,g rot!@12,12 0:0 480:90:io
-> b,a,c,e,f,g y 0:0 240:-1.8:o 480:0:i 560:-0.5:o 640:0:i
+> b,a,c,e,f,g rot!@12,12 0:0 110:-10:io 440:100:io 560:85:s 660:90:s 800:90
+> b,a,c,e,f,g s@12,12 0:1 110:1.03:io 280:0.8:s 440:0.98:i 520:1:s 800:1
+> b,a,c,e,f,g y 0:0 110:0.4:io 280:-1.4:r 440:0.5:f 540:-0.5:r 640:0:f 800:0
+* e,a,g,c,f pop:30 .25 @c +420
 
 @cards Playing Cards | game poker casino ace
-: The hand is fanned.
+: The hand is fanned open and snapped shut.
 b body M8 4.4~1.6 L16.6 2.8~1.6 L20 17.4~1.6 L17 18.2
 f body+halo R 4 5.5 11 15.5 2
 h glyph+accent M9.5 16.4 C7.2 14.8 6.2 13.6 6.2 12.3 C6.2 11.2 6.9 10.5 7.8 10.5 C8.5 10.5 9.1 10.9 9.5 11.6 C9.9 10.9 10.5 10.5 11.2 10.5 C12.1 10.5 12.8 11.2 12.8 12.3 C12.8 13.6 11.8 14.8 9.5 16.4 Z
-> b rot@9.5,21 0:0 220:7:o 460:7 680:0:io
-> f,h rot@9.5,21 0:0 220:-7:o 460:-7 680:0:io
+> b rot@9.5,21 0:0 110:-3:io 310:12:o 420:9:s 500:9 640:-3:i 740:1:s 820:0:s
+> f,h rot@9.5,21 0:0 110:3:io 310:-12:o 420:-9:s 500:-9 640:3:i 740:-1:s 820:0:s
+* h pop .2 @c +200
 
 @puzzle Puzzle | piece game plugin extension solve
-: The piece turns and drops home.
+: The piece is lifted, turned to fit, and pressed home.
 p body+accent M4 7.5~1.6 H8.4 C7.4 4.6 8.8 3 10.5 3 C12.2 3 13.6 4.6 12.6 7.5 H17~1.6 V11.9 C19.9 10.9 21.5 12.3 21.5 14 C21.5 15.7 19.9 17.1 17 16.1 V20.5~1.6 H4~1.6 Z
-> p rot@10.5,14 0:0 160:-14:o 360:0:i 440:0
-> p s@10.5,14 0:1 160:1.05:o 360:0.96:i 520:1:s
+> p rot@10.5,14 0:0 190:-17:io 280:-15:s 420:3:i 540:-1:s 640:0:s
+> p s@10.5,14 0:1 190:1.07:io 280:1.07 420:0.92:i 540:1.03:s 660:1:s
+> p y 0:0 190:-0.7:io 280:-0.7 420:0.3:i 540:0:s
 
 @joystick Joystick | arcade game retro control
-: The stick is thrown left, then right.
+: The stick is thrown left, right, and springs to center.
 s line+accent M12 14 V8
 k body+accent O 12 5.5 2.75
 b body M4.5 14 H19.5 L20.75 20.5~1.4 H3.25~1.4 Z
 c pip O 16 17.4 1
-> s,k rot@12,14 0:0 160:-20:o 360:20:io 560:0:b
+> s,k rot@12,14 0:0 150:-28:io 330:28:io 460:-14:o 580:8:s 690:-4:s 800:0:s
+> k rot@12,8 0:0 150:10:s 330:-10:s 460:6:s 640:0:s
+> b,c rot@12,20.5 0:0 150:3:io 330:-3:io 480:1.5:s 620:0:s
 
 @lego Building Block | brick toy construction piece
-: The brick snaps down.
+: The brick is dropped and snaps down on its studs.
 a line+accent M6 8.5 V5.5~0.8 H10.25~0.8 V8.5
 c line+accent M13.75 8.5 V5.5~0.8 H18~0.8 V8.5
 b body+accent R 3 8.5 18 11 1.6
-> a,c,b y 0:0 170:-2:o 300:0.5:i 420:0:s
+* a,c,b hop 2 @b:b
+> a,c sy@b 0:1 490:1 570:0.7:c 690:1.15:s 800:1:s
 
 @flag-checkered Finish | checkered flag race goal end
-: The flag is waved at the line.
+: The flag is whipped down at the line.
 p line M4.5 21.25 V3.75
 f body M4.5 3.75 H20 V14.75 H4.5 Z
 a glyph+accent M4.5 3.75 H9.67 V7.4 H4.5 Z
@@ -234,31 +269,40 @@ b glyph+accent M14.83 3.75 H20 V7.4 H14.83 Z
 c glyph+accent M9.67 7.4 H14.83 V11.1 H9.67 Z
 d glyph+accent M4.5 11.1 H9.67 V14.75 H4.5 Z
 e glyph+accent M14.83 11.1 H20 V14.75 H14.83 Z
-> f,a,b,c,d,e sx@4.5,9 0:1 170:0.88:s 350:1.04:s 530:0.94:s 720:1:s
+> f,a,b,c,d,e sx@4.5,9 0:1 150:0.82:s 330:1.06:s 510:0.9:s 680:1.02:s 840:1:s
+> f,a,b,c,d,e ky@4.5,9 0:0 90:6:s 240:-8:s 420:7:s 600:-4:s 780:0:s
+> f,a,b,c,d,e by@4.5,9 0:0 170:-1.2:s 350:1.3:s 530:-0.9:s 700:0.5:s 860:0:s
+> p rot@4.5,21 0:0 200:2:s 420:-2:s 640:1:s 860:0:s
 
 @ice-skate Ice Skate | winter sport skating hockey
-: It glides and carves.
+: It pushes off, glides, and carves to a stop.
 b body+accent M7 3 H13.5 V9.5 C13.5 11.4 15 12 17 12.3 C19.4 12.6 20.5 13.8 20.5 16 H5.5 C6.8 12 7.2 8 7 3 Z
 s line M8.5 16 V19.5 M16.5 16 V19.5
 l line+accent M3.5 19.5 H19 C20.4 19.5 21.25 18.8 21.5 17.75
-> b,s,l x 0:0 200:-1.2:s 520:1.2:io 800:0:s
+> b,s,l x 0:0 160:-1.4:io 540:1.3:io 640:0.9:s 880:0:io
+> b,s,l rot@12,19 0:0 160:6:io 400:-7:io 560:9:o 720:-3:s 880:0:s
+> l sx@r 0:1 400:1.08:s 560:0.96:s 720:1:s
 
 @ski Skiing | winter sport snow mountain
-: Down the slope with a hop.
+: Down the slope, a hop over the bump, and a soft landing.
 h dot O 15.5 4.25 1.8
 b line M12.5 8 L9.5 12~0.8 L13.5 14.5~0.8 L11.5 18
 a line+accent M12.5 8 L16 10.5 H18.5
 s line M3 15.5 L20.5 21.5
-> h,b,a,s x 0:0 200:-1:s 420:1.2:io 700:0:s
-> h,b,a y 0:0 200:0.6:s 420:-1:o 600:0:i 700:0
+> h,b,a,s x 0:0 150:-1.1:io 480:1.3:io 580:0.9:s 820:0:io
+> h,b,a,s y 0:0 150:-0.4:io 340:-1.1:r 500:0.5:f 640:0.3:s 820:0:io
+> h,b,a rot@11,18 0:0 150:-7:io 340:7:s 500:-5:s 660:2:s 820:0:s
+> h,b,a sy@11,18 0:1 150:0.94:io 340:1.05:s 500:1:i 570:0.9:c 700:1.02:s 820:1:s
 
 @surfing Surfing | wave surfboard ocean beach sport
-: The board rides the wave.
+: The board climbs the wave, tips, and slides down it.
 b body+accent M18.8 3.2 C20.6 3.4 20.8 5.6 19.6 8.2 C17 13.6 11.8 17.6 7.6 17.6 C5.6 17.6 5 16.4 5.4 14.6 C6.6 9.4 13.6 2.8 18.8 3.2 Z
 l detail+accent M15.5 6.75 L8.75 13.75
 w line M2.75 21 C4.3 19.6 5.8 19.6 7.4 21 C9 22.2 10.4 22.2 12 21 C13.6 19.6 15 19.6 16.6 21 C18.2 22.2 19.7 22.2 21.25 21
-> b,l rot@12,12 0:0 260:7:s 540:-5:s 820:0:s
-> w x 0:0 410:-1.2:s 820:0:s
+> b,l rot@12,14 0:0 130:-5:io 380:16:io 640:-11:io 820:4:s 960:0:s
+> b,l y 0:0 380:-1:io 640:0.6:io 820:-0.2:s 960:0:s
+> w x 0:0 480:-1.8:s 960:0:s
+> w by@12,21 0:0 240:0.8:s 480:-0.8:s 720:0.5:s 960:0:s
 
 @archery Archery | bow arrow target sport aim
 : The bow is drawn and let go.

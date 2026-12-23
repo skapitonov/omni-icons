@@ -9,8 +9,11 @@ The .omni format is documented in docs/AUTHORING.md.
 import json, math, re, sys, collections
 from pathlib import Path
 
+import motion
+from motion import REST, SHAPES, NEEDS_ORIGIN
+
 ROOT = Path(__file__).resolve().parent.parent
-VERSION = "1.2.0"
+VERSION = "1.3.0"
 K = 0.5522847498
 
 # Arrival curves: the ease on a keyframe shapes the segment that ends there.
@@ -18,15 +21,19 @@ EASES = {
     "l":  [0, 0, 1, 1],            # linear: a released spin
     "io": [0.65, 0, 0.35, 1],      # already on screen, moves on screen
     "s":  [0.45, 0, 0.55, 1],      # sine: swings, pendulums
-    "o":  [0.22, 1, 0.36, 1],      # arrival
-    "i":  [0.55, 0, 0.9, 0.45],    # departure, gravity
+    "o":  [0.26, 0.85, 0.4, 1],      # arrival
+    "i":  [0.5, 0, 0.84, 0.52],    # departure, gravity
     "b":  [0.34, 1.45, 0.64, 1],   # seats with a small overshoot
     "p":  [0.45, 0, 0.15, 1],      # a pen writing a stroke
     "h":  [],                      # hold, then jump
+    "r":  [0.33, 0.66, 0.66, 1],     # rising to an apex, thrown
+    "f":  [0.33, 0, 0.66, 0.33],     # falling from one
+    "q":  [0.7, 0, 0.2, 1],         # a driven turn
+    "c":  [0.2, 0.55, 0.4, 1],      # contact: a hit that gives
 }
+motion.EASES = EASES
 ROLES = {"body", "line", "detail", "dot", "pip", "fill", "glyph", "tint"}
 FLAGS = {"accent", "halo", "hidden", "thin", "clip"}
-REST = {"x": 0, "y": 0, "rot": 0, "s": 1, "sx": 1, "sy": 1, "o": 1, "trim": 1, "trim0": 0, "fill": 0, "w": 1}
 errors, warnings = [], []
 
 
@@ -236,6 +243,7 @@ def parse_file(path):
             ic["_w"] = where; icons.append(ic); continue
         if s[0] == ":": ic["about"] = s[1:].strip(); continue
         if s[0] == "=": ic["states"] = s[1:].split(); continue
+        if s[0] == "*": ic["_verbs"] = 1; motion.expand(ic, s[1:].strip(), f"{where} {ic['id']}", errors); continue
         if s[0] == ">": parse_track(ic, s[1:].strip(), f"{where} {ic['id']}"); continue
         m = re.match(r"(\S+)\s+(\S+)\s+(.*)$", s)
         if not m: errors.append(f"{where}: cannot read {s!r}"); continue
@@ -257,11 +265,13 @@ def parse_track(ic, s, where):
     names, prop, *rest = s.split()
     prop, _, org = prop.partition("@"); fixed = prop.endswith("!"); prop = prop.rstrip("!")
     tr = {"p": names.split(","), "k": prop}
-    if org: tr["at"] = [float(n) for n in org.split(",")]
-    elif prop in ("rot", "s", "sx", "sy"): errors.append(f"{where}: {prop} needs an origin, {prop}@x,y")
+    if org:
+        try: tr["at"] = motion.anchor(org, ic, [p for p in ic["parts"] if p["id"] in tr["p"]])
+        except ValueError as e: errors.append(f"{where}: {e}"); tr["at"] = [12, 12]
+    elif prop in NEEDS_ORIGIN: errors.append(f"{where}: {prop} needs an origin, {prop}@x,y")
     if fixed: tr["fix"] = 1
     if prop not in REST and prop != "d": errors.append(f"{where}: unknown property {prop}")
-    if "states" in ic:
+    if "states" in ic and not (rest and re.match(r"-?[\d.]+:", rest[0])):  # keyframes on a morph set are a flourish
         if prop != "d":
             tr["v"] = [float(n) for n in rest.pop(0).split("|")]
             if len(tr["v"]) != len(ic["states"]): errors.append(f"{where}: needs one value per state")
@@ -346,21 +356,24 @@ def validate(ic):
                     # A part that starts hidden may enter from anywhere, but every part must land on rest.
                     if not ok and end is t["t"][-1] and not parts[p].get("hidden"): errors.append(f"{w}: {p}.{t['k']} ends at {v}, rest is {rest}")
                     if not ok and end is t["t"][0] and not parts[p].get("hidden") and p not in enters: errors.append(f"{w}: {p}.{t['k']} starts at {v}, rest is {rest}")
-    if "states" in ic: ic["dur"] = max(t["w"][1] for t in ic["tracks"])
-    else: ic["dur"] = max(t["t"][-1][0] for t in ic["tracks"])
+    ic["dur"] = max(t["w"][1] if "w" in t else t["t"][-1][0] for t in ic["tracks"])
+    once = collections.Counter((p, t["k"]) for t in ic["tracks"] for p in t["p"] if t["k"] not in SHAPES)
+    errors.extend(f"{w}: {p} has {n} {k} tracks, and only the last would show" for (p, k), n in once.items() if n > 1)
+    if "states" in ic and any(t["k"] in ("bx", "by") and "w" in t for t in ic["tracks"]): errors.append(f"{w}: a bend cannot differ between states")
     if ic["dur"] > 2000: warnings.append(f"{w}: {ic['dur']}ms is long")
     for t in ic["tracks"]:
         for k in t.get("t", []): k[0] = rnd(k[0]); k[1] = rnd(k[1])
-        for f in ("w", "v", "at"):
+        for f in ("at", "w", "v"):
             if f in t: t[f] = [rnd(v) if isinstance(v, float) else v for v in t[f]]
     ic["dur"] = rnd(ic["dur"]); del ic["_w"]
+    for t in ic["tracks"]: t.pop("verb", None)
 
 
 def main():
     cats, icons = [], []
     for f in sorted((ROOT / "icons").glob("*.omni")):
         c, i = parse_file(f); cats.append(c); icons += i
-    for ic in icons: trim_to_bodies(ic); sharpen_joints(ic); validate(ic)
+    for ic in icons: trim_to_bodies(ic); sharpen_joints(ic); motion.order(ic); motion.centre_spins(ic); motion.lead_out(ic); validate(ic)
     seen = collections.Counter()
     for ic in icons:
         for n in [ic["id"]] + ic.get("states", []): seen[n] += 1
@@ -368,13 +381,14 @@ def main():
     # Swap test, mechanised: identical choreography on two icons means at least one is decoration.
     sig = collections.defaultdict(list)
     for ic in icons:
-        if "states" not in ic: sig[json.dumps([[t["k"], t["t"]] for t in ic["tracks"]])].append(ic["id"])
+        if "states" not in ic and not ic.get("_verbs"): sig[json.dumps([[t["k"], t["t"]] for t in ic["tracks"]])].append(ic["id"])
     warnings.extend(f"same motion on {', '.join(v)}" for v in sig.values() if len(v) > 1)
     for x in warnings: print("warn ", x)
     for x in errors: print("ERROR", x)
     glyphs = sum(len(i.get("states", [1])) for i in icons)
     print(f"{len(icons)} icons, {glyphs} glyphs, {sum('states' in i for i in icons)} morph sets, {len(cats)} categories, {len(errors)} errors")
     if errors: return 1
+    for ic in icons: ic.pop("_verbs", None)
     if "--check" in sys.argv: return 0
     data = json.dumps({"version": VERSION, "grid": 24, "eases": EASES, "categories": cats, "icons": icons}, separators=(",", ":"), ensure_ascii=False)
     (ROOT / "Sources/OmniIcons/Resources/omni-icons.json").write_text(data)

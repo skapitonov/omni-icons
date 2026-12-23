@@ -64,11 +64,54 @@ Never bake rounding into curves when a corner will do: `~r` corners follow the r
 
 ## Motion
 
-Properties: `x y rot s sx sy o trim trim0 fill w`. Rotation and scale need an origin: `rot@12,4`. A key is `ms:value:ease`, and the ease shapes the arrival at that key.
+Write motion with verbs first, and add raw keyframes for what only this object does. A good gesture has three layers: the main action, a reaction in what it touches, and something loose that follows late.
 
-Eases: `io` on-screen move, `s` swing, `o` arrival, `i` departure or gravity, `b` seats with overshoot, `p` pen stroke, `l` linear, `h` hold then jump.
+### Verbs
+
+```
+* dome swing 13 5 @12,3.5        // amplitude 13°, 5 beats, hinged at the crown
+* clapper follow dome 60 1.3     // the same motion, 60 ms late and 1.3 times as large
+* a,b,c hop:90 2.6 @b            // each part starts 90 ms after the one before
+* box thud .07 @b +540           // squash when something lands on it at 540 ms
+```
+
+| Verb | What it does |
+|---|---|
+| `hop h` | crouches, jumps, lands, squashes. Anchor it to the ground, `@b` |
+| `pop a` | dips, bursts past full size, wobbles |
+| `thud a` | takes a hit and recovers |
+| `swing a n`, `swingx`, `swingy` | a push that decays over `n` beats |
+| `lean a` | rocks over a planted base |
+| `whip a n`, `flap a n` | bends sideways or up and down, then decays |
+| `nudge dx,dy` | winds up, goes, holds, comes back |
+| `fly dx,dy` | leaves along its direction and arrives from behind |
+| `press dy` | is pushed in and springs back |
+| `spin deg` | winds back, turns, seats. For shapes that match themselves after the turn |
+| `tilt a`, `open a` | tips and returns; opens on a hinge and falls shut |
+| `draw lead pen` | rewrites a line. An eraser runs just ahead of the pen, so the line is never gone |
+| `pulse a dim` | passes a signal on. Stagger it outward from the source |
+| `emit a` | for hidden parts: thrown out, then gone |
+| `beat a`, `breathe a`, `bob h n`, `rattle a n`, `blink`, `blink2`, `glow` | what they say |
+| `refillx low`, `refilly low` | drains, then fills with a slosh |
+| `follow part lag gain` | repeats another part's motion, late |
+
+After the numbers: `@anchor`, `+delay` in ms, `x1.3` to slow it down. Anchors are `@x,y`, or the edges of the listed parts: `@c @t @b @l @r @tl @tr @bl @br`. `@b:part` uses another part's edge. They work in raw keyframes too.
+
+### Keyframes
+
+Properties: `x y rot kx ky bx by s sx sy o trim trim0 fill w`. All but `x y` and the last five need an origin: `rot@12,4`. A key is `ms:value:ease`, and the ease shapes the arrival at that key.
+
+`kx ky` skew, in degrees. `bx by` bend: the root holds and points move with the square of their distance from it, by the given amount at 10 units. Use bends for anything soft: cloth, flames, leaves, cables, stems.
+
+Eases: `io` on-screen move, `s` swing, `o` arrival, `i` departure, `r` rise to an apex, `f` fall from one, `c` contact, `b` seats with overshoot, `q` driven turn, `p` pen stroke, `l` linear, `h` hold then jump.
+
+The first `x` or `y` line of a part is outermost, so put travel before squash. Full turns (`rot!`) always happen inside everything else.
+
+A visible part may still start from nothing (`o 0:0 …`, `trim 0:0 …`). The build then makes it leave first, right before it enters, so nothing blinks away.
 
 Add `!` (`rot!@12,12`) when the amount must not scale with intensity, such as a full turn.
+
+The tests watch every icon at 60 frames a second, in all three styles and at sharp, soft and uneven corners. They fail if a part blinks or jumps, if the icon leaves its canvas, or if it barely moves.
 
 The build refuses a gesture that does not end at rest, and warns when two icons share the same choreography. The motion should be something only this object could do.
 
@@ -86,5 +129,7 @@ bot line+accent M3.75 17.75 H20.25 || M6 18 L18 6
 > top,bot d 0-340:io
 > mid sx@12,12 1|0 0-180:o
 ```
+
+A verb or keyframes on a morph set add a flourish that plays on every change, such as `* top,bot pop .1 @12,12`.
 
 `d` sets when the geometry changes. Going back plays the windows in reverse, and a change can start from any frame.

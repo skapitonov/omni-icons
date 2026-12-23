@@ -1,72 +1,83 @@
 # motion | Animation & 3D | Creative
 
 @keyframe Keyframe | animation diamond timeline
-: The diamond is set on the timeline and the track reacts.
+: The diamond spins and is slammed onto the timeline.
 track line M2.75 12 H6
 track2 line M18 12 H21.25
 key body+accent N 12 12 6.25 4 0 1.4
-> key rot!@12,12 0:0 260:90:b
-> key s@12,12 0:1 130:0.82:s 300:1.06:o 460:1:s
-> track x 0:0 200:0 300:-0.8:o 480:0:s
-> track2 x 0:0 200:0 300:0.8:o 480:0:s
+* key spin 90 @12,12
+> key s@12,12 0:1 130:1.08:io 420:0.78:s 640:1.08:o 780:1:s
+> track x 0:0 540:0 620:-0.8:o 740:0.2:s 840:0:s
+> track2 x 0:0 540:0 620:0.8:o 740:-0.2:s 840:0:s
 
 @keyframe-add Add Keyframe | animation insert timeline
-: A key drops onto the track, then the plus confirms it.
+: The key drops onto the track and the plus spins in.
 key body N 9.5 13.5 6 4 0 1.3
 pv line+accent M18.75 3.25 V9.25
 ph line+accent M15.75 6.25 H21.75
-> key y 0:-3 260:0.4:i 400:0:s
-> key o 0:0 80:1:l
-> pv,ph s@18.75,6.25 0:0 240:0 460:1:b
+* key hop 1.8 @b
+* pv,ph spin 90 @18.8,6.2 x.8 +120
+* pv,ph pop .22 @18.8,6.2 +290
 
 @timeline Timeline | tracks sequence editor animation
-: The playhead runs across the tracks and the clips stay put.
+: The playhead is grabbed and scrubbed, and each clip bobs as it passes.
 t1 body R 8.25 8.75 8 4 1.5
 t2 body R 12.5 16 8.75 4 1.5
 ruler line M7.5 4.5 H21.25
 head line+halo+accent M4.25 5 V21
 cap dot+accent O 4.25 4.25 1.9
-> head,cap x 0:0 620:14:io 760:14 1080:0:io
+> head,cap x 0:0 120:-0.8:io 620:14.6:io 720:14:s 800:14 1100:-0.6:io 1200:0:s
+> t1 y 0:0 290:0 380:-0.8:s 480:0.2:s 560:0:s
+> t2 y 0:0 370:0 470:-0.8:s 570:0.2:s 660:0:s
+> head kx@4.2,5 0:0 360:-7:s 620:4:s 800:0:s 940:7:s 1200:0:s
 
 @easing Easing | curve animation bezier speed graph
-: The dot travels the curve: slow, fast, slow.
+: The dot rides the curve: slow, fast, slow, and stretches with its speed.
 axis line M3.5 3.5 V20.5~2 H20.5
 curve line M7.5 16.5 C14 16.5 12.5 5.5 19 5.5
 dot dot+accent O 7.5 16.5 1.6
-> dot x 0:0 180:2.2:l 360:5.7:l 540:9.2:l 720:11.5:o 860:11.5 1120:0:io
-> dot y 0:0 180:-0.8:l 360:-5.5:l 540:-10.2:l 720:-11:o 860:-11 1120:0:io
+> dot x 0:0 180:2.2:l 360:5.7:l 540:9.2:l 720:11.5:o 860:11.5 1160:-0.3:io 1240:0:s
+> dot y 0:0 180:-0.8:l 360:-5.5:l 540:-10.2:l 720:-11:o 860:-11 1160:0.3:io 1240:0:s
+> dot s@c 0:1 120:0.85:io 720:1:l 800:1.2:o 940:1:s 1240:1
+* curve draw 110 600
 
 @ease-in Ease In | curve acceleration animation
-: It starts slowly and leaves at speed.
+: It starts slowly and leaves at speed, and the frame feels it go.
 box line M3.5 3.5 V20.5~2 H20.5
 curve line+accent M6 17.75 C13.5 17.75 17.5 14 18.5 4.5
 > curve trim 0:0 640:1:i
+> box x 0:0 620:0 690:0.7:o 800:-0.2:s 900:0:s
+> box y 0:0 620:0 690:-0.7:o 800:0.2:s 900:0:s
 
 @ease-out Ease Out | curve deceleration animation
-: It arrives at speed and settles.
+: It arrives at speed and settles, and the frame rocks to rest.
 box line M3.5 3.5 V20.5~2 H20.5
 curve line+accent M6 17.75 C7 8.5 11 4.75 18.5 4.75
 > curve trim 0:0 640:1:o
+> box x 0:0 130:0 220:0.7:o 420:-0.2:s 600:0:s
+> box y 0:0 130:0 220:-0.7:o 420:0.2:s 600:0:s
 
 @onion-skin Onion Skin | frames ghost animation previous next
-: Past frames fade in behind the current one.
+: The object darts forward and its ghosts catch it up.
 g2 line+thin G 7.5 12 5.25 212 328
 g1 line G 11.5 12 5.25 212 328
 now body+accent O 15.75 12 5.25
-> now x 0:0 140:-6.5:io 520:0:o
-> g1 o 0:0 260:0 460:1:l
-> g2 o 0:0 380:0 600:1:l
+> now x 0:0 140:-1.4:io 340:1.2:o 480:-0.3:s 600:0:s
+> g1 x 0:0 60:0 220:-1.4:io 430:1.2:o 570:-0.3:s 690:0:s
+> g2 x 0:0 120:0 290:-1.4:io 510:1.2:o 650:-0.3:s 770:0:s
+> g1 o 0:1 200:0.35:l 460:1:l
+> g2 o 0:1 120:1 280:0.2:l 540:1:l
+> now sx@15.8,12 0:1 140:0.92:io 260:1.1:s 400:0.96:s 540:1:s
 
 @motion-path Motion Path | trajectory follow curve animation
-: The object leaves its start and follows the drawn route.
+: The object slides back down its route and rides it home.
 start line O 4.75 18.75 1.75
 path line+thin M6.75 18.75 H11 C17 18.75 7 6 13.5 6
 obj body+accent R 15 3.25 5.5 5.5 1.4
-> path trim 0:0 120:0 560:1:io
-> obj x 0:-10.5 120:-10.5 560:0:io
-> obj y 0:12.75 120:12.75 560:0:io
-> obj s@17.75,6 0:0.4 120:0.4 560:1.1:o 720:1:s
-> obj o 0:0 120:0 240:1:l
+> obj x 0:0 100:0.5:io 360:-9.6:io 430:-9.6 760:0.4:io 860:0:s
+> obj y 0:0 100:-0.4:io 230:2.4:s 360:12:io 430:12 610:2.4:s 760:-0.4:o 860:0:s
+> obj s@17.8,6 0:1 230:0.7:s 360:0.5:io 430:0.5 680:1.1:o 860:1:s
+> obj rot!@17.8,6 0:0 360:-90:io 430:-90 760:4:o 860:0:s
 
 @bounce Bounce | ball physics animation squash stretch
 : Squash on contact, stretch in the air, each bounce lower.
@@ -77,87 +88,99 @@ ball body+accent O 12 14.75 3.75
 > ball sx@12,18.5 0:1 60:1.14:s 160:0.94:s 380:0.95 440:1.18:o 540:0.98:s 730:0.98 770:1.08:o 940:1:s
 
 @spring Spring | physics elastic animation coil
-: The coil compresses under the load and rings out.
+: The coil is squashed, let go, and rings out.
 top line+accent M6 3.5 H18
 coil line+accent M12 3.5 L17 6.25~1 L7 9.5~1 L17 12.75~1 L7 16~1 L12 20.75
 base line M5 20.75 H19
-> top,coil sy@12,20.75 0:1 160:0.66:io 300:1.12:s 430:0.9:s 550:1.05:s 660:0.98:s 780:1:s
+> top,coil sy@12,20.75 0:1 110:1.04:io 260:0.6:io 320:0.6 460:1.09:o 580:0.86:s 700:1.06:s 800:0.95:s 910:1.02:s 1010:1:s
+> coil sx@12,12 0:1 260:1.14:io 320:1.14 440:0.92:o 570:1.07:s 690:0.96:s 800:1.02:s 910:1:s
+> top rot@c 0:0 320:0 440:-5:o 570:4:s 690:-3:s 800:1.5:s 910:0:s
 
 @loop Loop | infinity cycle repeat boomerang
-: One continuous line, drawn without lifting.
+: One continuous line, drawn without lifting, tips as it runs.
 inf line+accent M12 12 C10 9 8.4 7.25 6.25 7.25 C3.9 7.25 2.5 9.4 2.5 12 C2.5 14.6 3.9 16.75 6.25 16.75 C8.4 16.75 10 15 12 12 C14 9 15.6 7.25 17.75 7.25 C20.1 7.25 21.5 9.4 21.5 12 C21.5 14.6 20.1 16.75 17.75 16.75 C15.6 16.75 14 15 12 12 Z
-> inf trim 0:0 860:1:io
+* inf draw 200 760
+> inf rot@12,12 0:0 260:-7:s 520:7:s 780:-3:s 960:0:s
 
 @frames Frame by Frame | sequence cel sprite flipbook
-: The frames flip past until the last one lands on top.
+: The frames flip past, and the last one lands on top.
 b2 line M9 3 H18~3 C19.7 3 21 4.3 21 6 V15
 b1 body R 3 6 15 15 3.25
 play glyph+accent M8.6 10.4~0.8 L13.4 13.5~0.8 L8.6 16.6~0.8 Z
-> play x 0:0 120:0.9:h 240:-0.9:h 360:0.6:h 480:0:h 620:0
-> b1 y 0:0 120:0.5:h 240:-0.5:h 360:0.3:h 480:0:h 620:0
+> b1,play x 0:0 100:0.7:s 200:-0.7:s 300:0.6:s 400:-0.4:s 520:0:s
+> b1,play y 0:0 100:-0.9:s 200:0.5:s 300:-0.8:s 400:0.4:s 520:0:s
+> b1,play rot@10.5,21 0:0 100:4:s 200:-4:s 300:3:s 400:-2:s 540:0:s
+> play s@c 0:1 420:1 540:1.25:o 680:0.95:s 800:1:s
 > b2 trim 0:0 480:1:o
 
 @tween Tween | interpolate inbetween morph transition
-: The square becomes the circle through the steps between.
+: The square pushes off, the steps ripple, and the circle takes the shape.
 a body R 2.75 2.75 8 8 1.6
 b body+accent O 17.25 17.25 4
 s1 dot O 14.5 8.75 0.95
 s2 dot O 8.75 14.5 0.95
 s3 dot+accent O 12.5 12.5 1.05
-> b s@17.25,17.25 0:1 120:0:s 360:0 640:1:b
-> s1,s2,s3 s@8,8 0:1 120:0.3:s 320:1:o
-> a s@6.75,6.75 0:1 120:0.88:s 320:1:b
+* a pop .14 @c
+* s2,s1,s3 pop:60 .5 @c +140
+* b pop .18 @c +300
 
 @transition Transition | wipe crossfade cut video
-: One clip slides over the other at the cut.
+: One clip barges the other out at the cut, and is pushed back.
 l body M10.5 5 H3~2.5 V19~2.5 H10.5~0.8 L7 12~0.8 Z
 r body+accent M13.5 5~0.8 H21~2.5 V19~2.5 H13.5~0.8 L17 12~0.8 Z
-> l x 0:0 260:1.4:io 420:1.4 700:0:io
-> r x 0:0 260:-1.4:io 420:-1.4 700:0:io
+> l x 0:0 110:-0.5:io 300:1.8:io 380:1.4:s 460:1.4 640:-0.5:io 760:0:s
+> r x 0:0 110:0.5:io 300:-1.8:io 380:-1.4:s 460:-1.4 640:0.5:io 760:0:s
+> l sx@l 0:1 220:1.12:s 340:0.93:s 460:1:s 560:0.93:s 760:1:s
+> r sx@r 0:1 220:1.12:s 340:0.93:s 460:1:s 560:0.93:s 760:1:s
 
 @morph Morph | shape change transform
-: The outline relaxes from square to circle and back.
+: The square inside rolls round and the frame breathes with it.
 sq body O 12 12 8.75
 in detail+accent R 8 8 8 8 1
-> in rot!@12,12 0:0 520:90:io
-> in s@12,12 0:1 260:0.72:s 520:1:s
-> sq s@12,12 0:1 260:1.05:s 520:1:s
+* in spin 90 @12,12
+> in s@12,12 0:1 130:1.06:io 380:0.7:s 620:1.08:o 760:0.98:s 860:1:s
+> sq s@12,12 0:1 130:0.97:io 380:1.06:s 620:0.97:s 760:1:s
 
 @cube Cube | 3d box model object geometry
-: The top face is lifted and set back.
+: The cube hops and turns a face to you.
 bodyc body M12 2.75~1.4 L20 7.25~1.4 V16.75~1.4 L12 21.25~1.4 L4 16.75~1.4 V7.25~1.4 Z
 y1 detail+accent M4.3 7.4 L12 11.75~0.6 L19.7 7.4
 y2 detail+accent M12 11.75 V21
-> y1 y 0:0 240:2:io 440:2 720:0:b
-> y2 sy@12,21 0:1 240:0.78:io 440:0.78 720:1:b
+* bodyc,y1,y2 hop 2 @b:bodyc
+> y2 x 0:0 120:0.6:io 310:-2.4:s 490:0.8:s 640:0:s
+> y1 kx@12,11.75 0:0 120:-4:io 310:14:s 490:-4:s 640:0:s
 
 @sphere Sphere | 3d ball geometry globe
-: The equator rolls over the surface.
+: The ball rolls, and the lines wrap round its surface.
 ball body O 12 12 9.25
 eq detail+accent M2.75 12 C2.75 14.4 6.9 16.25 12 16.25 C17.1 16.25 21.25 14.4 21.25 12
 eq2 detail+thin M2.75 12 C2.75 9.6 6.9 7.75 12 7.75 C17.1 7.75 21.25 9.6 21.25 12
-> eq sy@12,12 0:1 460:-1:io 920:1:io
-> eq2 sy@12,12 0:1 460:-1:io 920:1:io
+> eq sy@12,12 0:1 480:-1:s 960:1:s
+> eq2 sy@12,12 0:1 480:-1:s 960:1:s
+> ball,eq,eq2 rot@12,12 0:0 240:14:s 720:-14:s 960:0:s
+> ball,eq,eq2 y 0:0 240:-0.6:s 480:0:s 720:-0.6:s 960:0:s
 
 @rotate-3d Rotate 3D | orbit turn object axis
-: The object turns about its axis as the arrow comes round.
+: The object swings round its axis, and the arrow leads it.
 box body N 12 9.25 6.75 6 0 1.2
 y1 detail M6.4 6.2 L12 9.4~0.5 L17.6 6.2
 y2 detail M12 9.4 V15.8
 ring line+accent M2.75 15 C3.9 18.5 7.6 20.75 12 20.75 C16.1 20.75 19.5 18.8 20.9 15.8
 tip line+accent M17.4 16.4 L21.1 15.4~0.6 L22 19.1
-> box,y1 sx@12,9 0:1 260:0.35:io 520:1:io
-> y2 x 0:0 259:-2:io 260:2:h 520:0:io
-> ring trim 0:0 560:1:p
-> tip o 0:0 440:0 540:1:l
+> box,y1,y2 sx@12,9 0:1 110:1.04:io 320:0.5:io 540:1.06:io 660:0.98:s 760:1:s
+> y2 x 0:0 110:0.6:io 320:-2.8:io 540:0.7:io 660:-0.2:s 760:0:s
+> y1 kx@12,9.4 0:0 110:-3:io 320:16:io 540:-4:io 660:0:s
+> ring,tip x 0:0 130:0.9:io 330:-0.9:io 560:0.4:io 760:0:s
+* ring draw 140 440
 
 @bone Rig | bone skeleton armature character
-: The joint bends and the limb follows it.
+: The joint bends, snaps back, and the limb follows through.
 u body+accent M8.2 11.4~0.6 C7 12.4 5 12 4.4 10.4 C3 10.6 2.2 9 3 7.8 C3.8 6.6 5.6 6.8 6 7.6 C5.4 6 6.4 4 8.2 4.2 C10 4.4 10.4 6.4 9.6 7.8 L16.2 14.4~0.6 C17.6 13.6 19.6 14 19.8 15.8 C20 17.6 18 18.6 16.4 18 C17.2 18.4 17.4 20.2 16.2 21 C15 21.8 13.4 21 13.6 19.6 C12 19 11.6 17 12.6 15.8 Z
-> u rot@6.4,8 0:0 220:-13:io 480:9:io 740:0:s
+> u rot@6.4,8 0:0 130:7:io 340:-20:io 560:12:s 740:-4:s 880:0:s
+> u kx@6.4,8 0:0 200:6:s 420:-7:s 620:5:s 780:-2:s 900:0:s
 
 @particles Particles | emitter vfx simulation effects
-: They leave the emitter and spread, fastest first.
+: The emitter swells and throws its particles out again.
 src body O 6.5 17.5 3.25
 p1 dot+accent O 12.5 13 1.3
 p2 dot+accent O 11 7.5 1
@@ -165,38 +188,36 @@ p3 dot+accent O 17 14.75 1
 p4 dot+accent O 16.5 8 1.5
 p5 dot+accent O 20.25 4 1
 p6 dot+accent O 20.5 11 0.8
-> p1,p2,p3 s@6.5,17.5 0:0.2 480:1:o
-> p4,p6 s@6.5,17.5 0:0.2 100:0.2 580:1:o
-> p5 s@6.5,17.5 0:0.2 160:0.2 680:1:o
-> p1,p2,p3 o 0:0 100:1:l
-> p4,p6 o 0:0 100:0 220:1:l
-> p5 o 0:0 160:0 280:1:l
+> src s@6.5,17.5 0:1 140:0.82:io 280:1.12:o 420:0.97:s 540:1:s
+> p1,p2,p3 s@6.5,17.5 0:1 160:0.62:io 220:0.6 440:1.08:o 600:0.98:s 720:1:s
+> p4,p6 s@6.5,17.5 0:1 60:1 220:0.62:io 280:0.6 520:1.08:o 680:0.98:s 800:1:s
+> p5 s@6.5,17.5 0:1 110:1 270:0.62:io 330:0.6 590:1.06:o 750:0.98:s 860:1:s
 
 @render Render | export process output frame
-: The tiles are finished one after another.
+: The tiles are baked one after another, each with a flash.
 frame body R 2.75 2.75 18.5 18.5 3.5
 a glyph+accent R 6.5 6.5 4.75 4.75 1
 b glyph+accent R 12.75 6.5 4.75 4.75 1
 c glyph+accent R 6.5 12.75 4.75 4.75 1
 d detail R 12.9 12.9 4.4 4.4 1
-> a o 0:0 60:0 180:1:l
-> b o 0:0 220:0 340:1:l
-> c o 0:0 380:0 500:1:l
-> d o 0:1 500:0.2:l 760:1:l
+> a s@c 0:1 60:0.5:i 210:1.2:o 340:1:s
+> b s@c 0:1 180:1 240:0.5:i 390:1.2:o 520:1:s
+> c s@c 0:1 360:1 420:0.5:i 570:1.2:o 700:1:s
+> d s@c 0:1 540:1 600:0.5:i 750:1.2:o 880:1:s
+> d o 0:1 540:1 600:0.2:l 750:1:l
 
 @speed Speed | fast motion velocity playback rate
-: The lines stream past and the shape leans into it.
+: It leans back, launches, and the lines stream off it.
 sh body+accent M10.5 5.5~1.6 L20.5 12~1.6 L10.5 18.5~1.6 Z
 l1 line M3 8 H7
 l2 line M2.75 12 H7
 l3 line M3 16 H7
-> sh x 0:0 160:-1:s 340:1.4:o 640:0:s
-> l1 trim0 0:0 200:0.96:i 201:0:h
-> l1 trim 0:1 201:0:h 460:1:o
-> l2 trim0 0:0 120:0.96:i 121:0:h
-> l2 trim 0:1 121:0:h 400:1:o
-> l3 trim0 0:0 260:0.96:i 261:0:h
-> l3 trim 0:1 261:0:h 540:1:o
+> sh x 0:0 140:-1.4:io 320:1.6:o 480:0.6:s 700:0:io
+> sh kx@15,18.5 0:0 140:7:io 300:-13:o 480:-6:s 700:0:io
+* l1 nudge -1.2 0 +80
+* l2 nudge -1.2 0
+* l3 nudge -1.2 0 +150
+* l1,l2,l3 draw:70 110 300
 
 @graph-editor Graph Editor | curves animation values
 : A key is dragged up and its curve re-forms.
@@ -208,128 +229,138 @@ k3 pip+accent O 18 13 1.3
 > c sy@12,16 0:1 260:0.6:io 420:0.6 700:1:b
 > k2 y 0:0 260:3.2:io 420:3.2 700:0:b
 > k3 y 0:0 260:1.2:io 420:1.2 700:0:b
+> k2 s@12.5,8 0:1 160:1.3:s 420:0.9:s 640:1:s
 
 @stagger Stagger | delay sequence animation offset
-: The bars set off one after another.
+: The bars set off one after another and arrive the same way.
 a line+accent M3.5 5 H13
 b line+accent M6.5 9.65 H16
 c line+accent M9.5 14.3 H19
 d line+accent M12 19 H20.5
-> a x 0:-3 300:0:o
-> b x 0:-6 80:-6 400:0:o
-> c x 0:-9 160:-9 500:0:o
-> d x 0:-11 240:-11 600:0:o
-> a o 0:0 100:1:l
-> b o 0:0 80:0 180:1:l
-> c o 0:0 160:0 260:1:l
-> d o 0:0 240:0 340:1:l
+* a,b,c,d nudge:70 -2.4 0
 
 @fade Fade | opacity transition appear dissolve
-: It dissolves from left to right.
+: A dip in light passes from left to right.
 a line M4 5 V19
 b line+accent M8 6 V18
 c line+accent M12 7.5 V16.5
 d line+accent M16 9 V15
 e line+accent M20 10.75 V13.25
-> b o 0:1 100:0:l 260:1:l 700:1
-> c o 0:1 100:0:l 200:0 360:1:l 700:1
-> d o 0:1 100:0:l 300:0 460:1:l 700:1
-> e o 0:1 100:0:l 400:0 560:1:l 700:1
+> b o 0:1 60:1 180:0.1:l 380:1:l
+> c o 0:1 120:1 240:0.1:l 440:1:l
+> d o 0:1 180:1 300:0.1:l 500:1:l
+> e o 0:1 240:1 360:0.1:l 560:1:l
+> a sy@c 0:1 110:0.8:io 280:1.08:o 440:1:s
+> b sy@c 0:1 60:1 180:0.7:io 340:1.12:o 500:1:s
+> c sy@c 0:1 120:1 240:0.65:io 400:1.16:o 560:1:s
+> d sy@c 0:1 180:1 300:0.6:io 460:1.22:o 620:1:s
+> e sy@c 0:1 240:1 360:0.5:io 520:1.4:o 700:1:s
 
 @ripple Ripple | touch feedback material wave
-: A touch sends one ring to the edge.
+: A touch sends one ring after another to the edge.
 c dot+accent O 12 12 2.2
 r1 line+accent O 12 12 5.5
 r2 line O 12 12 9.25
-> c s@12,12 0:1 100:0.6:s 240:1.2:o 440:1:s
-> r1 s@12,12 0:1 100:0.4:h 460:1:o
-> r1 o 0:1 100:0:h 260:1:l
-> r2 s@12,12 0:1 100:0.6:h 240:0.6 640:1:o
-> r2 o 0:1 100:0:h 240:0 440:1:l
+> c s@12,12 0:1 110:0.6:io 250:1.35:o 390:0.92:s 520:1:s
+* r1 pulse .3 .1 @12,12 +130
+* r2 pulse .12 .1 @12,12 +230
 
 @delay Delay | wait timing hold offset
-: It waits, then goes.
+: It winds up, waits, then goes, and the wall shakes behind it.
 l line M3.5 6 V18
 d line+thin M6.5 12 H7.5 M10 12 H11 M13.5 12 H14.5
 b body+accent O 18.5 12 2.75
-> b x 0:0 160:-12:i 520:-12 860:0:b
+> b x 0:0 200:-7:io 480:-7.6:s 700:1.2:o 830:-0.4:s 940:0:s
+> b sx@r 0:1 200:0.9:io 480:0.8:s 600:1.25:o 760:0.95:s 940:1:s
+> d sx@6.5,12 0:1 200:0.3:io 480:0.24:s 700:1.08:o 830:1:s
+> l bx@3.5,12 0:0 480:0 570:-1.4:o 690:1:s 820:-0.4:s 940:0:s
 
 @motion-blur Motion Blur | speed trail streak smear
-: The object leaves its own shape behind.
+: It is flung forward, stretches, and leaves its shape behind.
 b body+accent O 15.75 12 5.5
 a line M3 8.25 H8.5
 c line M2.5 12 H6.75
 d line M4 15.75 H8.5
-> b x 0:0 160:-1.8:s 420:1:o 640:0:s
-> a trim0 0:0 200:0.9:i 201:0:h
-> a trim 0:1 200:1 201:0:h 520:1:o
-> c trim0 0:0 200:0.9:i 201:0:h
-> c trim 0:1 200:1 201:0:h 260:0 580:1:o
-> d trim0 0:0 200:0.9:i 201:0:h
-> d trim 0:1 200:1 201:0:h 320:0 640:1:o
+> b x 0:0 140:-1.2:io 320:1.1:o 460:-0.3:s 580:0:s
+> b sx@21.2,12 0:1 140:0.9:io 270:1.16:o 420:0.95:s 580:1:s
+> a sx@8.5,8.2 0:1 140:0.4:io 340:1.3:o 500:0.92:s 640:1:s
+> c sx@6.8,12 0:1 180:0.4:io 380:1.3:o 540:0.92:s 680:1:s
+> d sx@8.5,15.8 0:1 220:0.4:io 420:1.3:o 580:0.92:s 720:1:s
 
 @cone Cone | 3d primitive shape geometry
-: It is drawn up from its base.
+: It is squashed into its base and springs up to a point.
 b body M12 2.75~0.8 L20 17 C20 19.3 16.4 21.25 12 21.25 C7.6 21.25 4 19.3 4 17 Z
 e detail+accent M4 17 C4 14.9 7.6 13.25 12 13.25 C16.4 13.25 20 14.9 20 17
-> b sy@12,21.25 0:1 180:0.7:i 480:1.04:o 660:1:s
-> e sy@12,17 0:1 180:0.6:i 480:1.1:o 660:1:s
+> b sy@12,21.25 0:1 110:1.04:io 270:0.66:io 340:0.66 490:1.1:o 620:0.96:s 740:1:s
+> b sx@12,21.25 0:1 270:1.06:io 340:1.06 490:0.96:o 620:1.02:s 740:1:s
+> e sy@12,17 0:1 270:0.55:io 340:0.55 510:1.3:o 640:0.92:s 760:1:s
+> b kx@12,21.25 0:0 340:0 480:-5:o 620:4:s 780:0:s
 
 @cylinder Cylinder | 3d primitive shape geometry
-: The lid is lifted and set back.
+: The lid is popped, hangs a moment, and drops back on.
 s body M4.75 6 V18 C4.75 19.8 8 21.25 12 21.25 C16 21.25 19.25 19.8 19.25 18 V6
 t body+halo+accent E 12 6 7.25 3.25
-> t y 0:0 240:-1.6:o 420:-1.6 600:0.3:i 720:0:s
+> t y 0:0 110:0.4:io 300:-1.8:r 400:-1.4:s 560:0.4:f 640:-0.4:r 720:0:f
+> t rot@c 0:0 300:-7:o 420:-3:s 560:0:f 640:2:s 740:0:s
+* s thud .06 @b +540
 
 @pyramid Pyramid | 3d primitive shape geometry
-: The ridge swings as it turns.
+: The ridge swings round as it turns to the light.
 b body M12 3~0.8 L21 16~0.9 L12 21~0.6 L3 16~0.9 Z
 r detail+accent M12 3.5 V20.5
-> r rot@12,3.5 0:0 260:17:io 520:-17:io 780:0:io
+> r rot@12,3.5 0:0 110:-4:io 340:24:io 700:-24:io 900:3:io 980:0:s
+> b kx@12,20.8 0:0 110:-1:io 340:3:io 700:-3:io 980:0:s
+> b,r y 0:0 220:-0.6:s 340:0:s 520:-0.6:s 700:0:s 980:0
 
 @torus Torus | 3d primitive ring donut geometry
-: The ring rolls through its own hole.
+: The ring wobbles like a dropped plate and lies flat.
 o body E 12 12 9.25 6.25
 i detail+accent M7 11 C8.2 12.8 10 13.75 12 13.75 C14 13.75 15.8 12.8 17 11
 h detail M8.4 12.3 C9.4 11.1 10.6 10.6 12 10.6 C13.4 10.6 14.6 11.1 15.6 12.3
-> i sy@12,12.2 0:1 260:0.5:s 540:1.15:s 760:1:s
-> o sy@12,12 0:1 260:1.12:s 540:0.94:s 760:1:s
+> i sy@12,12.2 0:1 180:0.5:s 360:1.3:s 540:0.7:s 700:1.12:s 860:1:s
+> h sy@12,11.5 0:1 180:0.4:s 360:1.4:s 540:0.7:s 700:1.15:s 860:1:s
+> o,i,h rot@12,12 0:0 180:-8:s 360:7:s 540:-5:s 700:3:s 860:0:s
+> o sy@12,12 0:1 180:1.1:s 360:0.92:s 540:1.05:s 700:0.98:s 860:1:s
 
 @mesh Mesh | 3d wireframe topology vertices
-: One vertex is pulled and the net follows.
+: One vertex is plucked and the net quivers.
 f body R 3.25 3.25 17.5 17.5 2
 v detail M9 3.25 C10.4 7 10.4 9 9 12 C7.6 15 7.6 17 9 20.75
 w detail M15 3.25 C16.4 7 16.4 9 15 12 C13.6 15 13.6 17 15 20.75
 h detail+accent M3.25 9 C7 10.4 9 10.4 12 9 C15 7.6 17 7.6 20.75 9
 k detail+accent M3.25 15 C7 16.4 9 16.4 12 15 C15 13.6 17 13.6 20.75 15
-> h sy@12,9 0:1 220:-1:s 460:1.3:s 700:1:s
-> k sy@12,15 0:1 100:1 320:-1:s 560:1.3:s 800:1:s
+> h by@12,9 0:0 160:-2.6:io 300:2.2:s 430:-1.6:s 560:1:s 700:-0.4:s 840:0:s
+> k by@12,15 0:0 60:0 220:-2:io 360:1.8:s 490:-1.3:s 620:0.8:s 860:0:s
+> v bx@9,12 0:0 160:-1.8:io 300:1.6:s 430:-1.1:s 560:0.7:s 840:0:s
+> w bx@15,12 0:0 60:0 220:-1.6:io 360:1.3:s 490:-0.9:s 620:0.5:s 860:0:s
 
 @axis-3d 3D Axis | xyz coordinates space gizmo
-: The three axes extend from the origin.
+: The axes shoot out from the origin and the gizmo tips.
 x line+accent M12 13.5 L20.5 18.5
 y line+accent M12 13.5 V3
 z line+accent M12 13.5 L3.5 18.5
 ty line+accent M9.25 5.5 L12 2.75~0.4 L14.75 5.5
 tx line M17.6 20 L20.9 18.7~0.4 L20 15.2
 tz line M6.4 20 L3.1 18.7~0.4 L4 15.2
-> y trim 0:0 260:1:o
-> x trim 0:0 120:0 380:1:o
-> z trim 0:0 240:0 500:1:o
-> ty o 0:0 200:0 280:1:l
-> tx o 0:0 320:0 400:1:l
-> tz o 0:0 440:0 520:1:l
+> y sy@b 0:1 110:0.35:io 280:1.12:o 420:1:s
+> ty y 0:0 110:6.4:io 280:-1.1:o 420:0:s
+* x,z draw:80 130 280
+> tx s@c 0:1 320:1 420:1.3:o 560:1:s
+> tz s@c 0:1 400:1 500:1.3:o 640:1:s
+> x,y,z,ty,tx,tz rot@12,13.5 0:0 480:0 620:-7:io 780:4:s 920:0:s
 
 @light-source Light | 3d lighting scene lamp render
-: The light swings and the shadow answers.
+: The light swings over, and the shadow runs the other way.
 s dot+accent O 5 5 2
 r1 line+accent M9 5 H11
 r2 line+accent M5 9 V11
 r3 line+accent M8 8 L9.25 9.25
 b body O 15 15 5.75
 h detail M12.75 18 C11.6 16.4 11.6 13.6 13.6 12.2
-> s,r1,r2,r3 rot@15,15 0:0 260:-14:io 560:10:io 820:0:io
-> h rot@15,15 0:0 260:-28:io 560:20:io 820:0:io
+> s,r1,r2,r3 rot@15,15 0:0 110:4:io 360:-18:io 700:14:io 920:0:io
+> h rot@15,15 0:0 110:8:io 360:-36:io 700:28:io 920:0:io
+> s s@c 0:1 360:1.2:s 530:0.9:s 700:1.2:s 920:1:s
+> b s@c 0:1 360:0.98:s 700:1.02:s 920:1:s
 
 @camera-orbit Camera Orbit | 3d camera move rotate scene
 : The camera circles the subject.

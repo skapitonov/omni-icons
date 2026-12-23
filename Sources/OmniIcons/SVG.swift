@@ -127,8 +127,8 @@ public enum OmniSVG {
         var a: [(String, String?)] = [("d", data(op.path))]
         if op.mode == .fill { a += [("fill", paint), ("fill-rule", "evenodd")] } else {
             a += [("stroke", paint), ("stroke-width", n(op.width)), ("pathLength", op.isDashed ? "1" : nil),
-                  ("stroke-dasharray", op.isDashed ? "\(n(op.t1 - op.t0)) 2" : nil),
-                  ("stroke-dashoffset", op.isDashed && op.t0 != 0 ? n(-op.t0) : nil)]
+                  ("stroke-dasharray", !op.isDashed ? nil : op.t1 < op.t0 ? "\(n(op.t1)) \(n(op.t0 - op.t1)) \(n(1 - op.t0)) 2" : "\(n(op.t1 - op.t0)) 2"),
+                  ("stroke-dashoffset", op.isDashed && op.t0 != 0 && op.t1 > op.t0 ? n(-op.t0) : nil)]
         }
         a.append(("opacity", op.alpha < 0.999 ? n(op.alpha) : nil))
         return Node(tag: "path", attrs: a)
@@ -175,13 +175,18 @@ public enum OmniSVG {
         let id = uid(icon, c, "a" + trigger.rawValue), span = icon.dur / c.speed, count = icon.states?.count ?? 0
         let total = count > 0 ? Double(count) * (rest + span) : span + (trigger == .loop ? rest : 0)
 
+        let change = Engine.morphSpan(icon)
         func timeline(_ t: OmniIconData.Track) -> [Key] {
-            if let keys = t.t { return keys.map { ($0.ms / c.speed, Engine.amplify(t, $0.value, c.intensity), $0.ease) } }
+            if let keys = t.t?.map({ ($0.ms / c.speed, Engine.amplify(t, $0.value, c.intensity), $0.ease) as Key }) {
+                if count == 0 { return keys }
+                // A flourish performs once per change.
+                return [(0, t.k.rest, "l")] + (0..<count).flatMap { i in keys.enumerated().map { q, k in (rest + Double(i) * (rest + span) + k.ms, k.value, q > 0 ? k.ease : "l") } }
+            }
             func val(_ i: Int) -> Double { t.v?[i] ?? Double(i) }
             let w = t.w!
             var out: [Key] = [(0, t.v?[0] ?? 0, "l")], clock = 0.0
             for i in 0..<count {
-                let j = (i + 1) % count, (a, b) = j < i ? (icon.dur - w.end, icon.dur - w.start) : (w.start, w.end)
+                let j = (i + 1) % count, (a, b) = j < i ? (change - w.end, change - w.start) : (w.start, w.end)
                 clock += rest
                 out += [(clock + a / c.speed, val(i), "l"), (clock + b / c.speed, val(j), w.ease)]
                 clock += span
@@ -210,12 +215,30 @@ public enum OmniSVG {
             case .x: { "transform:translateX(\(n($0))px)" }
             case .y: { "transform:translateY(\(n($0))px)" }
             case .rot: { "transform:rotate(\(n($0))deg)" }
+            case .kx: { "transform:skewX(\(n($0))deg)" }
+            case .ky: { "transform:skewY(\(n($0))deg)" }
             case .s: { "transform:scale(\(n($0)))" }
             case .sx: { "transform:scaleX(\(n($0)))" }
             case .sy: { "transform:scaleY(\(n($0)))" }
             case .o: { "opacity:\(n($0))" }
             default: nil
             }
+        }
+        // Several tracks on one attribute: a key wherever any of them has one, and every 20 ms while something moves.
+        func sampled(_ lines: [[Key]]) -> [(ms: Double, value: [Double], ease: String)] {
+            let marks = Set(lines.flatMap { $0.map { ($0.ms * 1000 + 0.5).rounded(.down) / 1000 } }).sorted()
+            func at(_ ms: Double) -> [Double] { lines.map { Engine.value($0, at: ms) } }
+            func still(_ x: [Double], _ y: [Double]) -> Bool { zip(x, y).allSatisfy { abs($0 - $1) < 1e-9 } }
+            var out: [(ms: Double, value: [Double], ease: String)] = []
+            for (i, ms) in marks.enumerated() {
+                if i > 0 {
+                    let a = marks[i - 1], steps = max(1, Int(((ms - a) / 20).rounded(.up))), from = at(a)
+                    if still(from, at((a + ms) / 2)) { if ms - a > 0.01, !still(from, at(ms)) { out.append((ms - 0.01, from, "l")) } }
+                    else { for q in 1..<max(steps, 1) { let x = a + (ms - a) * Double(q) / Double(steps); out.append((x, at(x), "l")) } }
+                }
+                out.append((ms, at(ms), "l"))
+            }
+            return out
         }
         for (k, t) in icon.tracks.enumerated() {
             guard let body = declaration(t.k) else { continue }
@@ -229,24 +252,39 @@ public enum OmniSVG {
             let a = mine(.trim), b = mine(.trim0)
             if a != nil || b != nil {
                 func dash(_ v: [Double]) -> String {
-                    let len = v[1] - v[0]
-                    return "stroke-dasharray:\(n(max(len, 0))) 2;stroke-dashoffset:\(n(-v[0]));stroke-opacity:\(len < 0.002 ? 0 : 1)"
+                    let len = v[1] - v[0], gap = len < -1e-6 // four values throughout, so the browser can interpolate them
+                    let dash = gap ? "\(n(v[1])) \(n(-len)) \(n(1 - v[0])) 2" : a != nil && b != nil ? "\(n(len)) 2 0 2" : "\(n(len)) 2"
+                    return "stroke-dasharray:\(dash);stroke-dashoffset:\(gap ? "0" : n(-v[0]));stroke-opacity:\(abs(len) < 0.002 ? 0 : 1)"
                 }
                 let keys: [(ms: Double, value: [Double], ease: String)]
                 if let a, let b {
-                    keys = (0...40).map { q in let ms = Double(q) / 40 * total; return (ms, [Engine.value(b, at: ms), Engine.value(a, at: ms)], "l") }
+                    keys = sampled([b, a])
                 } else if let a { keys = a.map { ($0.ms, [0, $0.value], $0.ease) } } else { keys = b!.map { ($0.ms, [$0.value, 1], $0.ease) } }
                 frames("\(id)d\(i)", keys, dash); rule("\(id)d\(i)")
             }
             if let f = mine(.fill) { frames("\(id)f\(i)", f) { "fill-opacity:\(n(max($0, c.variant == .duotone ? c.fillOpacity : 0)))" }; rule("\(id)f\(i)") }
             if let w = mine(.w) { frames("\(id)w\(i)", w) { "stroke-width:\(n($0 * c.stroke * (p.thin != nil ? c.detail : 1)))" }; rule("\(id)w\(i)") }
         }
+        func bends(_ p: OmniIconData.Part) -> [OmniIconData.Track] { icon.tracks.filter { $0.k.isBend && $0.p.contains(p.id) } }
         func smil(_ p: OmniIconData.Part) -> Node? {
+            let bent = bends(p)
+            if !bent.isEmpty {
+                var keys = sampled(bent.map(timeline))
+                if let last = keys.last, last.ms < total - 0.5 { keys.append((total, bent.map { _ in 0 }, "l")) }
+                let base = Engine.segments(p.g ?? p.gs?[0] ?? [], c, keep: true)
+                var attrs: [(String, String?)] = [
+                    ("attributeName", "d"), ("dur", "\(n(total / 1000))s"), ("repeatCount", trigger == .loop || count > 0 ? "indefinite" : "1"),
+                    ("keyTimes", keys.map { n(min(1, $0.ms / total)) }.joined(separator: ";")),
+                    ("values", keys.map { k in data(Engine.bend(base, bent.enumerated().map { ($1.k, k.value[$0], $1.at ?? [0, 0]) })) }.joined(separator: ";")),
+                ]
+                if trigger == .hover, count == 0 { attrs.append(("begin", "\(id).mouseenter")) }
+                return Node(tag: "animate", attrs: attrs)
+            }
             guard let gs = p.gs else { return nil }
             var keys: [Key]
             if let t = icon.tracks.first(where: { $0.k == .d && $0.p.contains(p.id) }) { keys = timeline(t) } else {
                 keys = [(0, 0, "l")]; var clock = 0.0
-                for i in 0..<count { clock += rest; keys += [(clock, Double(i), "l"), (clock + span, Double((i + 1) % count), "io")]; clock += span }
+                for i in 0..<count { clock += rest; keys += [(clock, Double(i), "l"), (clock + change / c.speed, Double((i + 1) % count), "io")]; clock += span }
             }
             keys.append((total, 0, "l"))
             return Node(tag: "animate", attrs: [
@@ -277,7 +315,9 @@ public enum OmniSVG {
             }
             return node
         }
-        return open(c, size, label) + "<style>" + css.joined() + "@media(prefers-reduced-motion:reduce){[class^=\"\(id)\"]{animation:none!important}}</style>" + nodes.map(\.text).joined() + "</svg>"
+        var head = open(c, size, label)
+        if trigger == .hover, icon.parts.contains(where: { !bends($0).isEmpty }) { head = head.replacingOccurrences(of: "<svg ", with: "<svg id=\"\(id)\" ") }
+        return head + "<style>" + css.joined() + "@media(prefers-reduced-motion:reduce){[class^=\"\(id)\"]{animation:none!important}}</style>" + nodes.map(\.text).joined() + "</svg>"
     }
 
     private static func plain(_ v: Double) -> String { v == v.rounded() ? String(Int(v)) : String(v) }
@@ -314,7 +354,7 @@ public extension OmniIconData {
     func draw(in ctx: CGContext, rect: CGRect, state: Int = 0, at ms: Double? = nil, config: OmniConfig = .init(), foreground: CGColor) {
         let pose: Pose
         if let ms, let n = states?.count {
-            pose = Engine.transition(self, from: Engine.rest(self, state: state), to: (state + 1) % n, at: ms, backward: (state + 1) % n < state)
+            pose = Engine.transition(self, from: Engine.rest(self, state: state), to: (state + 1) % n, at: ms, backward: (state + 1) % n < state, intensity: config.intensity)
         } else { pose = ms.map { Engine.gesture(self, at: $0, intensity: config.intensity) } ?? Engine.rest(self, state: state) }
         ctx.saveGState(); defer { ctx.restoreGState() }
         ctx.translateBy(x: rect.minX, y: rect.minY); ctx.scaleBy(x: rect.width / Engine.grid, y: rect.height / Engine.grid)
