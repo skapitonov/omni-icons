@@ -11,6 +11,8 @@ private let configs: [OmniConfig] = [
     .init { $0.variant = .solid; $0.accent = OmniColor(hex: "#ff5a36") },
     .init { $0.variant = .duotone; $0.stroke = 2.25; $0.roundness = 1.7; $0.balance = -0.6; $0.fill = OmniColor(hex: "#3366ff") },
     .init { $0.variant = .solid; $0.roundness = 0; $0.stroke = 1; $0.flip = .horizontal; $0.rotate = 15; $0.gap = 2; $0.intensity = 1.5; $0.speed = 0.8 },
+    .init { $0.mono = 1; $0.cut = 1; $0.accent = OmniColor(hex: "#ff5a36") },
+    .init { $0.variant = .duotone; $0.mono = 0.45; $0.cut = 0.5; $0.roundness = 1.4; $0.balance = 0.5; $0.stroke = 2; $0.rotate = -10 },
 ]
 
 /// The web engine, running in JavaScriptCore.
@@ -39,7 +41,7 @@ private final class WebEngine {
 
     func options(_ c: OmniConfig) -> [String: Any] {
         var o: [String: Any] = ["variant": c.variant.rawValue, "stroke": c.stroke, "detail": c.detail, "roundness": c.roundness, "smoothing": c.smoothing,
-                                "balance": c.balance, "cap": c.cap.rawValue, "gap": c.gap, "fillOpacity": c.fillOpacity, "flip": c.flip.rawValue,
+                                "balance": c.balance, "mono": c.mono, "cut": c.cut, "cap": c.cap.rawValue, "gap": c.gap, "fillOpacity": c.fillOpacity, "flip": c.flip.rawValue,
                                 "rotate": c.rotate, "speed": c.speed, "intensity": c.intensity]
         if let a = c.accent { o["accent"] = a.hex }
         if let f = c.fill { o["fill"] = f.hex }
@@ -93,8 +95,8 @@ private final class LockedFlag: @unchecked Sendable {
         }
     }
 
-    @Test(arguments: [0.13, 0.37, 0.61, 0.88]) func everyFrame(_ f: Double) throws {
-        let web = try WebEngine(), cfg = configs[3], out = web.call("moving", web.options(cfg), f).toArray() as! [String]
+    @Test(arguments: [0.13, 0.37, 0.61, 0.88], [3, 5]) func everyFrame(_ f: Double, _ c: Int) throws {
+        let web = try WebEngine(), cfg = configs[c], out = web.call("moving", web.options(cfg), f).toArray() as! [String]
         for (i, icon) in library.icons.enumerated() {
             let pose = icon.states.map { Engine.transition(icon, from: Engine.rest(icon, state: $0.count - 1), to: 0, at: f * icon.dur, backward: true) }
                 ?? Engine.gesture(icon, at: f * icon.dur, intensity: cfg.intensity)
@@ -188,7 +190,8 @@ private final class LockedFlag: @unchecked Sendable {
 @Suite struct Motion {
     /// Moves that are sudden on purpose: a spinner that steps, a marker that hits a wall.
     static let intended: Set<String> = ["spinner jump", "loop-section jump"]
-    static let looks: [OmniConfig] = [.init(), .init { $0.roundness = 0; $0.stroke = 2.5 }, .init { $0.roundness = 2; $0.stroke = 1; $0.balance = 0.8 }]
+    static let looks: [OmniConfig] = [.init(), .init { $0.roundness = 0; $0.stroke = 2.5 }, .init { $0.roundness = 2; $0.stroke = 1; $0.balance = 0.8 },
+                                        .init { $0.mono = 1 }, .init { $0.mono = 1; $0.cut = 1 }, .init { $0.mono = 0.5 }]
 
     @Test(arguments: [OmniConfig.Variant.outline, .duotone, .solid], looks.indices) func isSmooth(_ variant: OmniConfig.Variant, _ look: Int) async {
         var config = Self.looks[look]; config.variant = variant
@@ -222,12 +225,17 @@ private final class LockedFlag: @unchecked Sendable {
         "test-tube stub", "file-zip speck", "book-lock speck", "cloud-lock speck", "document-lock speck", "folder-lock speck", "clipboard-lock speck", "shield-lock speck", "comment-lock speck", // a rim, and the opening of a small shackle
         "neural-network hairline",                                                                             // edges that meet in a node
     ]
+    /// The same for the mono master, which boxes round things in: spokes, straps and sprinkles sit closer, and a crossing leaves a small opening.
+    static let intendedInMono: Set<String> = [
+        "ai-search hairline", "archery pinhole", "banana pinhole", "bluetooth-off doubled", "bug-fix stub", "camera-flip hairline", "care stub", "ferris-wheel hairline", "ferris-wheel pinhole",
+        "git-merge doubled", "hand-coins stub", "passport doubled", "planet speck", "scale-object hairline", "taco pinhole", "taco stub", "target stub", "telescope doubled", "tent pinhole",
+        "treble-clef pinhole", "whale doubled",
+    ]
 
-    @Test(arguments: library.categories.map(\.id), [OmniConfig.Variant.outline, .solid]) func isClean(_ category: String, _ variant: OmniConfig.Variant) {
-        let config = OmniConfig { $0.variant = variant }
+    @Test(arguments: library.categories.map(\.id), [OmniConfig { _ in }, .init { $0.variant = .solid }, .init { $0.mono = 1 }, .init { $0.mono = 1; $0.cut = 1 }]) func isClean(_ category: String, _ config: OmniConfig) {
         for icon in library.icons where icon.cat == category { for state in 0..<(icon.states?.count ?? 1) {
             var audit = Audit(icon: icon, state: state, config: config)
-            for f in audit.run() where !Self.intended.contains("\(f.glyph) \(f.kind)") {
+            for f in audit.run() where !Self.intended.contains("\(f.glyph) \(f.kind)") && !(config.mono > 0 && Self.intendedInMono.contains("\(f.glyph) \(f.kind)")) {
                 if f.kind == "hairline", let gap = f.detail.split(separator: " ").last.flatMap({ Double($0) }), gap >= 0.2 { continue }
                 Issue.record("\(f.glyph): \(f.kind), \(f.detail)")
             }

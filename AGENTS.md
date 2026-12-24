@@ -73,6 +73,8 @@ Same names everywhere. On the web attribute form, `fill` is `fill-color` and `fi
 | `roundness` | 0 to 2 | 1 | 0 sharp, 1 as drawn |
 | `smoothing` | 0 to 1 | 0.6 | circular to continuous corners |
 | `balance` | -1 to 1 | 0 | corner symmetry; the ends make leaf shapes |
+| `mono` | 0 to 1 | 0 | an axis: 0 as drawn, 1 redrawn like a monospaced technical typeface. Every value between is a valid style |
+| `cut` | 0 to 1 | 0 | round corners to corners cut off straight |
 | `cap` | auto, round, square, butt | auto | |
 | `gap` | 0 to 2.5 | 1.25 | clearance between overlapping parts |
 | `color`, `accent`, `fill` | color | inherit | whole icon, moving part, duotone fill |

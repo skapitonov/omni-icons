@@ -4,7 +4,7 @@ import OmniIcons
 // omni svg   --out DIR                         every glyph as outline, duotone, solid and animated SVG
 // omni sheet --out FILE [--cat ID] [ids…]      contact sheet: icon at rest in three variants
 // omni strip --out FILE [--cat ID] [ids…]      motion strip: frames across each gesture or state change
-// Options: --size N  --variant V  --round N  --stroke N  --balance N  --frames N  --accent HEX
+// Options: --size N  --variant V  --round N  --stroke N  --balance N  --mono N  --cut N  --frames N  --accent HEX
 
 let lib = OmniLibrary.shared
 var args = Array(CommandLine.arguments.dropFirst())
@@ -19,6 +19,7 @@ while !args.isEmpty {
 var config = OmniConfig()
 config.variant = opts["variant"].flatMap(OmniConfig.Variant.init) ?? .outline
 config.roundness = number("round", 1); config.stroke = number("stroke", 1.5); config.balance = number("balance", 0)
+config.mono = number("mono", 0); config.cut = number("cut", 0)
 config.accent = opts["accent"].flatMap(OmniColor.init(hex:))
 let cats = opts["cat"]?.split(separator: ",").map(String.init)
 let icons = lib.icons.filter { ids.isEmpty ? cats?.contains($0.cat) ?? true : ids.contains($0.id) }

@@ -129,7 +129,7 @@ export class OmniIconController {
   stop() { cancelAnimationFrame(this.raf); this.playing = false; }
 }
 
-const NUMERIC = ["size", "stroke", "detail", "roundness", "smoothing", "balance", "gap", "rotate", "speed", "intensity"];
+const NUMERIC = ["size", "stroke", "detail", "roundness", "smoothing", "balance", "mono", "cut", "gap", "rotate", "speed", "intensity"];
 const TEXT = ["variant", "cap", "color", "accent", "flip"];
 
 if (typeof HTMLElement !== "undefined") {

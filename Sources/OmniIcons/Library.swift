@@ -37,6 +37,8 @@ public final class OmniIconData: Decodable, Identifiable, Hashable, Sendable {
     public let dur: Double
     let parts: [Part]
     let tracks: [Track]
+    /// How far the drawing is scaled to fill the cell all icons share when `mono` is 1.
+    let cell: [Double]?
 
     public static func == (a: OmniIconData, b: OmniIconData) -> Bool { a === b }
     public func hash(into hasher: inout Hasher) { hasher.combine(id) }
@@ -66,6 +68,10 @@ public final class OmniIconData: Decodable, Identifiable, Hashable, Sendable {
     struct Sub: Decodable, Sendable {
         var z: Int?
         var v: [[Double]]?
+        /// The mono master, one entry per entry of `v`; tools/mono.py explains the format.
+        var m: [[Double]]?
+        /// By how many caps each open end is pulled back, because it stops on another stroke.
+        var t: [Double]?
         var dot: [Double]?
     }
 

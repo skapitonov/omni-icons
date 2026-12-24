@@ -16,6 +16,10 @@ public struct OmniConfig: Hashable, Codable, Sendable {
     public var smoothing: Double = 0.6
     /// Corner symmetry, -1...1. 0 is even; the ends round one diagonal and sharpen the other.
     public var balance: Double = 0
+    /// 0 as drawn, 1 redrawn like a monospaced technical typeface: boxed curves, flat ends, one cell width.
+    public var mono: Double = 0
+    /// 0 corners are round, 1 corners are cut off straight.
+    public var cut: Double = 0
     public var cap: Cap = .auto
     /// Clearance cut around overlapping parts.
     public var gap: Double = 1.25
@@ -35,10 +39,21 @@ public struct OmniConfig: Hashable, Codable, Sendable {
 
     public init() {}
 
+    /// Settings missing from older data keep their defaults.
+    public init(from decoder: any Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        func read<T: Decodable>(_ key: CodingKeys, _ path: WritableKeyPath<OmniConfig, T>) throws { if let v = try c.decodeIfPresent(T.self, forKey: key) { self[keyPath: path] = v } }
+        try read(.variant, \.variant); try read(.cap, \.cap); try read(.flip, \.flip)
+        try read(.stroke, \.stroke); try read(.detail, \.detail); try read(.roundness, \.roundness); try read(.smoothing, \.smoothing); try read(.balance, \.balance)
+        try read(.mono, \.mono); try read(.cut, \.cut); try read(.gap, \.gap); try read(.fillOpacity, \.fillOpacity); try read(.rotate, \.rotate)
+        try read(.speed, \.speed); try read(.intensity, \.intensity)
+        color = try c.decodeIfPresent(OmniColor.self, forKey: .color); accent = try c.decodeIfPresent(OmniColor.self, forKey: .accent); fill = try c.decodeIfPresent(OmniColor.self, forKey: .fill)
+    }
+
     /// `OmniConfig { $0.stroke = 2 }`
     public init(_ edit: (inout OmniConfig) -> Void) { edit(&self) }
 
-    var isSharp: Bool { roundness < 0.15 }
+    var isSharp: Bool { roundness < 0.15 || mono >= 0.5 }
     var lineCap: CGLineCap {
         switch cap { case .auto: isSharp ? .square : .round; case .round: .round; case .square: .square; case .butt: .butt }
     }

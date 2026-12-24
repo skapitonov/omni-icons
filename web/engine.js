@@ -9,6 +9,8 @@ export const defaults = Object.freeze({
   roundness: 1,           // 0 sharp, 1 as designed, 2 softest
   smoothing: 0.6,         // 0 circular corners, 1 continuous corners
   balance: 0,             // corner symmetry: 0 even, +1 / -1 leaf shapes on either diagonal
+  mono: 0,                // 0 as drawn, 1 redrawn like a monospaced technical typeface
+  cut: 0,                 // 0 corners are round, 1 corners are cut off straight
   cap: "auto",            // auto | round | square | butt
   gap: 1.25,              // clearance cut around overlapping parts
   color: "currentColor",
@@ -90,11 +92,13 @@ const nearest = (a, b) => b - 360 * Math.round((b - a) / 360);
 function blend(a, b, t) {
   return a.map((s, i) => s.dot
     ? { dot: s.dot.map((v, k) => lerp(v, b[i].dot[k], t)) }
-    : { z: s.z, v: s.v.map((p, j) => p.map((v, k) => lerp(v, b[i].v[j][k], t))) });
+    : { z: s.z, v: mixAll(s.v, b[i].v, t), ...(s.m && { m: mixAll(s.m, b[i].m, t), t: s.t }) });
 }
+const mixAll = (a, b, t) => a.map((p, j) => p.map((v, k) => lerp(v, b[j][k], t)));
 
 // ------------------------------------------------------------------ corners
-function corner(p, prev, next, cfg, keep, turn) {
+// `own` means nothing else rounds these two edges, so the corner may use all of them.
+function corner(p, prev, next, cfg, keep, turn, own = false) {
   let ax = prev[0] - p[0], ay = prev[1] - p[1], bx = next[0] - p[0], by = next[1] - p[1];
   const d1 = Math.hypot(ax, ay), d2 = Math.hypot(bx, by);
   const flat = keep ? { a: p, c1: p, c2: p, b: p } : null;
@@ -113,49 +117,97 @@ function corner(p, prev, next, cfg, keep, turn) {
   if (r < 0.001) return flat;
   // Acute corners may use less of their edges, so a play triangle stays a triangle however round it gets.
   const open = Math.max(0, Math.min(1, (theta - Math.PI / 3) / (Math.PI / 6)));
-  const tan = Math.tan(theta / 2), lim = Math.min(d1, d2) * (0.27 + 0.23 * open);
+  const tan = Math.tan(theta / 2), lim = Math.min(d1, d2) * (own ? 1 : 0.27 + 0.23 * open);
   const t = Math.min(r / tan, lim), rr = t * tan;
   const h0 = (4 / 3) * Math.tan((Math.PI - theta) / 4) * rr;
-  const d = Math.min(t * (1 + 0.6 * cfg.smoothing), lim);
+  const d = Math.min(t * (1 + 0.6 * cfg.smoothing * (1 - cfg.cut)), lim);
   const h = Math.min((d - t + 0.75 * h0) / 0.75, d), q = d - h;
-  return {
-    a: [p[0] + ax * d, p[1] + ay * d], c1: [p[0] + ax * q, p[1] + ay * q],
-    c2: [p[0] + bx * q, p[1] + by * q], b: [p[0] + bx * d, p[1] + by * d],
-  };
+  const a = [p[0] + ax * d, p[1] + ay * d], b = [p[0] + bx * d, p[1] + by * d];
+  return { a, b, c1: mix([p[0] + ax * q, p[1] + ay * q], mix(a, b, 1 / 3), cfg.cut), c2: mix([p[0] + bx * q, p[1] + by * q], mix(a, b, 2 / 3), cfg.cut) };
+}
+const mix = (a, b, t) => [lerp(a[0], b[0], t), lerp(a[1], b[1], t)];
+
+// ------------------------------------------------------------------ the mono axis
+// `m` is a second master of the drawing, made by tools/mono.py. Both are cut into the same pieces, traced, and mixed point by point.
+const tight = (r) => Math.min(r, 0.45 + 0.4 * r);
+const cellOf = (icon, cfg) => (cfg.mono && icon.cell ? icon.cell.map((c) => lerp(1, c, cfg.mono)) : [1, 1]);
+const cellMatrix = ([x, y]) => (x === 1 && y === 1 ? ID : [x, 0, 0, y, 12 - 12 * x, 12 - 12 * y]);
+
+function masters(s, cap) {
+  const a = [], b = []; let pen = [0, 0];
+  s.v.forEach((v, i) => {
+    const m = s.m[i];
+    if (v.length === 3) { a.push(v); b.push(m); pen = v; return; }
+    let c = [pen, [v[0], v[1]], [v[2], v[3]], [v[4], v[5]]], t0 = 0; pen = c[3];
+    for (let k = 0; k < m.length; k += 6) {
+      const t = (m[k] - t0) / (1 - t0); let head = c; t0 = m[k];
+      if (t < 1) {
+        const p = mix(c[0], c[1], t), q = mix(c[1], c[2], t), r = mix(c[2], c[3], t), x = mix(p, q, t), y = mix(q, r, t), z = mix(x, y, t);
+        head = [c[0], p, x, z]; c = [z, y, r, c[3]];
+      }
+      a.push([...head[1], ...head[2], ...head[3]]); b.push(m.slice(k + 1, k + 6));
+    }
+  });
+  // An end that stops on another stroke is pulled back by its cap.
+  const tuck = (p, next, k) => mix(p, next, Math.min(0.45, (k * cap) / Math.max(Math.hypot(next[0] - p[0], next[1] - p[1]), 1e-6)));
+  if (s.t) {
+    const n = b.length - 1, z = b[n], knee = z.length === 5;
+    if (s.t[0]) b[0] = [...tuck(b[0], b[1], s.t[0]), b[0][2]];
+    if (s.t[1]) { const q = tuck(tail(z), knee ? z : tail(b[n - 1]), s.t[1]); b[n] = knee ? [z[0], z[1], z[2], ...q] : [...q, z[2]]; }
+  }
+  return [a, b];
 }
 
 // Vertices with design radii -> path segments. `keep` emits every corner, so two poses share one command structure.
-function segments(subs, cfg, keep, turn = 0) {
-  const out = [];
-  for (const s of subs) {
-    let v = s.v, closed = !!s.z;
+function segments(subs, cfg, keep, turn = 0, cell = [1, 1]) {
+  return subs.flatMap((s) => {
+    const mono = cfg.mono;
     if (s.dot) {
-      const [x, y, r] = s.dot, q = r * (0.5 + (0.5 * cfg.stroke) / BASE);
-      v = [[x - q, y - q, q], [x + q, y - q, q], [x + q, y + q, q], [x - q, y + q, q]]; closed = true;
+      const [x, y, r] = s.dot, q = r * (0.5 + (0.5 * cfg.stroke) / BASE), a = q / cell[0], b = q / cell[1], c = q * lerp(1, 0.4, mono) * lerp(1, 0.6, cfg.cut);
+      return trace([[x - a, y - b, c], [x + a, y - b, c], [x + a, y + b, c], [x - a, y + b, c]], true, cfg, keep, turn);
     }
-    const n = v.length, end = (p) => (p.length === 3 ? p : [p[4], p[5], 0]);
-    const last = end(v[n - 1]);
-    const closing = closed && Math.hypot(last[0] - v[0][0], last[1] - v[0][1]) > 1e-3;
-    const at = (i) => {
-      if (v[i].length !== 3) return null;
-      const inc = i > 0 ? end(v[i - 1]) : closing ? last : null;
-      const out = i < n - 1 ? (v[i + 1].length === 3 ? v[i + 1] : null) : closing ? v[0] : null;
-      return inc && out ? corner(v[i], inc, out, cfg, keep, turn) : null;
-    };
-    const c0 = at(0);
-    let pen = c0 ? c0.b : v[0];
-    // Two corners that use up a whole edge leave a zero-length line between them; skip it.
-    const line = (p) => { const still = Math.hypot(p[0] - pen[0], p[1] - pen[1]) < 1e-6; pen = p; if (keep || !still) out.push(["L", p]); };
-    out.push(["M", pen]);
-    for (let i = 1; i < n; i++) {
-      const p = v[i];
-      if (p.length === 6) { out.push(["C", [p[0], p[1]], [p[2], p[3]], [p[4], p[5]]]); pen = [p[4], p[5]]; continue; }
-      const c = at(i);
-      if (c) { line(c.a); out.push(["C", c.c1, c.c2, c.b]); pen = c.b; } else line(p);
-    }
-    if (c0) { line(c0.a); out.push(["C", c0.c1, c0.c2, c0.b]); }
-    if (closed) out.push(["Z"]);
+    if (!(mono > 0)) return trace(s.v, !!s.z, cfg, keep, turn);
+    if (!s.m) return trace(s.v.map((v) => (v.length === 3 ? [v[0], v[1], lerp(v[2], tight(v[2]), mono)] : v)), !!s.z, cfg, keep, turn);
+    const [a, b] = masters(s, cfg.cap === "butt" ? 0 : cfg.stroke / 2), last = tail(a[a.length - 1]), closing = !!s.z && Math.hypot(last[0] - a[0][0], last[1] - a[0][1]) > 1e-3;
+    const from = trace(a, !!s.z, cfg, true, turn, closing, true), to = trace(b, !!s.z, cfg, true, turn, closing, true);
+    const out = from.map(([c, ...p], i) => [c, ...p.map((q, k) => mix(q, to[i][k + 1], mono))]);
+    return keep ? out : tidy(out);
+  });
+}
+
+// Where a vertex, knee or curve ends.
+const tail = (p) => (p.length === 3 ? p : [...p.slice(-2), 0]);
+
+// Drops lines and corners that have shrunk to a point.
+function tidy(segs) {
+  let pen = [0, 0];
+  return segs.filter(([c, ...p]) => { const still = (c === "L" || c === "C") && p.every((q) => Math.hypot(q[0] - pen[0], q[1] - pen[1]) < 1e-6); if (p.length) pen = p[p.length - 1]; return !still; });
+}
+
+function trace(v, closed, cfg, keep, turn, closing = null, wide = false) {
+  const out = [], n = v.length, last = tail(v[n - 1]);
+  closing ??= closed && Math.hypot(last[0] - v[0][0], last[1] - v[0][1]) > 1e-3;
+  const at = (i) => {
+    if (v[i].length !== 3) return null;
+    const inc = i > 0 ? tail(v[i - 1]) : closing ? last : null;
+    const next = i < n - 1 ? (v[i + 1].length === 3 ? v[i + 1] : null) : closing ? v[0] : null;
+    return inc && next ? corner(v[i], inc, next, cfg, keep, turn) : null;
+  };
+  const c0 = at(0);
+  let pen = c0 ? c0.b : v[0];
+  // Two corners that use up a whole edge leave a zero-length line between them; skip it.
+  const line = (p) => { const still = Math.hypot(p[0] - pen[0], p[1] - pen[1]) < 1e-6; pen = p; if (keep || !still) out.push(["L", p]); };
+  const turnAt = (c) => { line(c.a); out.push(["C", c.c1, c.c2, c.b]); pen = c.b; };
+  out.push(["M", pen]);
+  for (let i = 1; i < n; i++) {
+    const p = v[i], end = tail(p);
+    if (p.length === 6) { if (wide) line(pen); out.push(["C", [p[0], p[1]], [p[2], p[3]], end]); pen = end; if (wide) line(end); continue; }
+    if (p.length === 5) { turnAt(corner(p, tail(v[i - 1]), end, cfg, true, turn, true)); line(end); continue; }
+    const c = at(i);
+    if (c) turnAt(c); else line(p);
   }
+  if (c0) turnAt(c0);
+  if (closed) out.push(["Z"]);
   return out;
 }
 
@@ -183,9 +235,9 @@ function bend(segs, bends) {
 }
 
 // Parts are deformed here, not in the renderer, so a squashed shape keeps an even stroke.
-export function pathData(subs, cfg, keep = false, m = ID, bends = null, turn = 0) {
+export function pathData(subs, cfg, keep = false, m = ID, bends = null, turn = 0, cell = [1, 1]) {
   const P = (p) => `${n3(m[0] * p[0] + m[2] * p[1] + m[4])} ${n3(m[1] * p[0] + m[3] * p[1] + m[5])}`;
-  let segs = segments(subs, cfg, keep, turn);
+  let segs = segments(subs, cfg, keep, turn, cell);
   if (bends && bends.length) segs = bend(segs, bends);
   return segs.map(([c, ...p]) => c + p.map(P).join(" ")).join("");
 }
@@ -213,9 +265,9 @@ function layer(k, v, at) {
 export function resolve(icon, pose, config, opts = {}) {
   const cfg = { ...defaults, ...config }, keep = !!opts.keep, tracksOnly = !!opts.untransformed;
   const solid = cfg.variant === "solid", duo = cfg.variant === "duotone";
-  const index = Object.fromEntries(icon.parts.map((p, i) => [p.id, i]));
+  const index = Object.fromEntries(icon.parts.map((p, i) => [p.id, i])), cell = cellOf(icon, cfg), root = cellMatrix(cell);
   const state = icon.parts.map((p, i) => {
-    const st = { m: ID, grow: 1, gone: false, o: p.hidden ? 0 : 1, trim: 1, trim0: 0, fill: null, w: 1 }, bends = []; let turn = 0;
+    const st = { m: root, grow: 1, gone: false, o: p.hidden ? 0 : 1, trim: 1, trim0: 0, fill: null, w: 1 }, bends = []; let turn = 0;
     icon.tracks.forEach((t, k) => {
       if (!t.p.includes(p.id) || t.k === "d") return;
       let v = pose.vals[k];
@@ -231,7 +283,7 @@ export function resolve(icon, pose, config, opts = {}) {
       }
     });
     if (st.gone) st.o = 0;
-    st.d = pathData(pose.geo[i], cfg, keep, st.m, bends, turn);
+    st.d = pathData(pose.geo[i], cfg, keep, st.m, bends, turn, cell);
     return st;
   });
   const ops = [];
@@ -239,7 +291,7 @@ export function resolve(icon, pose, config, opts = {}) {
     const st = state[i], paint = p.accent ? "accent" : "color";
     const w = cfg.stroke * (p.thin ? cfg.detail : 1) * st.w * st.grow;
     const inside = p.clip || (!solid && (cfg.roundness > 1 || cfg.balance) && p.in);
-    const clip = Array.isArray(p.clip) ? { d: rectPath(p.clip) } : inside ? { d: state[index[inside]].d, of: inside } : null;
+    const clip = Array.isArray(p.clip) ? { d: rectPath(p.clip, root) } : inside ? { d: state[index[inside]].d, of: inside } : null;
     const base = { part: p.id, d: st.d, clip, erase: false, paint, alpha: st.o, t0: 0, t1: 1 };
     const stroke = (o) => {
       // trim0 ahead of trim is a gap that travels along the line: both ends of it are drawn.
@@ -275,11 +327,14 @@ export function resolve(icon, pose, config, opts = {}) {
   });
   return ops;
 }
-const rectPath = ([x, y, w, h]) => `M${x} ${y}L${x + w} ${y}L${x + w} ${y + h}L${x} ${y + h}Z`;
+const rectPath = ([x, y, w, h], [a, , , d, e, f]) => {
+  const [l, r] = [x, x + w].map((v) => n3(a * v + e)), [t, b] = [y, y + h].map((v) => n3(d * v + f));
+  return `M${l} ${t}L${r} ${t}L${r} ${b}L${l} ${b}Z`;
+};
 
 // ------------------------------------------------------------------ SVG tree
 export function strokeStyle(cfg) {
-  const sharp = cfg.roundness < 0.15;
+  const sharp = cfg.roundness < 0.15 || cfg.mono >= 0.5;
   return { cap: cfg.cap === "auto" ? (sharp ? "square" : "round") : cfg.cap, join: sharp ? "miter" : "round" };
 }
 const matrixText = (m) => (m.every((v, i) => Math.abs(v - ID[i]) < 1e-7) ? null : `matrix(${m.map((v) => Math.round(v * 1e5) / 1e5).join(" ")})`);
@@ -343,7 +398,7 @@ export function serialize(node) {
 }
 
 function hash(s) { let h = 5381; for (let i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0; return h.toString(36); }
-const uidFor = (icon, cfg, extra) => `o${hash([icon.id, extra, cfg.variant, n3(cfg.stroke), n3(cfg.roundness), n3(cfg.balance), n3(cfg.gap)].join("|"))}`;
+const uidFor = (icon, cfg, extra) => `o${hash([icon.id, extra, cfg.variant, n3(cfg.stroke), n3(cfg.roundness), n3(cfg.balance), n3(cfg.gap), ...(cfg.mono || cfg.cut ? [n3(cfg.mono), n3(cfg.cut)] : [])].join("|"))}`;
 
 export function svgOpen(cfg, label) {
   const st = strokeStyle(cfg), s = n3(cfg.size);
@@ -357,9 +412,11 @@ export function toSVG(icon, stateIndex = 0, config = {}, label = null) {
 }
 
 // ------------------------------------------------------------------ self-contained animated SVG
+const lean = (deg, k) => (k === 1 ? deg : (Math.atan(Math.tan((deg * Math.PI) / 180) * k) * 180) / Math.PI);
 // Every track is one <g> with one CSS animation, so tracks compose instead of overwriting each other.
 export function toAnimatedSVG(lib, icon, config = {}, { trigger = "loop", rest = 1100, label = null } = {}) {
   const cfg = { ...defaults, ...config }, uid = uidFor(icon, cfg, "a" + trigger);
+  const cell = cellOf(icon, cfg), [cx, cy] = cell, root = cellMatrix(cell), even = cx === 1 && cy === 1;
   const D = icon.dur / cfg.speed, looped = trigger === "loop";
   const seqLen = icon.states ? icon.states.length * (rest + D) : D + (looped ? rest : 0), span = morphSpan(icon);
   const timeline = (t) => {
@@ -382,7 +439,10 @@ export function toAnimatedSVG(lib, icon, config = {}, { trigger = "loop", rest =
   };
   const val0 = (t) => (t.v ? t.v[0] : 0);
   const css = [], dur = `${n3(seqLen / 1000)}s`, iter = looped || icon.states ? "infinite" : "1";
-  const prop = { x: (v) => `transform:translateX(${n3(v)}px)`, y: (v) => `transform:translateY(${n3(v)}px)`, rot: (v) => `transform:rotate(${n3(v)}deg)`, kx: (v) => `transform:skewX(${n3(v)}deg)`, ky: (v) => `transform:skewY(${n3(v)}deg)`, s: (v) => `transform:scale(${n3(v)})`, sx: (v) => `transform:scaleX(${n3(v)})`, sy: (v) => `transform:scaleY(${n3(v)})`, o: (v) => `opacity:${n3(v)}` };
+  const prop = { x: (v) => `transform:translateX(${n3(v * cx)}px)`, y: (v) => `transform:translateY(${n3(v * cy)}px)`,
+    // In a fitted cell a turn happens in the space of the drawing, so a shape that spins onto itself still does.
+    rot: (v) => (even ? `transform:rotate(${n3(v)}deg)` : `transform:scale(${n3(cx)},${n3(cy)}) rotate(${n3(v)}deg) scale(${n3(1 / cx)},${n3(1 / cy)})`),
+    kx: (v) => `transform:skewX(${n3(lean(v, cx / cy))}deg)`, ky: (v) => `transform:skewY(${n3(lean(v, cy / cx))}deg)`, s: (v) => `transform:scale(${n3(v)})`, sx: (v) => `transform:scaleX(${n3(v)})`, sy: (v) => `transform:scaleY(${n3(v)})`, o: (v) => `opacity:${n3(v)}` };
   const frames = (name, keys, fn) => {
     const body = keys.map(([ms, v], i) => {
       const e = keys[i + 1] && keys[i + 1][2], b = e && lib.eases[e];
@@ -399,7 +459,7 @@ export function toAnimatedSVG(lib, icon, config = {}, { trigger = "loop", rest =
   icon.tracks.forEach((t, k) => {
     if (t.k === "d") return;
     const keys = timeline(t), c = `${uid}t${k}`;
-    if (prop[t.k]) { css.push(frames(c, keys, prop[t.k])); rule(c, c, (t.at ? `transform-box:view-box;transform-origin:${t.at[0]}px ${t.at[1]}px;` : "") + (t.k === "o" && icon.parts.some((p) => t.p.includes(p.id) && p.hidden) ? "opacity:0;" : "")); }
+    if (prop[t.k]) { css.push(frames(c, keys, prop[t.k])); rule(c, c, (t.at ? `transform-box:view-box;transform-origin:${n3(t.at[0] * cx + root[4])}px ${n3(t.at[1] * cy + root[5])}px;` : "") + (t.k === "o" && icon.parts.some((p) => t.p.includes(p.id) && p.hidden) ? "opacity:0;" : "")); }
   });
   icon.parts.forEach((p, i) => {
     const mine = (k) => icon.tracks.find((t) => t.k === k && t.p.includes(p.id));
@@ -437,7 +497,7 @@ export function toAnimatedSVG(lib, icon, config = {}, { trigger = "loop", rest =
     if (bent.length) {
       const keys = sampled(bent.map(timeline));
       if (keys[keys.length - 1][0] < seqLen - 0.5) keys.push([seqLen, bent.map(() => 0), "l"]);
-      const path = (v) => pathData(p.g || p.gs[0], cfg, true, ID, bent.map((t, i) => [t.k, v[i], t.at[0], t.at[1]]));
+      const path = (v) => pathData(p.g || p.gs[0], cfg, true, root, bent.map((t, i) => [t.k, v[i], t.at[0], t.at[1]]), 0, cell);
       const attrs = { attributeName: "d", dur, repeatCount: looped || icon.states ? "indefinite" : "1", keyTimes: keys.map((q) => n3(Math.min(1, q[0] / seqLen))).join(";"), values: keys.map((q) => path(q[1])).join(";") };
       if (trigger === "hover" && !icon.states) attrs.begin = `${uid}.mouseenter`;
       return { tag: "animate", attrs };
@@ -445,7 +505,7 @@ export function toAnimatedSVG(lib, icon, config = {}, { trigger = "loop", rest =
     if (!p.gs) return null;
     const t = icon.tracks.find((q) => q.k === "d" && q.p.includes(p.id)) || { k: "d", w: [0, span, "io"] };
     const keys = timeline(t); keys.push([seqLen, 0, "l"]);
-    return { tag: "animate", attrs: { attributeName: "d", dur, repeatCount: "indefinite", calcMode: "spline", keyTimes: keys.map((q) => n3(Math.min(1, q[0] / seqLen) * 1) || 0).join(";"), keySplines: keys.slice(1).map((q) => lib.eases[q[2]].map((v) => Math.max(0, Math.min(1, v))).join(" ")).join(";"), values: keys.map((q) => pathData(p.gs[q[1]], cfg, true)).join(";") } };
+    return { tag: "animate", attrs: { attributeName: "d", dur, repeatCount: "indefinite", calcMode: "spline", keyTimes: keys.map((q) => n3(Math.min(1, q[0] / seqLen) * 1) || 0).join(";"), keySplines: keys.slice(1).map((q) => lib.eases[q[2]].map((v) => Math.max(0, Math.min(1, v))).join(" ")).join(";"), values: keys.map((q) => pathData(p.gs[q[1]], cfg, true, root, null, 0, cell)).join(";") } };
   };
   const wrap = (op, node) => {
     const i = icon.parts.findIndex((p) => p.id === op.part);

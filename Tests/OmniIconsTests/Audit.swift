@@ -101,7 +101,7 @@ struct Audit {
             if let d = sub.dot { return CGPoint(x: d[0], y: d[1]) }
             let v = sub.v ?? []; let xs = v.map { $0.count == 3 ? $0[0] : $0[4] }, ys = v.map { $0.count == 3 ? $0[1] : $0[5] }
             return CGPoint(x: (xs.min()! + xs.max()!) / 2, y: (ys.min()! + ys.max()!) / 2)
-        } }
+        } }.map { $0.applying(Engine.matrix(Engine.cell(icon, config))) }
         for start in 0..<(s * s) where !seen[start] {
             var stack = [start], n = 0, sx = 0, sy = 0; let ink = px[start]; seen[start] = true
             while let p = stack.popLast() {

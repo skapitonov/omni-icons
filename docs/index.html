@@ -49,7 +49,7 @@ const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.crea
 const panel = $("panel");
 const variant = el("select", { onchange: () => set("variant", variant.value) }, ...["outline", "duotone", "solid"].map((v) => el("option", { textContent: v })));
 panel.append(el("label", {}, "Variant", variant));
-for (const [k, name, min, max, step] of [["size", "Size", 16, 64, 1], ["stroke", "Stroke", .5, 3, .05], ["roundness", "Roundness", 0, 2, .05], ["smoothing", "Corner smoothing", 0, 1, .05], ["balance", "Corner symmetry", -1, 1, .05], ["speed", "Speed", .25, 2, .05], ["intensity", "Intensity", 0, 2, .05]]) {
+for (const [k, name, min, max, step] of [["mono", "Mono", 0, 1, .01], ["size", "Size", 16, 64, 1], ["stroke", "Stroke", .5, 3, .05], ["roundness", "Roundness", 0, 2, .05], ["smoothing", "Corner smoothing", 0, 1, .05], ["balance", "Corner symmetry", -1, 1, .05], ["cut", "Cut corners", 0, 1, .05], ["speed", "Speed", .25, 2, .05], ["intensity", "Intensity", 0, 2, .05]]) {
   const v = cfg[k] ?? defaults[k], o = el("output", { textContent: v }), i = el("input", { type: "range", min, max, step, value: v });
   i.oninput = () => { o.textContent = +i.value; set(k, +i.value); };
   panel.append(el("label", {}, name, o, i));

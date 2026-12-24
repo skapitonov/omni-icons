@@ -125,6 +125,7 @@ enum Engine {
             var out = s
             if let d = s.dot, let f = e.dot { out.dot = mix(d, f) }
             if let v = s.v, let w = e.v { out.v = zip(v, w).map(mix) }
+            if let m = s.m, let n = e.m { out.m = zip(m, n).map(mix) }
             return out
         }
     }
@@ -133,7 +134,8 @@ enum Engine {
 
     private struct Corner { let a, c1, c2, b: CGPoint }
 
-    private static func corner(_ p: [Double], _ prev: CGPoint, _ next: CGPoint, _ cfg: OmniConfig, _ keep: Bool, _ turn: Double) -> Corner? {
+    /// `own` means nothing else rounds these two edges, so the corner may use all of them.
+    private static func corner(_ p: [Double], _ prev: CGPoint, _ next: CGPoint, _ cfg: OmniConfig, _ keep: Bool, _ turn: Double, own: Bool = false) -> Corner? {
         let o = CGPoint(x: p[0], y: p[1])
         let flat = keep ? Corner(a: o, c1: o, c2: o, b: o) : nil
         var ax = prev.x - p[0], ay = prev.y - p[1], bx = next.x - p[0], by = next.y - p[1]
@@ -153,49 +155,133 @@ enum Engine {
         if r < 0.001 { return flat }
         // Acute corners may use less of their edges, so a play triangle stays a triangle however round it gets.
         let open = max(0, min(1, (theta - .pi / 3) / (.pi / 6)))
-        let tangent = tan(theta / 2), lim = min(d1, d2) * (0.27 + 0.23 * open)
+        let tangent = tan(theta / 2), lim = min(d1, d2) * (own ? 1 : 0.27 + 0.23 * open)
         let t = min(r / tangent, lim), rr = t * tangent
         let h0 = 4.0 / 3 * tan((.pi - theta) / 4) * rr
-        let d = min(t * (1 + 0.6 * cfg.smoothing), lim)
+        let d = min(t * (1 + 0.6 * cfg.smoothing * (1 - cfg.cut)), lim)
         let q = d - min((d - t + 0.75 * h0) / 0.75, d)
-        return Corner(a: CGPoint(x: p[0] + ax * d, y: p[1] + ay * d), c1: CGPoint(x: p[0] + ax * q, y: p[1] + ay * q),
-                      c2: CGPoint(x: p[0] + bx * q, y: p[1] + by * q), b: CGPoint(x: p[0] + bx * d, y: p[1] + by * d))
+        let a = CGPoint(x: p[0] + ax * d, y: p[1] + ay * d), b = CGPoint(x: p[0] + bx * d, y: p[1] + by * d)
+        return Corner(a: a, c1: mix(CGPoint(x: p[0] + ax * q, y: p[1] + ay * q), mix(a, b, 1.0 / 3), cfg.cut),
+                      c2: mix(CGPoint(x: p[0] + bx * q, y: p[1] + by * q), mix(a, b, 2.0 / 3), cfg.cut), b: b)
+    }
+
+    // MARK: The mono axis
+
+    // `m` is a second master of the drawing, made by tools/mono.py. Both are cut into the same pieces, traced, and mixed point by point.
+    private static func tight(_ r: Double) -> Double { min(r, 0.45 + 0.4 * r) }
+
+    /// How far the drawing is scaled to fill the shared cell.
+    static func cell(_ icon: OmniIconData, _ cfg: OmniConfig) -> CGSize {
+        guard cfg.mono != 0, let c = icon.cell else { return CGSize(width: 1, height: 1) }
+        return CGSize(width: lerp(1, c[0], cfg.mono), height: lerp(1, c[1], cfg.mono))
+    }
+
+    static func matrix(_ cell: CGSize) -> Matrix { about(Matrix(scaleX: cell.width, y: cell.height), 12, 12) }
+
+    private static func lerp(_ a: Double, _ b: Double, _ t: Double) -> Double { a + (b - a) * t }
+    private static func mix(_ a: CGPoint, _ b: CGPoint, _ t: Double) -> CGPoint { CGPoint(x: lerp(a.x, b.x, t), y: lerp(a.y, b.y, t)) }
+
+    private static func masters(_ v: [[Double]], _ m: [[Double]], _ held: [Double]?, cap: Double) -> ([[Double]], [[Double]]) {
+        var a: [[Double]] = [], b: [[Double]] = [], pen = CGPoint.zero
+        for (v, m) in zip(v, m) {
+            if v.count == 3 { a.append(v); b.append(m); pen = tail(v); continue }
+            var c = [pen, CGPoint(x: v[0], y: v[1]), CGPoint(x: v[2], y: v[3]), CGPoint(x: v[4], y: v[5])], t0 = 0.0
+            pen = c[3]
+            for k in stride(from: 0, to: m.count, by: 6) {
+                let t = (m[k] - t0) / (1 - t0); var head = c; t0 = m[k]
+                if t < 1 {
+                    let p = mix(c[0], c[1], t), q = mix(c[1], c[2], t), r = mix(c[2], c[3], t), x = mix(p, q, t), y = mix(q, r, t), z = mix(x, y, t)
+                    head = [c[0], p, x, z]; c = [z, y, r, c[3]]
+                }
+                a.append(head.dropFirst().flatMap { [$0.x, $0.y] }); b.append(Array(m[(k + 1)..<(k + 6)]))
+            }
+        }
+        // An end that stops on another stroke is pulled back by its cap.
+        func tuck(_ p: CGPoint, toward next: CGPoint, by k: Double) -> CGPoint { mix(p, next, min(0.45, k * cap / max(hypot(next.x - p.x, next.y - p.y), 1e-6))) }
+        if let held {
+            let n = b.count - 1
+            if held[0] > 0 { let q = tuck(tail(b[0]), toward: CGPoint(x: b[1][0], y: b[1][1]), by: held[0]); b[0] = [q.x, q.y, b[0][2]] }
+            if held[1] > 0 {
+                let knee = b[n].count == 5, q = tuck(tail(b[n]), toward: knee ? CGPoint(x: b[n][0], y: b[n][1]) : tail(b[n - 1]), by: held[1])
+                b[n] = knee ? [b[n][0], b[n][1], b[n][2], q.x, q.y] : [q.x, q.y, b[n][2]]
+            }
+        }
+        return (a, b)
     }
 
     /// Vertices with design radii to path segments. `keep` emits every corner so two poses share one structure.
-    static func segments(_ subs: [OmniIconData.Sub], _ cfg: OmniConfig, keep: Bool = false, turn: Double = 0) -> [Segment] {
-        var out: [Segment] = []
-        for s in subs {
-            var v = s.v ?? [], closed = s.z == 1
+    static func segments(_ subs: [OmniIconData.Sub], _ cfg: OmniConfig, keep: Bool = false, turn: Double = 0, cell: CGSize = CGSize(width: 1, height: 1)) -> [Segment] {
+        let mono = cfg.mono
+        return subs.flatMap { s -> [Segment] in
+            let closed = s.z == 1
             if let d = s.dot {
-                let (x, y) = (d[0], d[1]), q = d[2] * (0.5 + 0.5 * cfg.stroke / baseStroke)
-                v = [[x - q, y - q, q], [x + q, y - q, q], [x + q, y + q, q], [x - q, y + q, q]]; closed = true
+                let (x, y) = (d[0], d[1]), q = d[2] * (0.5 + 0.5 * cfg.stroke / baseStroke), a = q / cell.width, b = q / cell.height, c = q * lerp(1, 0.4, mono) * lerp(1, 0.6, cfg.cut)
+                return trace([[x - a, y - b, c], [x + a, y - b, c], [x + a, y + b, c], [x - a, y + b, c]], true, cfg, keep, turn)
             }
-            guard v.count > 1 else { continue }
-            let n = v.count
-            func end(_ i: Int) -> CGPoint { v[i].count == 3 ? CGPoint(x: v[i][0], y: v[i][1]) : CGPoint(x: v[i][4], y: v[i][5]) }
-            let last = end(n - 1), first = end(0)
-            let closing = closed && hypot(last.x - first.x, last.y - first.y) > 1e-3
-            func at(_ i: Int) -> Corner? {
-                guard v[i].count == 3 else { return nil }
-                let inc = i > 0 ? end(i - 1) : closing ? last : nil
-                let next = i < n - 1 ? (v[i + 1].count == 3 ? end(i + 1) : nil) : closing ? first : nil
-                guard let inc, let next else { return nil }
-                return corner(v[i], inc, next, cfg, keep, turn)
+            let v = s.v ?? []
+            guard v.count > 1 else { return [] }
+            guard mono > 0 else { return trace(v, closed, cfg, keep, turn) }
+            guard let m = s.m else { return trace(v.map { $0.count == 3 ? [$0[0], $0[1], lerp($0[2], tight($0[2]), mono)] : $0 }, closed, cfg, keep, turn) }
+            let (a, b) = masters(v, m, s.t, cap: cfg.cap == .butt ? 0 : cfg.stroke / 2), last = tail(a[a.count - 1]), first = tail(a[0]), closing = closed && hypot(last.x - first.x, last.y - first.y) > 1e-3
+            let out = zip(trace(a, closed, cfg, true, turn, closing: closing, wide: true), trace(b, closed, cfg, true, turn, closing: closing, wide: true)).map { p, q -> Segment in
+                switch (p, q) {
+                case (.move(let p), .move(let q)): .move(mix(p, q, mono))
+                case (.line(let p), .line(let q)): .line(mix(p, q, mono))
+                case (.curve(let a, let b, let c), .curve(let d, let e, let f)): .curve(mix(a, d, mono), mix(b, e, mono), mix(c, f, mono))
+                default: .close
+                }
             }
-            let c0 = at(0)
-            var pen = c0?.b ?? first
-            // Two corners that use up a whole edge leave a zero-length line between them; skip it.
-            func line(_ p: CGPoint) { if keep || hypot(p.x - pen.x, p.y - pen.y) >= 1e-6 { out.append(.line(p)) }; pen = p }
-            out.append(.move(pen))
-            for i in 1..<n {
-                let p = v[i]
-                if p.count == 6 { out.append(.curve(CGPoint(x: p[0], y: p[1]), CGPoint(x: p[2], y: p[3]), CGPoint(x: p[4], y: p[5]))); pen = end(i); continue }
-                if let c = at(i) { line(c.a); out.append(.curve(c.c1, c.c2, c.b)); pen = c.b } else { line(end(i)) }
-            }
-            if let c0 { line(c0.a); out.append(.curve(c0.c1, c0.c2, c0.b)) }
-            if closed { out.append(.close) }
+            return keep ? out : tidy(out)
         }
+    }
+
+    /// Where a vertex, knee or curve ends.
+    private static func tail(_ p: [Double]) -> CGPoint { p.count == 3 ? CGPoint(x: p[0], y: p[1]) : CGPoint(x: p[p.count - 2], y: p[p.count - 1]) }
+
+    /// Drops lines and corners that have shrunk to a point.
+    private static func tidy(_ path: [Segment]) -> [Segment] {
+        var pen = CGPoint.zero
+        func still(_ p: CGPoint) -> Bool { hypot(p.x - pen.x, p.y - pen.y) < 1e-6 }
+        return path.filter { s in
+            switch s {
+            case .move(let p): pen = p; return true
+            case .line(let p): defer { pen = p }; return !still(p)
+            case .curve(let a, let b, let p): defer { pen = p }; return !(still(a) && still(b) && still(p))
+            case .close: return true
+            }
+        }
+    }
+
+    private static func trace(_ v: [[Double]], _ closed: Bool, _ cfg: OmniConfig, _ keep: Bool, _ turn: Double, closing given: Bool? = nil, wide: Bool = false) -> [Segment] {
+        var out: [Segment] = []
+        let n = v.count, last = tail(v[n - 1]), first = tail(v[0])
+        let closing = given ?? (closed && hypot(last.x - first.x, last.y - first.y) > 1e-3)
+        func at(_ i: Int) -> Corner? {
+            guard v[i].count == 3 else { return nil }
+            let inc = i > 0 ? tail(v[i - 1]) : closing ? last : nil
+            let next = i < n - 1 ? (v[i + 1].count == 3 ? tail(v[i + 1]) : nil) : closing ? first : nil
+            guard let inc, let next else { return nil }
+            return corner(v[i], inc, next, cfg, keep, turn)
+        }
+        let c0 = at(0)
+        var pen = c0?.b ?? first
+        // Two corners that use up a whole edge leave a zero-length line between them; skip it.
+        func line(_ p: CGPoint) { if keep || hypot(p.x - pen.x, p.y - pen.y) >= 1e-6 { out.append(.line(p)) }; pen = p }
+        func round(_ c: Corner) { line(c.a); out.append(.curve(c.c1, c.c2, c.b)); pen = c.b }
+        out.append(.move(pen))
+        for i in 1..<n {
+            let p = v[i], end = tail(p)
+            if p.count == 6 {
+                if wide { line(pen) }
+                out.append(.curve(CGPoint(x: p[0], y: p[1]), CGPoint(x: p[2], y: p[3]), end)); pen = end
+                if wide { line(end) }
+            } else if p.count == 5 {
+                if let c = corner(p, tail(v[i - 1]), end, cfg, true, turn, own: true) { round(c) }
+                line(end)
+            } else if let c = at(i) { round(c) } else { line(end) }
+        }
+        if let c0 { round(c0) }
+        if closed { out.append(.close) }
         return out
     }
 
@@ -261,10 +347,11 @@ enum Engine {
 
     static func resolve(_ icon: OmniIconData, _ pose: Pose, _ cfg: OmniConfig, neutral: Bool = false) -> [PaintOp] {
         let solid = cfg.variant == .solid, duo = cfg.variant == .duotone
+        let cell = cell(icon, cfg), root = matrix(cell)
         var states: [PartState] = [], byID: [String: Int] = [:]
         for (i, p) in icon.parts.enumerated() {
             byID[p.id] = i
-            var st = PartState(), bends: [(k: OmniIconData.Property, v: Double, at: [Double])] = [], turn = 0.0
+            var st = PartState(m: root), bends: [(k: OmniIconData.Property, v: Double, at: [Double])] = [], turn = 0.0
             let animatedOpacity = icon.tracks.contains { $0.k == .o && $0.p.contains(p.id) }
             st.o = p.hidden != nil && !(neutral && animatedOpacity) ? 0 : 1
             for (k, t) in icon.tracks.enumerated() where t.p.contains(p.id) && t.k != .d {
@@ -286,7 +373,7 @@ enum Engine {
             }
             if st.gone { st.o = 0 }
             // Parts are transformed here, not in the renderer, so a squashed shape keeps an even stroke.
-            st.path = bend(segments(pose.geo[i], cfg, keep: neutral, turn: turn), bends).map { $0.applying(st.m) }
+            st.path = bend(segments(pose.geo[i], cfg, keep: neutral, turn: turn, cell: cell), bends).map { $0.applying(st.m) }
             states.append(st)
         }
         var ops: [PaintOp] = []
@@ -296,7 +383,9 @@ enum Engine {
             var clip: (path: [Segment], part: String?)?
             let trims = !solid && (cfg.roundness > 1 || cfg.balance != 0)
             switch p.clip ?? (trims ? p.inside.map { .part($0) } : nil) {
-            case .rect(let r): clip = ([.move(CGPoint(x: r[0], y: r[1])), .line(CGPoint(x: r[0] + r[2], y: r[1])), .line(CGPoint(x: r[0] + r[2], y: r[1] + r[3])), .line(CGPoint(x: r[0], y: r[1] + r[3])), .close], nil)
+            case .rect(let r): 
+                let box: [Segment] = [.move(CGPoint(x: r[0], y: r[1])), .line(CGPoint(x: r[0] + r[2], y: r[1])), .line(CGPoint(x: r[0] + r[2], y: r[1] + r[3])), .line(CGPoint(x: r[0], y: r[1] + r[3])), .close]
+                clip = (box.map { $0.applying(root) }, nil)
             case .part(let id): if let j = byID[id], j < states.count { clip = (states[j].path, id) }
             case nil: break
             }

@@ -103,8 +103,8 @@ public enum OmniSVG {
 
     private static func uid(_ icon: OmniIconData, _ c: OmniConfig, _ extra: String) -> String {
         var h: UInt32 = 5381
-        let key = [icon.id, extra, c.variant.rawValue, n(c.stroke), n(c.roundness), n(c.balance), n(c.gap)].joined(separator: "|")
-        for u in key.utf16 { h = (h &* 33) ^ UInt32(u) }
+        let key = [icon.id, extra, c.variant.rawValue, n(c.stroke), n(c.roundness), n(c.balance), n(c.gap)] + (c.mono != 0 || c.cut != 0 ? [n(c.mono), n(c.cut)] : [])
+        for u in key.joined(separator: "|").utf16 { h = (h &* 33) ^ UInt32(u) }
         return "o" + String(h, radix: 36)
     }
 
@@ -175,7 +175,7 @@ public enum OmniSVG {
         let id = uid(icon, c, "a" + trigger.rawValue), span = icon.dur / c.speed, count = icon.states?.count ?? 0
         let total = count > 0 ? Double(count) * (rest + span) : span + (trigger == .loop ? rest : 0)
 
-        let change = Engine.morphSpan(icon)
+        let change = Engine.morphSpan(icon), cell = Engine.cell(icon, c), root = Engine.matrix(cell), cx = cell.width, cy = cell.height
         func timeline(_ t: OmniIconData.Track) -> [Key] {
             if let keys = t.t?.map({ ($0.ms / c.speed, Engine.amplify(t, $0.value, c.intensity), $0.ease) as Key }) {
                 if count == 0 { return keys }
@@ -212,11 +212,12 @@ public enum OmniSVG {
         }
         func declaration(_ k: OmniIconData.Property) -> ((Double) -> String)? {
             switch k {
-            case .x: { "transform:translateX(\(n($0))px)" }
-            case .y: { "transform:translateY(\(n($0))px)" }
-            case .rot: { "transform:rotate(\(n($0))deg)" }
-            case .kx: { "transform:skewX(\(n($0))deg)" }
-            case .ky: { "transform:skewY(\(n($0))deg)" }
+            case .x: { "transform:translateX(\(n($0 * cx))px)" }
+            case .y: { "transform:translateY(\(n($0 * cy))px)" }
+            // In a fitted cell a turn happens in the space of the drawing, so a shape that spins onto itself still does.
+            case .rot: { cx == 1 && cy == 1 ? "transform:rotate(\(n($0))deg)" : "transform:scale(\(n(cx)),\(n(cy))) rotate(\(n($0))deg) scale(\(n(1 / cx)),\(n(1 / cy)))" }
+            case .kx: { "transform:skewX(\(n(lean($0, cx / cy)))deg)" }
+            case .ky: { "transform:skewY(\(n(lean($0, cy / cx)))deg)" }
             case .s: { "transform:scale(\(n($0)))" }
             case .sx: { "transform:scaleX(\(n($0)))" }
             case .sy: { "transform:scaleY(\(n($0)))" }
@@ -244,7 +245,7 @@ public enum OmniSVG {
             guard let body = declaration(t.k) else { continue }
             let cls = "\(id)t\(k)"
             frames(cls, timeline(t), body)
-            let origin = t.at.map { "transform-box:view-box;transform-origin:\(n($0[0]))px \(n($0[1]))px;" } ?? ""
+            let origin = t.at.map { "transform-box:view-box;transform-origin:\(n($0[0] * cx + root.tx))px \(n($0[1] * cy + root.ty))px;" } ?? ""
             rule(cls, origin + (t.k == .o && icon.parts.contains { t.p.contains($0.id) && $0.hidden != nil } ? "opacity:0;" : ""))
         }
         for (i, p) in icon.parts.enumerated() {
@@ -271,11 +272,11 @@ public enum OmniSVG {
             if !bent.isEmpty {
                 var keys = sampled(bent.map(timeline))
                 if let last = keys.last, last.ms < total - 0.5 { keys.append((total, bent.map { _ in 0 }, "l")) }
-                let base = Engine.segments(p.g ?? p.gs?[0] ?? [], c, keep: true)
+                let base = Engine.segments(p.g ?? p.gs?[0] ?? [], c, keep: true, cell: cell)
                 var attrs: [(String, String?)] = [
                     ("attributeName", "d"), ("dur", "\(n(total / 1000))s"), ("repeatCount", trigger == .loop || count > 0 ? "indefinite" : "1"),
                     ("keyTimes", keys.map { n(min(1, $0.ms / total)) }.joined(separator: ";")),
-                    ("values", keys.map { k in data(Engine.bend(base, bent.enumerated().map { ($1.k, k.value[$0], $1.at ?? [0, 0]) })) }.joined(separator: ";")),
+                    ("values", keys.map { k in data(Engine.bend(base, bent.enumerated().map { ($1.k, k.value[$0], $1.at ?? [0, 0]) }).map { $0.applying(root) }) }.joined(separator: ";")),
                 ]
                 if trigger == .hover, count == 0 { attrs.append(("begin", "\(id).mouseenter")) }
                 return Node(tag: "animate", attrs: attrs)
@@ -291,7 +292,7 @@ public enum OmniSVG {
                 ("attributeName", "d"), ("dur", "\(n(total / 1000))s"), ("repeatCount", "indefinite"), ("calcMode", "spline"),
                 ("keyTimes", keys.map { n(min(1, $0.ms / total)) }.joined(separator: ";")),
                 ("keySplines", keys.dropFirst().map { Engine.ease($0.ease).map { plain(max(0, min(1, $0))) }.joined(separator: " ") }.joined(separator: ";")),
-                ("values", keys.map { data(Engine.segments(gs[Int($0.value)], c, keep: true)) }.joined(separator: ";")),
+                ("values", keys.map { data(Engine.segments(gs[Int($0.value)], c, keep: true, cell: cell).map { $0.applying(root) }) }.joined(separator: ";")),
             ])
         }
         func has(_ k: OmniIconData.Property, _ part: String) -> Bool { icon.tracks.contains { $0.k == k && $0.p.contains(part) } }
@@ -319,6 +320,9 @@ public enum OmniSVG {
         if trigger == .hover, icon.parts.contains(where: { !bends($0).isEmpty }) { head = head.replacingOccurrences(of: "<svg ", with: "<svg id=\"\(id)\" ") }
         return head + "<style>" + css.joined() + "@media(prefers-reduced-motion:reduce){[class^=\"\(id)\"]{animation:none!important}}</style>" + nodes.map(\.text).joined() + "</svg>"
     }
+
+    /// A lean of `deg` seen in a cell `k` times as wide as it is tall.
+    private static func lean(_ deg: Double, _ k: Double) -> Double { k == 1 ? deg : atan(tan(deg * .pi / 180) * k) * 180 / .pi }
 
     private static func plain(_ v: Double) -> String { v == v.rounded() ? String(Int(v)) : String(v) }
 }

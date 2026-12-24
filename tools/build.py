@@ -9,11 +9,12 @@ The .omni format is documented in docs/AUTHORING.md.
 import json, math, re, sys, collections
 from pathlib import Path
 
+import mono
 import motion
 from motion import REST, SHAPES, NEEDS_ORIGIN
 
 ROOT = Path(__file__).resolve().parent.parent
-VERSION = "1.3.0"
+VERSION = "1.4.0"
 K = 0.5522847498
 
 # Arrival curves: the ease on a keyframe shapes the segment that ends there.
@@ -99,19 +100,20 @@ class PathParser:
 
     def arc(self, cx, cy, r, a0, a1, ry=None):
         ry = r if ry is None else ry
-        n = max(1, math.ceil(abs(a1 - a0) / 90 - 1e-6)); step = math.radians((a1 - a0) / n)
-        h = 4 / 3 * math.tan(step / 4)
         pt = lambda a: (cx + r * math.sin(a), cy - ry * math.cos(a))
         tg = lambda a: (r * math.cos(a), ry * math.sin(a))
-        a = math.radians(a0); p = pt(a)
+        p = pt(math.radians(a0))
         if self.cur is None:
             self.start(*p)
         elif math.dist(p, (self.x, self.y)) > 1e-3:
             self.line(*p, 0)
-        for _ in range(n):
-            b = a + step; p, q, u, w = pt(a), pt(b), tg(a), tg(b)
+        # Cut at the compass points, where the arc runs level or upright: that is where a corner may grow (see mono.py).
+        lo, hi = min(a0, a1), max(a0, a1)
+        stops = [lo, *(90 * k for k in range(math.ceil(lo / 90), math.floor(hi / 90) + 1) if lo + 4 < 90 * k < hi - 4), hi]
+        if a1 < a0: stops.reverse()
+        for a, b in zip(stops, stops[1:]):
+            a, b = math.radians(a), math.radians(b); h = 4 / 3 * math.tan((b - a) / 4); p, q, u, w = pt(a), pt(b), tg(a), tg(b)
             self.curve(p[0] + h * u[0], p[1] + h * u[1], q[0] - h * w[0], q[1] - h * w[1], *q)
-            a = b
 
     def svg_arc(self, r, large, sweep, x, y):
         x0, y0 = self.x, self.y; d = math.dist((x0, y0), (x, y)); r = max(r, d / 2 + 1e-9)
@@ -244,6 +246,16 @@ def parse_file(path):
         if s[0] == ":": ic["about"] = s[1:].strip(); continue
         if s[0] == "=": ic["states"] = s[1:].split(); continue
         if s[0] == "*": ic["_verbs"] = 1; motion.expand(ic, s[1:].strip(), f"{where} {ic['id']}", errors); continue
+        if s[0] == "~":
+            pid, _, rows = s[1:].strip().partition(" ")
+            if pid == "cell": ic["_cell"] = [float(n) for n in rows.split()]; continue
+            pid, _, k = pid.partition("/")
+            p = next((p for p in ic["parts"] if p["id"] == pid), None); g = p and (p["gs"][int(k or 0)] if "gs" in p else p["g"])
+            try: hand = mono.by_hand(rows)
+            except ValueError: hand = []
+            if not g or len(g) != 1 or [len(r) == 3 for r in hand] != [len(v) == 3 for v in g[0]["v"]]: errors.append(f"{where} {ic['id']}: ~ {pid} needs one entry for each vertex and curve of a single subpath")
+            else: g[0]["_m"] = hand
+            continue
         if s[0] == ">": parse_track(ic, s[1:].strip(), f"{where} {ic['id']}"); continue
         m = re.match(r"(\S+)\s+(\S+)\s+(.*)$", s)
         if not m: errors.append(f"{where}: cannot read {s!r}"); continue
@@ -374,6 +386,8 @@ def main():
     for f in sorted((ROOT / "icons").glob("*.omni")):
         c, i = parse_file(f); cats.append(c); icons += i
     for ic in icons: trim_to_bodies(ic); sharpen_joints(ic); motion.order(ic); motion.centre_spins(ic); motion.lead_out(ic); validate(ic)
+    if not errors:
+        for ic in icons: mono.cast(ic, rnd)
     seen = collections.Counter()
     for ic in icons:
         for n in [ic["id"]] + ic.get("states", []): seen[n] += 1

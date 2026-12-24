@@ -5,7 +5,7 @@ Icons live in `icons/*.omni`, one file per category. The first line is `# id | T
 ```bash
 python3 tools/build.py          # validates, then writes the JSON, JS and Swift names
 swift build && .build/debug/omni strip --out strip.png my-icon   # look at every frame
-swift build && .build/debug/omni sheet --out sheet.png my-icon   # outline, duotone, solid
+swift build && .build/debug/omni sheet --out sheet.png my-icon   # outline, duotone, solid; add --mono 1 --cut 1
 swift test                      # engines agree, gestures land on rest, drawings have no stray marks
 .build/debug/omni svg --out svg # refresh the static files
 ```
@@ -114,6 +114,19 @@ Add `!` (`rot!@12,12`) when the amount must not scale with intensity, such as a 
 The tests watch every icon at 60 frames a second, in all three styles and at sharp, soft and uneven corners. They fail if a part blinks or jumps, if the icon leaves its canvas, or if it barely moves.
 
 The build refuses a gesture that does not end at rest, and warns when two icons share the same choreography. The motion should be something only this object could do.
+
+## The mono master
+
+Every icon has a second drawing, which `mono` blends towards. `tools/mono.py` makes it at build time: arcs and curves become straight runs that meet in a knee, corners tighten, ends that touch a curve follow it, and the icon is squeezed towards a shared cell. You rarely need to do anything. Look at `omni sheet --mono 1 --cut 0` and `--cut 1`, and step in only where it is clumsy:
+
+```
+~ moon 19.9,13.6 14.4,21.25~2.2>11,21.25 2.75,21.25~3.4>2.75,13
+~ cell 0.96 1
+```
+
+`~ part` takes one entry for each point of the part's path, in order: `x,y~r` for a corner, `knee~r>end` for a curve, with `+` between knees when a curve needs several. A path shorthand such as `O` or `G` is one curve per quarter, cut at the compass points. In a morph set, `~ part/1` is the drawing of the second state. `~ cell x y` sets the squeeze by hand, for icons whose parts would otherwise get too close.
+
+A shape that spins by less than a quarter turn will not land on itself once it is boxed. Give such a gesture a turn of 90, 180 or 360 degrees.
 
 ## Morph sets
 
