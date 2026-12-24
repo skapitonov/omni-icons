@@ -14,6 +14,8 @@ export interface OmniConfig {
   smoothing?: number;
   /** 0 as drawn, 1 redrawn like a monospaced technical typeface. */
   mono?: number;
+  /** 0 as drawn, 1 as if written with a broad nib: thick and thin strokes, flared ends, pointed corners. */
+  serif?: number;
   /** 0 corners are round, 1 corners are cut off straight. */
   cut?: number;
   /** Corner symmetry, -1...1. 0 is even; the ends round one diagonal and sharpen the other. */

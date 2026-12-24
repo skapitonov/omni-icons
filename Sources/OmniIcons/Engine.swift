@@ -38,6 +38,10 @@ struct PaintOp: Sendable {
     var t0 = 0.0, t1 = 1.0
     /// Fill opacity is driven by a track (animated SVG only).
     var tracked = false
+    /// Drawn in the space of the pen; see `Engine.nib`.
+    var nib = false
+    /// The wedges on the ends of a line.
+    var ends = false
 
     var isDashed: Bool { mode == .stroke && t1 - t0 < 0.999 && alpha > 0 }
 }
@@ -78,11 +82,14 @@ enum Engine {
         t.fix != nil || !(t.k.isTransform || t.k.isBend) ? v : t.k.rest + (v - t.k.rest) * intensity
     }
 
-    static func gesture(_ icon: OmniIconData, at ms: Double, intensity: Double = 1) -> Pose {
-        var pose = rest(icon)
-        guard icon.states == nil, ms > 0, ms < icon.dur else { return pose }
-        pose.vals = icon.tracks.map { t in
-            t.t.map { keys in amplify(t, value(keys.map { ($0.ms, $0.value, $0.ease) }, at: ms), intensity) }
+    /// A morph set may have a gesture of its own, which performs without leaving its state.
+    static func gesture(_ icon: OmniIconData, state: Int = 0, at ms: Double, intensity: Double = 1) -> Pose {
+        var pose = rest(icon, state: state)
+        guard icon.states == nil || icon.solo != nil, ms > 0, ms < icon.playDuration else { return pose }
+        pose.vals = icon.tracks.indices.map { i in
+            let t = icon.tracks[i]
+            if icon.states != nil, t.g == nil { return pose.vals[i] }
+            return t.t.map { keys in amplify(t, value(keys.map { ($0.ms, $0.value, $0.ease) }, at: ms), intensity) }
         }
         return pose
     }
@@ -103,7 +110,7 @@ enum Engine {
             vals: icon.tracks.indices.map { i in
                 let t = icon.tracks[i]
                 if let keys = t.t {
-                    return amplify(t, value(keys.map { ($0.ms, $0.value, $0.ease) }, at: ms), intensity) + ((from.vals[i] ?? t.k.rest) - t.k.rest) * max(0, 1 - ms / 140)
+                    return (t.g != nil ? t.k.rest : amplify(t, value(keys.map { ($0.ms, $0.value, $0.ease) }, at: ms), intensity)) + ((from.vals[i] ?? t.k.rest) - t.k.rest) * max(0, 1 - ms / 140)
                 }
                 guard let a = from.vals[i], var b = target.vals[i], let w = icon.tracks[i].w else { return nil }
                 // Turn the short way round: 270 to 0 is a quarter turn, not three.
@@ -126,6 +133,8 @@ enum Engine {
             if let d = s.dot, let f = e.dot { out.dot = mix(d, f) }
             if let v = s.v, let w = e.v { out.v = zip(v, w).map(mix) }
             if let m = s.m, let n = e.m { out.m = zip(m, n).map(mix) }
+            if s.t != nil || e.t != nil { out.t = mix(s.t ?? [0, 0], e.t ?? [0, 0]) }
+            if s.e != nil || e.e != nil { out.e = mix(s.e ?? [1, 1], e.e ?? [1, 1]) }
             return out
         }
     }
@@ -144,7 +153,7 @@ enum Engine {
         ax /= d1; ay /= d1; bx /= d2; by /= d2
         let theta = acos(max(-1, min(1, ax * bx + ay * by)))
         if theta < 0.02 || theta > .pi - 0.02 { return flat }
-        var r = p[2] * cfg.roundness
+        var r = p[2] * cfg.roundness * (1 - 0.8 * cfg.serif)
         if cfg.balance != 0 {
             // Which diagonal a corner is on is judged on screen, so a shape that spins onto itself lands on the drawing it left.
             let ux = -(ax + bx), uy = -(ay + by), h = hypot(ux, uy), l = h == 0 ? 1 : h, c = cos(turn), s = sin(turn)
@@ -215,9 +224,16 @@ enum Engine {
         return subs.flatMap { s -> [Segment] in
             let closed = s.z == 1
             if let d = s.dot {
-                let (x, y) = (d[0], d[1]), q = d[2] * (0.5 + 0.5 * cfg.stroke / baseStroke), a = q / cell.width, b = q / cell.height, c = q * lerp(1, 0.4, mono) * lerp(1, 0.6, cfg.cut)
-                return trace([[x - a, y - b, c], [x + a, y - b, c], [x + a, y + b, c], [x - a, y + b, c]], true, cfg, keep, turn)
+                // A dot is a square whose corners are as round as it is wide. A nib set down at an angle leaves a diamond.
+                let q = d[2] * (0.5 + 0.5 * cfg.stroke / baseStroke), c = q * lerp(1, 0.4, mono) * lerp(1, 0.6, cfg.cut)
+                let u = q * cos(cfg.serif * .pi / 4), v = q * sin(cfg.serif * .pi / 4)
+                func at(_ p: Double, _ w: Double) -> [Double] { [d[0] + p / cell.width, d[1] + w / cell.height, c] }
+                return trace([at(v - u, -u - v), at(u + v, v - u), at(u - v, u + v), at(-u - v, u - v)], true, cfg, keep, turn)
             }
+            return cfg.serif > 0 && closed && s.q == nil ? sag(line(s), cfg.serif, keep) : line(s)
+        }
+        func line(_ s: OmniIconData.Sub) -> [Segment] {
+            let closed = s.z == 1
             let v = s.v ?? []
             guard v.count > 1 else { return [] }
             guard mono > 0 else { return trace(v, closed, cfg, keep, turn) }
@@ -233,6 +249,82 @@ enum Engine {
             }
             return keep ? out : tidy(out)
         }
+    }
+
+    /// The straight sides of a closed shape give a little, which draws its corners out to points.
+    private static func sag(_ path: [Segment], _ serif: Double, _ keep: Bool) -> [Segment] {
+        var area = 0.0, pen = CGPoint.zero, start = CGPoint.zero, lo = CGPoint(x: 99, y: 99), hi = CGPoint(x: -99, y: -99)
+        func see(_ p: CGPoint) { lo = CGPoint(x: min(lo.x, p.x), y: min(lo.y, p.y)); hi = CGPoint(x: max(hi.x, p.x), y: max(hi.y, p.y)); pen = p }
+        for s in path {
+            switch s {
+            case .move(let p): start = p; see(p)
+            case .line(let p), .curve(_, _, let p): area += pen.x * p.y - pen.y * p.x; see(p)
+            case .close: break
+            }
+        }
+        area += pen.x * start.y - pen.y * start.x
+        let most = min(0.6, 0.035 * abs(area) / max(1e-6, hypot(hi.x - lo.x, hi.y - lo.y))) // thin shapes give less
+        var out: [Segment] = []
+        func line(_ p: CGPoint) {
+            let a = pen, dx = p.x - a.x, dy = p.y - a.y, l = hypot(dx, dy), d = l < 1e-6 ? 0 : (area < 0 ? 1 : -1) * serif * min(most, 0.055 * max(0, l - 1.2)) * (4.0 / 3) / l
+            func by(_ t: Double) -> CGPoint { CGPoint(x: a.x + dx * t + dy * d, y: a.y + dy * t - dx * d) }
+            out.append(d != 0 || keep ? .curve(by(1.0 / 3), by(2.0 / 3), p) : .line(p)); pen = p
+        }
+        for s in path {
+            switch s {
+            case .line(let p): line(p)
+            case .close: if hypot(pen.x - start.x, pen.y - start.y) > 1e-3 { line(start) }; out.append(s)
+            case .move(let p), .curve(_, _, let p): out.append(s); pen = p
+            }
+        }
+        return out
+    }
+
+    // MARK: The serif axis
+
+    // The pen is an ellipse held at an angle. Strokes are drawn in the pen's own space, where it is round, and mapped back.
+    static func heavy(_ serif: Double) -> Double { 1 + 0.3 * serif }
+
+    static func nib(_ serif: Double, inverse: Bool = false) -> Matrix {
+        let q = (1 - 0.55 * serif) / heavy(serif), k = inverse ? 1 / q : q, angle = -25 * Double.pi / 180, c = cos(angle), s = sin(angle)
+        return Matrix(c * c + k * s * s, (1 - k) * c * s, (1 - k) * c * s, s * s + k * c * c, 0, 0)
+    }
+
+    /// How far the wedges on both ends of a line have grown while it is being drawn: they need some line to stand on, and its true end.
+    static func wedges(_ t0: Double, _ t1: Double) -> (Double, Double) {
+        func at(_ v: Double, _ n: Double) -> Double { max(0, min(1, v / n)) }
+        return t0 > t1 + 1e-6 ? (at(t1, 0.3), at(1 - t0, 0.3)) : ((1 - at(t0, 0.2)) * at(t1 - t0, 0.3), (1 - at(1 - t1, 0.2)) * at(t1 - t0, 0.3))
+    }
+
+    /// Wedges on the free ends of open lines. `shown` fades the first and the last end while a line is being drawn.
+    static func serifs(_ path: [Segment], _ subs: [OmniIconData.Sub], width w: Double, serif: Double, shown: (Double, Double) = (1, 1)) -> [Segment] {
+        let pen = nib(serif), W = w * heavy(serif)
+        var runs: [(points: [CGPoint], closed: Bool)] = [], out: [Segment] = []
+        for s in path {
+            switch s {
+            case .move(let p): runs.append(([p], false))
+            case .line(let p): runs[runs.count - 1].points.append(p)
+            case .curve(let a, let b, let p): runs[runs.count - 1].points += [a, b, p]
+            case .close: runs[runs.count - 1].closed = true
+            }
+        }
+        /// Half the width of the pen, measured along a direction.
+        func reach(_ x: Double, _ y: Double) -> Double { hypot(pen.a * x + pen.b * y, pen.c * x + pen.d * y) * W / 2 }
+        for (i, run) in runs.enumerated() where !run.closed && i < subs.count && subs[i].v != nil {
+            let pts = run.points, z = pts.count - 1
+            let seam = hypot(pts[z].x - pts[0].x, pts[z].y - pts[0].y) < 0.1
+            for end in 0...1 {
+                let k = seam ? 0 : serif * (subs[i].e?[end] ?? 1) * (end == 0 ? shown.0 : shown.1)
+                let e = pts[end == 1 ? z : 0], others = end == 1 ? pts.reversed().dropFirst() : pts.dropFirst()
+                let from = others.first { hypot($0.x - e.x, $0.y - e.y) > 0.02 } ?? CGPoint(x: e.x - 1, y: e.y)
+                let l = hypot(e.x - from.x, e.y - from.y), dx = (e.x - from.x) / l, dy = (e.y - from.y) / l
+                let h = reach(-dy, dx) * 0.98, tip = reach(dx, dy) * min(1, k * 12), back = -2.2 * W * k, wide = h + 0.9 * W * k
+                func at(_ a: Double, _ b: Double) -> CGPoint { CGPoint(x: e.x + dx * a - dy * b, y: e.y + dy * a + dx * b) }
+                out += [.move(at(back, h)), .curve(at(back * 0.35, h), at(tip - 0.2 * W * k, h + (wide - h) * 0.35), at(tip + 0.16 * W * k, wide)), .line(at(tip, 0)),
+                        .line(at(tip + 0.16 * W * k, -wide)), .curve(at(tip - 0.2 * W * k, -h - (wide - h) * 0.35), at(back * 0.35, -h), at(back, -h)), .close]
+            }
+        }
+        return out
     }
 
     /// Where a vertex, knee or curve ends.
@@ -377,11 +469,12 @@ enum Engine {
             states.append(st)
         }
         var ops: [PaintOp] = []
+        let pen = nib(cfg.serif, inverse: true)
         for (i, p) in icon.parts.enumerated() {
             let st = states[i], paint: PaintOp.Paint = p.accent != nil ? .accent : .color
             let w = cfg.stroke * (p.thin != nil ? cfg.detail : 1) * st.w * st.grow
             var clip: (path: [Segment], part: String?)?
-            let trims = !solid && (cfg.roundness > 1 || cfg.balance != 0)
+            let trims = !solid && (cfg.roundness > 1 || cfg.balance != 0 || cfg.serif > 0)
             switch p.clip ?? (trims ? p.inside.map { .part($0) } : nil) {
             case .rect(let r): 
                 let box: [Segment] = [.move(CGPoint(x: r[0], y: r[1])), .line(CGPoint(x: r[0] + r[2], y: r[1])), .line(CGPoint(x: r[0] + r[2], y: r[1] + r[3])), .line(CGPoint(x: r[0], y: r[1] + r[3])), .close]
@@ -396,7 +489,14 @@ enum Engine {
                 op.t0 = st.trim0; op.t1 = st.trim
                 if op.t0 > op.t1 + 1e-6 { if op.t1 < 0.002 { op.t1 = 1 } else if op.t0 > 0.998 { op.t0 = 0 } }
                 if abs(op.t1 - op.t0) < 0.002 { op.alpha = 0 }
+                guard cfg.serif > 0 else { ops.append(op); return }
+                if width != nil { op.width += w * 0.3 * cfg.serif; ops.append(op); return }
+                op.nib = true; op.width = w * heavy(cfg.serif); op.path = op.path.map { $0.applying(pen) }
                 ops.append(op)
+                guard pose.geo[i].contains(where: { $0.v != nil && $0.z != 1 }) else { return }
+                var ends = base; ends.erase = erase; ends.ends = true; ends.alpha = op.alpha
+                ends.path = serifs(st.path, pose.geo[i], width: w, serif: cfg.serif, shown: wedges(op.t0, op.t1))
+                ops.append(ends)
             }
             func fill(alpha: Double? = nil, paint: PaintOp.Paint? = nil, erase: Bool = false, tracked: Bool = false) {
                 var op = base; op.alpha = alpha ?? st.o; op.paint = paint ?? base.paint; op.erase = erase; op.tracked = tracked

@@ -42,7 +42,7 @@ export function search(query) {
 
 const need = (name) => { const f = byName.get(name); if (!f) throw new Error(`Omni Icons: no icon named "${name}"`); return f; };
 export const toSVG = (name, config = {}, label) => { const f = need(name); return E.toSVG(f.icon, f.state, { ...defaults, ...config }, label); };
-export const toAnimatedSVG = (name, config = {}, options) => E.toAnimatedSVG(lib, need(name).icon, { ...defaults, ...config }, options);
+export const toAnimatedSVG = (name, config = {}, options) => E.toAnimatedSVG(lib, need(name).icon, { ...defaults, ...config }, { state: need(name).state, ...options });
 
 const reduced = () => typeof matchMedia !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches;
 const NS = "http://www.w3.org/2000/svg";
@@ -106,12 +106,12 @@ export class OmniIconController {
     this.raf = requestAnimationFrame(tick);
   }
 
-  /** Plays the gesture once, or moves a stateful icon to its next state. */
+  /** Plays the gesture once, or moves a stateful icon without one to its next state. */
   play(done) {
     if (!this.icon) return;
-    if (this.icon.states) return this.setState((this.state + 1) % this.icon.states.length, done);
+    if (this.icon.states && !this.icon.solo) return this.setState((this.state + 1) % this.icon.states.length, done);
     if (this.playing || reduced()) return;
-    this.run(this.icon.dur, (t) => this.draw(E.gesturePose(lib, this.icon, t, this.cfg.intensity)), done);
+    this.run(this.icon.solo || this.icon.dur, (t) => this.draw(E.gesturePose(lib, this.icon, t, this.cfg.intensity, this.state)), done);
   }
 
   setState(next, done) {
@@ -129,7 +129,7 @@ export class OmniIconController {
   stop() { cancelAnimationFrame(this.raf); this.playing = false; }
 }
 
-const NUMERIC = ["size", "stroke", "detail", "roundness", "smoothing", "balance", "mono", "cut", "gap", "rotate", "speed", "intensity"];
+const NUMERIC = ["size", "stroke", "detail", "roundness", "smoothing", "balance", "mono", "serif", "cut", "gap", "rotate", "speed", "intensity"];
 const TEXT = ["variant", "cap", "color", "accent", "flip"];
 
 if (typeof HTMLElement !== "undefined") {
@@ -169,7 +169,7 @@ if (typeof HTMLElement !== "undefined") {
       let dwell;
       // Stateful icons describe app state, so a pointer passing over must not flip them.
       const offs = trigger === "click" ? [on("click", () => c.play())] : [
-        on("pointerenter", (e) => { if (e.pointerType === "touch" || c.icon?.states) return; dwell = setTimeout(() => c.play(), 80); }),
+        on("pointerenter", (e) => { if (e.pointerType === "touch" || (c.icon?.states && !c.icon.solo)) return; dwell = setTimeout(() => c.play(), 80); }),
         on("pointerleave", () => { clearTimeout(dwell); c.hurry(); }),
       ];
       this._off = () => { clearTimeout(dwell); offs.forEach((f) => f()); };

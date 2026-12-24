@@ -7,6 +7,8 @@ Each subpath gets `m`, one entry per entry of its `v`:
     curve     [t, kx, ky, r, x, y] per piece. The curve is split at t; the piece turns into two straight runs
               that meet in a knee k with corner radius r and end in x, y.
 Subpaths of straight lines carry no `m`; the engines only tighten their corners.
+`e` says how large a serif each open end has room for, from 0 to 1. It belongs to the `serif` axis.
+`q` keeps the sides of a shape straight on that axis, because something runs along one of them.
 `t` says by how many caps each open end is pulled back, because it stops on another stroke or shares its end.
 
 Where the rules draw something clumsy, `~ part ...` in the .omni file gives the master by hand; see docs/AUTHORING.md.
@@ -267,6 +269,50 @@ def bounds(geo):
     return min(xs), min(ys), max(xs), max(ys)
 
 
+def wedges(geo, unseen):
+    """How large a serif each open end has room for: `e`, where it is not full size. An end that touches something gets none."""
+    subs = [s for _, g in geo for s in g if "v" in s]; there = [pid not in unseen for pid, g in geo for s in g if "v" in s]; lines = [Path({"v": s["v"], "z": s.get("z")}).drawn() for s in subs]
+    dots = [s["dot"] for pid, g in geo for s in g if "dot" in s and pid not in unseen]; ends = []
+    for s, line in zip(subs, lines):
+        if s.get("z") or math.dist(line[0], line[-1]) < .1: continue
+        n = sum(math.dist(a, b) for a, b in zip(line, line[1:]))
+        for k, run in ((0, line), (1, line[::-1])):
+            e = run[0]; far = next((p for p in run if math.dist(p, e) > .05), run[-1]); d = unit(sub(e, far))
+            back = next((p for p in run if math.dist(p, e) > 3.2), run[-1]); bent = abs(turn(d, unit(sub(e, back))))
+            others = [o for o, seen in zip(lines, there) if o is not line and seen]
+            clear = min([near(e, o)[0] for o in others] + [math.dist(e, q[:2]) - q[2] for q in dots] + [9])
+            size = 0 if clear < 1.05 else min(1, n / 8.5) * max(.35, 1 - bent / 70)
+            ends.append({"s": s, "k": k, "e": e, "d": d, "size": size, "others": others, "clear": clear})
+    def corners(q, extra=0): return [add(add(q["e"], q["d"], .7), (-q["d"][1], q["d"][0]), w * (.8 + 1.75 * q["size"])) for w in (1, -1)]
+    for _ in range(14):
+        tight_ = []
+        for q in ends:
+            if q["size"] <= 0: continue
+            c = corners(q)
+            if any(near(p, o)[0] < min(1.35, q["clear"] * .8) for p in c for o in q["others"]) or any(math.dist(p, o[:2]) - o[2] < .6 for p in c for o in dots) \
+               or any(math.dist(a, b) < .75 for r in ends if r is not q and r["size"] > 0 for a in c for b in corners(r)): tight_.append(q)
+        for q in tight_: q["size"] = q["size"] * .82 if q["size"] > .12 else 0
+        if not tight_: break
+    for q in ends:
+        if q["size"] < .995: q["s"].setdefault("e", [1, 1])[q["k"]] = round(q["size"], 2)
+
+
+def stiffen(geo):
+    """A side that another line runs along must stay straight, or the two would drift apart: `q`."""
+    subs = [s for _, g in geo for s in g if "v" in s]
+    def sides(s):
+        pts = [tuple(v[:2]) if len(v) == 3 else tuple(v[4:]) for v in s["v"]]; ks = range(len(pts)) if s.get("z") else range(1, len(pts))
+        return [(pts[k - 1], pts[k]) for k in ks if len(s["v"][k]) == 3 and math.dist(pts[k - 1], pts[k]) > 1.5]
+    for s in subs:
+        if not s.get("z"): continue
+        for a, b in sides(s):
+            for o in subs:
+                if o is s: continue
+                for c, d in sides(o):
+                    if abs(cross(unit(sub(b, a)), unit(sub(d, c)))) > .03: continue
+                    if sum(near(mix(c, d, t / 8), [a, b])[0] < .3 for t in range(9)) >= 4 or sum(near(mix(a, b, t / 8), [c, d])[0] < .3 for t in range(9)) >= 4: s["q"] = 1
+
+
 def by_hand(text):
     """`x,y~r` for a vertex, `kx,ky~r>x,y` for a curve, joined by `+` where a curve needs more than one knee."""
     pair = lambda s: [float(n) for n in s.split(",")]
@@ -280,7 +326,8 @@ def cast(ic, rnd):
     for k in range(n):
         geo = [(p["id"], p["gs"][k] if "gs" in p else p["g"]) for p in ic["parts"]]
         if k and all("gs" not in p for p in ic["parts"]): break
-        master(geo); boxes.append(bounds(geo))
+        unseen = {p["id"] for p in ic["parts"] if p.get("hidden")} | {q for t in ic["tracks"] if "v" in t and t["k"] in ("o", "trim", "s", "sx", "sy") and t["v"][k] < .05 for q in t["p"]}
+        wedges(geo, unseen); stiffen(geo); master(geo); boxes.append(bounds(geo))
     for p in ic["parts"]:
         if "gs" not in p: continue
         for subs in zip(*p["gs"]):

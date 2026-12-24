@@ -4,7 +4,7 @@ import OmniIcons
 // omni svg   --out DIR                         every glyph as outline, duotone, solid and animated SVG
 // omni sheet --out FILE [--cat ID] [ids…]      contact sheet: icon at rest in three variants
 // omni strip --out FILE [--cat ID] [ids…]      motion strip: frames across each gesture or state change
-// Options: --size N  --variant V  --round N  --stroke N  --balance N  --mono N  --cut N  --frames N  --accent HEX
+// Options: --size N  --variant V  --round N  --stroke N  --balance N  --mono N  --cut N  --serif N  --frames N  --accent HEX
 
 let lib = OmniLibrary.shared
 var args = Array(CommandLine.arguments.dropFirst())
@@ -19,7 +19,7 @@ while !args.isEmpty {
 var config = OmniConfig()
 config.variant = opts["variant"].flatMap(OmniConfig.Variant.init) ?? .outline
 config.roundness = number("round", 1); config.stroke = number("stroke", 1.5); config.balance = number("balance", 0)
-config.mono = number("mono", 0); config.cut = number("cut", 0)
+config.mono = number("mono", 0); config.cut = number("cut", 0); config.serif = number("serif", 0)
 config.accent = opts["accent"].flatMap(OmniColor.init(hex:))
 let cats = opts["cat"]?.split(separator: ",").map(String.init)
 let icons = lib.icons.filter { ids.isEmpty ? cats?.contains($0.cat) ?? true : ids.contains($0.id) }
@@ -68,7 +68,7 @@ case "strip":
             let ox = Double(n % cols) * rowW, y = Double(n / cols) * h + 3
             label(icon.id, ox + 4, y + s / 2, ctx)
             for k in 0..<f {
-                icon.draw(in: ctx, rect: CGRect(x: ox + 100 + Double(k) * (s + 6), y: y, width: s, height: s), at: Double(k) / Double(f - 1) * icon.dur, config: config, foreground: ink)
+                icon.draw(in: ctx, rect: CGRect(x: ox + 100 + Double(k) * (s + 6), y: y, width: s, height: s), state: Int(number("state", 0)), at: Double(k) / Double(f - 1) * icon.playDuration, config: config, foreground: ink)
             }
         }
     }
@@ -84,7 +84,7 @@ case "svg":
         for name in icon.states ?? [icon.id] {
             for v in OmniConfig.Variant.allCases { var c = config; c.variant = v; try write(v.rawValue, name, OmniSVG.string(.init(name), config: c)) }
         }
-        try write("animated", icon.id, OmniSVG.animated(.init(icon.id), config: config))
+        for name in icon.solo == nil ? [icon.id] : icon.states ?? [] { try write("animated", name, OmniSVG.animated(.init(name), config: config)) }
     }
     print("\(count) files in \(out.path)")
 default:

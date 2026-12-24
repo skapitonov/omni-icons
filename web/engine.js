@@ -10,6 +10,7 @@ export const defaults = Object.freeze({
   smoothing: 0.6,         // 0 circular corners, 1 continuous corners
   balance: 0,             // corner symmetry: 0 even, +1 / -1 leaf shapes on either diagonal
   mono: 0,                // 0 as drawn, 1 redrawn like a monospaced technical typeface
+  serif: 0,               // 0 as drawn, 1 as if written with a broad nib: thick and thin, flared ends, pointed corners
   cut: 0,                 // 0 corners are round, 1 corners are cut off straight
   cap: "auto",            // auto | round | square | butt
   gap: 1.25,              // clearance cut around overlapping parts
@@ -59,10 +60,11 @@ export function restPose(icon, state = 0) {
   };
 }
 
-export function gesturePose(lib, icon, ms, intensity = 1) {
-  const pose = restPose(icon);
-  if (icon.states || ms <= 0 || ms >= icon.dur) return pose;
-  pose.vals = icon.tracks.map((t) => amplify(t, keyValue(lib.eases, t.t, ms), intensity));
+// A morph set may have a gesture of its own (`solo` long, tracks marked `g`), which performs without leaving its state.
+export function gesturePose(lib, icon, ms, intensity = 1, state = 0) {
+  const pose = restPose(icon, state);
+  if ((icon.states && !icon.solo) || ms <= 0 || ms >= (icon.solo || icon.dur)) return pose;
+  pose.vals = icon.tracks.map((t, i) => (icon.states && !t.g ? pose.vals[i] : amplify(t, keyValue(lib.eases, t.t, ms), intensity)));
   return pose;
 }
 
@@ -81,7 +83,7 @@ export function transitionPose(lib, icon, from, to, ms, backward = false, intens
   icon.tracks.forEach((t) => { if (t.k === "d") t.p.forEach((id) => { geoWindow[id] = t.w; }); });
   return {
     vals: icon.tracks.map((t, i) => (t.v ? lerp(from.vals[i], t.k === "rot" ? nearest(from.vals[i], target.vals[i]) : target.vals[i], prog(t.w))
-      : t.t ? amplify(t, keyValue(lib.eases, t.t, ms), intensity) + ((from.vals[i] ?? REST[t.k]) - REST[t.k]) * Math.max(0, 1 - ms / 140) : null)),
+      : t.t ? (t.g ? REST[t.k] : amplify(t, keyValue(lib.eases, t.t, ms), intensity)) + ((from.vals[i] ?? REST[t.k]) - REST[t.k]) * Math.max(0, 1 - ms / 140) : null)),
     geo: icon.parts.map((p, i) => (p.gs ? blend(from.geo[i], target.geo[i], prog(geoWindow[p.id] || [0, span, "io"])) : p.g)),
   };
 }
@@ -92,7 +94,7 @@ const nearest = (a, b) => b - 360 * Math.round((b - a) / 360);
 function blend(a, b, t) {
   return a.map((s, i) => s.dot
     ? { dot: s.dot.map((v, k) => lerp(v, b[i].dot[k], t)) }
-    : { z: s.z, v: mixAll(s.v, b[i].v, t), ...(s.m && { m: mixAll(s.m, b[i].m, t), t: s.t }) });
+    : { z: s.z, q: s.q, v: mixAll(s.v, b[i].v, t), ...(s.m && { m: mixAll(s.m, b[i].m, t) }), ...((s.t || b[i].t) && { t: [0, 1].map((k) => lerp((s.t || [0, 0])[k], (b[i].t || [0, 0])[k], t)) }), ...((s.e || b[i].e) && { e: [0, 1].map((k) => lerp((s.e || [1, 1])[k], (b[i].e || [1, 1])[k], t)) }) });
 }
 const mixAll = (a, b, t) => a.map((p, j) => p.map((v, k) => lerp(v, b[j][k], t)));
 
@@ -106,7 +108,7 @@ function corner(p, prev, next, cfg, keep, turn, own = false) {
   ax /= d1; ay /= d1; bx /= d2; by /= d2;
   const theta = Math.acos(Math.max(-1, Math.min(1, ax * bx + ay * by)));
   if (theta < 0.02 || theta > Math.PI - 0.02) return flat;
-  let r = p[2] * cfg.roundness;
+  let r = p[2] * cfg.roundness * (1 - 0.8 * cfg.serif);
   if (cfg.balance) {
     // Which diagonal a corner is on is judged on screen, so a shape that spins onto itself lands on the drawing it left.
     const ux = -(ax + bx), uy = -(ay + by), l = Math.hypot(ux, uy) || 1, c = Math.cos(turn), s = Math.sin(turn);
@@ -163,16 +165,81 @@ function segments(subs, cfg, keep, turn = 0, cell = [1, 1]) {
   return subs.flatMap((s) => {
     const mono = cfg.mono;
     if (s.dot) {
-      const [x, y, r] = s.dot, q = r * (0.5 + (0.5 * cfg.stroke) / BASE), a = q / cell[0], b = q / cell[1], c = q * lerp(1, 0.4, mono) * lerp(1, 0.6, cfg.cut);
-      return trace([[x - a, y - b, c], [x + a, y - b, c], [x + a, y + b, c], [x - a, y + b, c]], true, cfg, keep, turn);
+      // A dot is a square whose corners are as round as it is wide. A nib set down at an angle leaves a diamond.
+      const [x, y, r] = s.dot, q = r * (0.5 + (0.5 * cfg.stroke) / BASE), c = q * lerp(1, 0.4, mono) * lerp(1, 0.6, cfg.cut);
+      const u = q * Math.cos((cfg.serif * Math.PI) / 4), v = q * Math.sin((cfg.serif * Math.PI) / 4), at = (p, w) => [x + p / cell[0], y + w / cell[1], c];
+      return trace([at(v - u, -u - v), at(u + v, v - u), at(u - v, u + v), at(-u - v, u - v)], true, cfg, keep, turn);
     }
+    return cfg.serif > 0 && s.z && !s.q ? sag(line(s), cfg.serif, keep) : line(s);
+  });
+  function line(s) {
+    const mono = cfg.mono;
     if (!(mono > 0)) return trace(s.v, !!s.z, cfg, keep, turn);
     if (!s.m) return trace(s.v.map((v) => (v.length === 3 ? [v[0], v[1], lerp(v[2], tight(v[2]), mono)] : v)), !!s.z, cfg, keep, turn);
     const [a, b] = masters(s, cfg.cap === "butt" ? 0 : cfg.stroke / 2), last = tail(a[a.length - 1]), closing = !!s.z && Math.hypot(last[0] - a[0][0], last[1] - a[0][1]) > 1e-3;
     const from = trace(a, !!s.z, cfg, true, turn, closing, true), to = trace(b, !!s.z, cfg, true, turn, closing, true);
     const out = from.map(([c, ...p], i) => [c, ...p.map((q, k) => mix(q, to[i][k + 1], mono))]);
     return keep ? out : tidy(out);
+  }
+}
+
+// The straight sides of a closed shape give a little, which draws its corners out to points.
+function sag(segs, serif, keep) {
+  let area = 0, pen = [0, 0], start = pen, lo = [99, 99], hi = [-99, -99];
+  for (const [c, ...p] of segs) { if (!p.length) continue; const q = p[p.length - 1]; lo = lo.map((v, i) => Math.min(v, q[i])); hi = hi.map((v, i) => Math.max(v, q[i])); if (c === "M") start = q; else area += pen[0] * q[1] - pen[1] * q[0]; pen = q; }
+  area += pen[0] * start[1] - pen[1] * start[0];
+  const most = Math.min(0.6, (0.035 * Math.abs(area)) / Math.max(1e-6, Math.hypot(hi[0] - lo[0], hi[1] - lo[1]))); // thin shapes give less
+  const out = [], line = (p) => {
+    const dx = p[0] - pen[0], dy = p[1] - pen[1], l = Math.hypot(dx, dy), d = l < 1e-6 ? 0 : ((area < 0 ? 1 : -1) * serif * Math.min(most, 0.055 * Math.max(0, l - 1.2)) * (4 / 3)) / l;
+    if (d || keep) { const by = (t) => [pen[0] + dx * t + dy * d, pen[1] + dy * t - dx * d]; out.push(["C", by(1 / 3), by(2 / 3), p]); } else out.push(["L", p]);
+    pen = p;
+  };
+  for (const s of segs) {
+    if (s[0] === "L") line(s[1]);
+    else if (s[0] === "Z") { if (Math.hypot(pen[0] - start[0], pen[1] - start[1]) > 1e-3) line(start); out.push(s); }
+    else { out.push(s); pen = s[s.length - 1]; }
+  }
+  return out;
+}
+
+// ------------------------------------------------------------------ the serif axis
+// The pen is an ellipse held at an angle. Strokes are drawn in the pen's own space, where it is round, and mapped back.
+const NIB = (-25 * Math.PI) / 180;
+const heavy = (serif) => 1 + 0.3 * serif;
+function nib(serif, inverse = false) {
+  const q = (1 - 0.55 * serif) / heavy(serif), k = inverse ? 1 / q : q, c = Math.cos(NIB), s = Math.sin(NIB);
+  return [c * c + k * s * s, (1 - k) * c * s, (1 - k) * c * s, s * s + k * c * c, 0, 0];
+}
+
+// How far the wedges on both ends of a line have grown while it is being drawn: they need some line to stand on, and its true end.
+function wedgesAt(t0, t1) {
+  const at = (v, n) => Math.max(0, Math.min(1, v / n));
+  return t0 > t1 + 1e-6 ? [at(t1, 0.3), at(1 - t0, 0.3)] : [(1 - at(t0, 0.2)) * at(t1 - t0, 0.3), (1 - at(1 - t1, 0.2)) * at(t1 - t0, 0.3)];
+}
+
+// Wedges on the free ends of open lines. `shown` fades the first and the last end while a line is being drawn.
+function serifs(segs, subs, w, serif, shown = [1, 1]) {
+  const runs = [], N = nib(serif), W = w * heavy(serif), out = [];
+  for (const s of segs) { if (s[0] === "M") runs.push([]); runs[runs.length - 1].push(s); }
+  // Half the width of the pen, measured along a direction.
+  const reach = ([x, y]) => (Math.hypot(N[0] * x + N[1] * y, N[2] * x + N[3] * y) * W) / 2;
+  runs.forEach((run, i) => {
+    if (run[run.length - 1][0] === "Z" || !subs[i] || !subs[i].v) return;
+    const pts = run.flatMap(([, ...p]) => p), z = pts.length - 1;
+    const seam = Math.hypot(pts[z][0] - pts[0][0], pts[z][1] - pts[0][1]) < 0.1;
+    for (const end of [0, 1]) {
+      const room = seam ? 0 : subs[i].e ? subs[i].e[end] : 1, k = serif * room * shown[end];
+      const e = pts[end ? z : 0]; let from = null;
+      for (let j = 1; j <= z && !from; j++) { const q = pts[end ? z - j : j]; if (Math.hypot(q[0] - e[0], q[1] - e[1]) > 0.02) from = q; }
+      if (!from) from = [e[0] - 1, e[1]];
+      const l = Math.hypot(e[0] - from[0], e[1] - from[1]), d = [(e[0] - from[0]) / l, (e[1] - from[1]) / l], n = [-d[1], d[0]];
+      const h = reach(n) * 0.98, tip = reach(d) * Math.min(1, k * 12), back = -2.2 * W * k, wide = h + 0.9 * W * k;
+      const at = (a, b) => [e[0] + d[0] * a + n[0] * b, e[1] + d[1] * a + n[1] * b];
+      out.push(["M", at(back, h)], ["C", at(back * 0.35, h), at(tip - 0.2 * W * k, h + (wide - h) * 0.35), at(tip + 0.16 * W * k, wide)], ["L", at(tip, 0)],
+        ["L", at(tip + 0.16 * W * k, -wide)], ["C", at(tip - 0.2 * W * k, -h - (wide - h) * 0.35), at(back * 0.35, -h), at(back, -h)], ["Z"]);
+    }
   });
+  return out;
 }
 
 // Where a vertex, knee or curve ends.
@@ -235,12 +302,14 @@ function bend(segs, bends) {
 }
 
 // Parts are deformed here, not in the renderer, so a squashed shape keeps an even stroke.
-export function pathData(subs, cfg, keep = false, m = ID, bends = null, turn = 0, cell = [1, 1]) {
-  const P = (p) => `${n3(m[0] * p[0] + m[2] * p[1] + m[4])} ${n3(m[1] * p[0] + m[3] * p[1] + m[5])}`;
+function shape(subs, cfg, keep = false, m = ID, bends = null, turn = 0, cell = [1, 1]) {
   let segs = segments(subs, cfg, keep, turn, cell);
   if (bends && bends.length) segs = bend(segs, bends);
-  return segs.map(([c, ...p]) => c + p.map(P).join(" ")).join("");
+  return moved(segs, m);
 }
+const moved = (segs, m) => segs.map(([c, ...p]) => [c, ...p.map((q) => [m[0] * q[0] + m[2] * q[1] + m[4], m[1] * q[0] + m[3] * q[1] + m[5]])]);
+const written = (segs) => segs.map(([c, ...p]) => c + p.map((q) => `${n3(q[0])} ${n3(q[1])}`).join(" ")).join("");
+export const pathData = (...args) => written(shape(...args));
 
 // ------------------------------------------------------------------ matrices
 const mul = (m, n) => [
@@ -283,21 +352,27 @@ export function resolve(icon, pose, config, opts = {}) {
       }
     });
     if (st.gone) st.o = 0;
-    st.d = pathData(pose.geo[i], cfg, keep, st.m, bends, turn, cell);
+    st.path = shape(pose.geo[i], cfg, keep, st.m, bends, turn, cell); st.d = written(st.path);
+    if (cfg.serif > 0) st.penned = written(moved(st.path, nib(cfg.serif, true)));
     return st;
   });
   const ops = [];
   icon.parts.forEach((p, i) => {
     const st = state[i], paint = p.accent ? "accent" : "color";
     const w = cfg.stroke * (p.thin ? cfg.detail : 1) * st.w * st.grow;
-    const inside = p.clip || (!solid && (cfg.roundness > 1 || cfg.balance) && p.in);
+    const inside = p.clip || (!solid && (cfg.roundness > 1 || cfg.balance || cfg.serif > 0) && p.in);
     const clip = Array.isArray(p.clip) ? { d: rectPath(p.clip, root) } : inside ? { d: state[index[inside]].d, of: inside } : null;
     const base = { part: p.id, d: st.d, clip, erase: false, paint, alpha: st.o, t0: 0, t1: 1 };
     const stroke = (o) => {
       // trim0 ahead of trim is a gap that travels along the line: both ends of it are drawn.
       let t0 = st.trim0, t1 = st.trim;
       if (t0 > t1 + 1e-6) { if (t1 < 0.002) t1 = 1; else if (t0 > 0.998) t0 = 0; }
-      ops.push({ ...base, mode: "stroke", w, t0, t1, ...o, alpha: Math.abs(t1 - t0) < 0.002 ? 0 : st.o });
+      const alpha = Math.abs(t1 - t0) < 0.002 ? 0 : st.o;
+      if (!(cfg.serif > 0) || o.w) return void ops.push({ ...base, mode: "stroke", w, t0, t1, ...o, ...(o.w && cfg.serif > 0 && { w: o.w + w * 0.3 * cfg.serif }), alpha });
+      ops.push({ ...base, d: st.penned, nib: true, mode: "stroke", w: w * heavy(cfg.serif), t0, t1, ...o, alpha });
+      if (!pose.geo[i].some((s) => s.v && !s.z)) return;
+      const shown = wedgesAt(t0, t1);
+      ops.push({ ...base, d: written(serifs(st.path, pose.geo[i], w, cfg.serif, shown)), ends: true, mode: "fill", ...o, alpha });
     };
     const fill = (o) => ops.push({ ...base, mode: "fill", ...o });
     const closed = p.role !== "line" && p.role !== "detail";
@@ -334,14 +409,14 @@ const rectPath = ([x, y, w, h], [a, , , d, e, f]) => {
 
 // ------------------------------------------------------------------ SVG tree
 export function strokeStyle(cfg) {
-  const sharp = cfg.roundness < 0.15 || cfg.mono >= 0.5;
-  return { cap: cfg.cap === "auto" ? (sharp ? "square" : "round") : cfg.cap, join: sharp ? "miter" : "round" };
+  const flat = cfg.roundness < 0.15 || cfg.mono >= 0.5, sharp = flat || cfg.serif >= 0.5;
+  return { cap: cfg.cap === "auto" ? (flat ? "square" : "round") : cfg.cap, join: sharp ? "miter" : "round" };
 }
 const matrixText = (m) => (m.every((v, i) => Math.abs(v - ID[i]) < 1e-7) ? null : `matrix(${m.map((v) => Math.round(v * 1e5) / 1e5).join(" ")})`);
 
 function opAttrs(op, cfg) {
   const color = op.erase ? "#000" : op.paint === "accent" ? cfg.accent || cfg.color : op.paint === "fill" ? cfg.fill || cfg.color : cfg.color;
-  const a = { d: op.d };
+  const a = { d: op.d, transform: op.nib ? matrixText(nib(cfg.serif)) : null };
   if (op.mode === "fill") { a.fill = color; a["fill-rule"] = "evenodd"; }
   else {
     a.stroke = color; a["stroke-width"] = n3(op.w);
@@ -398,7 +473,7 @@ export function serialize(node) {
 }
 
 function hash(s) { let h = 5381; for (let i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0; return h.toString(36); }
-const uidFor = (icon, cfg, extra) => `o${hash([icon.id, extra, cfg.variant, n3(cfg.stroke), n3(cfg.roundness), n3(cfg.balance), n3(cfg.gap), ...(cfg.mono || cfg.cut ? [n3(cfg.mono), n3(cfg.cut)] : [])].join("|"))}`;
+const uidFor = (icon, cfg, extra) => `o${hash([icon.id, extra, cfg.variant, n3(cfg.stroke), n3(cfg.roundness), n3(cfg.balance), n3(cfg.gap), ...(cfg.mono || cfg.cut ? [n3(cfg.mono), n3(cfg.cut)] : []), ...(cfg.serif ? [`s${n3(cfg.serif)}`] : [])].join("|"))}`;
 
 export function svgOpen(cfg, label) {
   const st = strokeStyle(cfg), s = n3(cfg.size);
@@ -412,9 +487,31 @@ export function toSVG(icon, stateIndex = 0, config = {}, label = null) {
 }
 
 // ------------------------------------------------------------------ self-contained animated SVG
+// One state of a set with its own gesture, as an icon by itself: the quarter turn goes into the drawing and into the motion.
+function turned(icon, state) {
+  const turn = (id) => { const t = icon.tracks.find((q) => q.v && q.k === "rot" && q.p.includes(id)); return t ? { q: (((t.v[state] / 90) % 4) + 4) % 4, at: t.at } : { q: 0, at: [12, 12] }; };
+  const spin = ({ q, at: [cx, cy] }, x, y) => { let a = x - cx, b = y - cy; for (let i = 0; i < q; i++) [a, b] = [-b, a]; return [cx + a, cy + b]; };
+  const row = (t, v) => [...spin(t, v[0], v[1]), v[2]];
+  const curve = (t, v) => [...spin(t, v[0], v[1]), ...spin(t, v[2], v[3]), ...spin(t, v[4], v[5])];
+  const knees = (t, m) => { const out = []; for (let i = 0; i < m.length; i += 6) out.push(m[i], ...spin(t, m[i + 1], m[i + 2]), m[i + 3], ...spin(t, m[i + 4], m[i + 5])); return out; };
+  return {
+    ...icon, id: icon.states[state], states: undefined, solo: undefined, dur: icon.solo,
+    parts: icon.parts.map((p) => {
+      const t = turn(p.id);
+      return { ...p, g: p.g.map((s) => (s.dot ? { ...s, dot: row(t, s.dot) } : { ...s, v: s.v.map((v) => (v.length === 3 ? row(t, v) : curve(t, v))), ...(s.m && { m: s.m.map((m) => (m.length === 3 ? row(t, m) : knees(t, m))) }) })) };
+    }),
+    tracks: icon.tracks.filter((t) => t.g).map((t) => {
+      const a = turn(t.p[0]), odd = a.q % 2 === 1, flip = (t.k === "x" && a.q > 1) || (t.k === "y" && (a.q === 1 || a.q === 2));
+      const k = odd ? { x: "y", y: "x", sx: "sy", sy: "sx" }[t.k] || t.k : t.k;
+      return { ...t, k, ...(t.at && { at: spin(a, ...t.at) }), t: flip ? t.t.map(([ms, v, e]) => [ms, v ? -v : 0, e]) : t.t };
+    }),
+  };
+}
+
 const lean = (deg, k) => (k === 1 ? deg : (Math.atan(Math.tan((deg * Math.PI) / 180) * k) * 180) / Math.PI);
 // Every track is one <g> with one CSS animation, so tracks compose instead of overwriting each other.
-export function toAnimatedSVG(lib, icon, config = {}, { trigger = "loop", rest = 1100, label = null } = {}) {
+export function toAnimatedSVG(lib, icon, config = {}, { trigger = "loop", rest = 1100, label = null, state = 0 } = {}) {
+  if (icon.solo) icon = turned(icon, state);
   const cfg = { ...defaults, ...config }, uid = uidFor(icon, cfg, "a" + trigger);
   const cell = cellOf(icon, cfg), [cx, cy] = cell, root = cellMatrix(cell), even = cx === 1 && cy === 1;
   const D = icon.dur / cfg.speed, looped = trigger === "loop";
@@ -473,6 +570,10 @@ export function toAnimatedSVG(lib, icon, config = {}, { trigger = "loop", rest =
         return `stroke-dasharray:${dash};stroke-dashoffset:${gap ? 0 : n3(-t0)};stroke-opacity:${Math.abs(len) < 0.002 ? 0 : 1}`;
       }));
       rule(`${uid}d${i}`, `${uid}d${i}`);
+      if (cfg.serif > 0) { // the wedges stay away until the line has reached them
+        css.push(frames(`${uid}e${i}`, sampled([kb || [[0, 0, "l"]], ka || [[0, 1, "l"]]]), ([t0, t1]) => `opacity:${n3(Math.min(...wedgesAt(t0, t1)))}`));
+        rule(`${uid}e${i}`, `${uid}e${i}`);
+      }
     }
     if (f) { css.push(frames(`${uid}f${i}`, timeline(f), (v) => `fill-opacity:${n3(Math.max(v, cfg.variant === "duotone" ? cfg.fillOpacity : 0))}`)); rule(`${uid}f${i}`, `${uid}f${i}`); }
     if (w) { css.push(frames(`${uid}w${i}`, timeline(w), (v) => `stroke-width:${n3(v * cfg.stroke * (p.thin ? cfg.detail : 1))}`)); rule(`${uid}w${i}`, `${uid}w${i}`); }
@@ -492,12 +593,13 @@ export function toAnimatedSVG(lib, icon, config = {}, { trigger = "loop", rest =
     return out;
   }
   const bendsOf = (p) => icon.tracks.filter((t) => (t.k === "bx" || t.k === "by") && t.p.includes(p.id));
-  const smil = (p) => {
-    const bent = bendsOf(p);
+  const smil = (p, op) => {
+    const bent = bendsOf(p), pen = op.nib ? nib(cfg.serif, true) : ID, w = cfg.stroke * (p.thin ? cfg.detail : 1);
+    const draw = (subs, bends) => { const path = shape(subs, cfg, true, root, bends, 0, cell); return written(op.ends ? serifs(path, subs, w, cfg.serif) : op.nib ? moved(path, pen) : path); };
     if (bent.length) {
       const keys = sampled(bent.map(timeline));
       if (keys[keys.length - 1][0] < seqLen - 0.5) keys.push([seqLen, bent.map(() => 0), "l"]);
-      const path = (v) => pathData(p.g || p.gs[0], cfg, true, root, bent.map((t, i) => [t.k, v[i], t.at[0], t.at[1]]), 0, cell);
+      const path = (v) => draw(p.g || p.gs[0], bent.map((t, i) => [t.k, v[i], t.at[0], t.at[1]]));
       const attrs = { attributeName: "d", dur, repeatCount: looped || icon.states ? "indefinite" : "1", keyTimes: keys.map((q) => n3(Math.min(1, q[0] / seqLen))).join(";"), values: keys.map((q) => path(q[1])).join(";") };
       if (trigger === "hover" && !icon.states) attrs.begin = `${uid}.mouseenter`;
       return { tag: "animate", attrs };
@@ -505,7 +607,7 @@ export function toAnimatedSVG(lib, icon, config = {}, { trigger = "loop", rest =
     if (!p.gs) return null;
     const t = icon.tracks.find((q) => q.k === "d" && q.p.includes(p.id)) || { k: "d", w: [0, span, "io"] };
     const keys = timeline(t); keys.push([seqLen, 0, "l"]);
-    return { tag: "animate", attrs: { attributeName: "d", dur, repeatCount: "indefinite", calcMode: "spline", keyTimes: keys.map((q) => n3(Math.min(1, q[0] / seqLen) * 1) || 0).join(";"), keySplines: keys.slice(1).map((q) => lib.eases[q[2]].map((v) => Math.max(0, Math.min(1, v))).join(" ")).join(";"), values: keys.map((q) => pathData(p.gs[q[1]], cfg, true, root, null, 0, cell)).join(";") } };
+    return { tag: "animate", attrs: { attributeName: "d", dur, repeatCount: "indefinite", calcMode: "spline", keyTimes: keys.map((q) => n3(Math.min(1, q[0] / seqLen) * 1) || 0).join(";"), keySplines: keys.slice(1).map((q) => lib.eases[q[2]].map((v) => Math.max(0, Math.min(1, v))).join(" ")).join(";"), values: keys.map((q) => draw(p.gs[q[1]], null)).join(";") } };
   };
   const wrap = (op, node) => {
     const i = icon.parts.findIndex((p) => p.id === op.part);
@@ -519,8 +621,9 @@ export function toAnimatedSVG(lib, icon, config = {}, { trigger = "loop", rest =
     if (op.mode === "stroke" && (mine("trim") || mine("trim0"))) { cls.push(`${uid}d${i}`); node.attrs.pathLength = 1; }
     if (op.mode === "fill" && op.track) cls.push(`${uid}f${i}`);
     if (op.mode === "stroke" && mine("w") && !op.erase) cls.push(`${uid}w${i}`);
+    if (op.ends && (mine("trim") || mine("trim0"))) cls.push(`${uid}e${i}`);
     if (cls.length === 1) node.attrs.class = cls[0];
-    const anim = smil(p); if (anim) node.children = [anim];
+    const anim = smil(p, op); if (anim) node.children = [anim];
     if (cls.length > 1) cls.forEach((c, k) => { if (!k) node.attrs.class = c; else node = { tag: "g", attrs: { class: c }, children: [node] }; });
     for (let k = icon.tracks.length - 1; k >= 0; k--) {
       const t = icon.tracks[k];

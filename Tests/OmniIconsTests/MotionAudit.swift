@@ -8,16 +8,17 @@ struct MotionAudit {
     struct Finding: Hashable { let glyph, kind, detail: String }
     static let side = 56, margin = 4, frame = 1000.0 / 60
 
-    let icon: OmniIconData, config: OmniConfig, state: Int
+    let icon: OmniIconData, config: OmniConfig, state: Int, changing: Bool
     /// How much of the picture differs from rest at the height of the motion.
     private(set) var reach = 0.0
     /// Ink at rest, and how much ink changes from each frame to the next.
     private(set) var ink = 0.0, steps: [Double] = [], outside = 0.0, outsideAt = 0.0
     var energy: Double { steps.reduce(0, +) }
 
-    init(_ icon: OmniIconData, _ config: OmniConfig, state: Int = 0) {
-        self.icon = icon; self.config = config; self.state = state
-        let n = Int((icon.dur / Self.frame).rounded(.up))
+    init(_ icon: OmniIconData, _ config: OmniConfig, state: Int = 0, changing: Bool = false) {
+        self.icon = icon; self.config = config; self.state = state; self.changing = changing
+        let length = changing ? icon.dur : icon.playDuration, stays = icon.states == nil || icon.solo != nil && !changing
+        let n = Int((length / Self.frame).rounded(.up))
         var last = raster(nil)
         let rest = last
         ink = last.reduce(0) { $0 + Double($1) } / 255
@@ -25,7 +26,7 @@ struct MotionAudit {
         for i in 1...n {
             let ms = Double(i) * Self.frame
             // The last frame is the still icon (or the next state), so a jump at the landing counts too.
-            let next = i == n ? raster(icon.states == nil ? nil : icon.dur) : raster(min(ms, icon.dur - 0.01))
+            let next = i == n ? raster(stays ? nil : length) : raster(min(ms, length - 0.01))
             steps.append(zip(last, next).reduce(0) { $0 + Double(abs(Int($1.0) - Int($1.1))) } / 255)
             reach = max(reach, zip(rest, next).reduce(0) { $0 + Double(abs(Int($1.0) - Int($1.1))) } / 255)
             let s = spill(next) - restOutside
@@ -56,7 +57,7 @@ struct MotionAudit {
 
     func raster(_ ms: Double?) -> [UInt8] {
         let s = Self.side, ctx = CGContext(data: nil, width: s, height: s, bitsPerComponent: 8, bytesPerRow: s, space: CGColorSpaceCreateDeviceGray(), bitmapInfo: 0)!
-        icon.draw(in: ctx, rect: CGRect(x: Self.margin, y: Self.margin, width: s - 2 * Self.margin, height: s - 2 * Self.margin), state: state, at: ms, config: config, foreground: CGColor(gray: 1, alpha: 1))
+        icon.draw(in: ctx, rect: CGRect(x: Self.margin, y: Self.margin, width: s - 2 * Self.margin, height: s - 2 * Self.margin), state: state, at: ms, changing: changing, config: config, foreground: CGColor(gray: 1, alpha: 1))
         return Array(UnsafeBufferPointer(start: ctx.data!.assumingMemoryBound(to: UInt8.self), count: s * s))
     }
 }

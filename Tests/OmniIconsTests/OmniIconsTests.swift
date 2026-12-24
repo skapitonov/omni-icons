@@ -13,6 +13,8 @@ private let configs: [OmniConfig] = [
     .init { $0.variant = .solid; $0.roundness = 0; $0.stroke = 1; $0.flip = .horizontal; $0.rotate = 15; $0.gap = 2; $0.intensity = 1.5; $0.speed = 0.8 },
     .init { $0.mono = 1; $0.cut = 1; $0.accent = OmniColor(hex: "#ff5a36") },
     .init { $0.variant = .duotone; $0.mono = 0.45; $0.cut = 0.5; $0.roundness = 1.4; $0.balance = 0.5; $0.stroke = 2; $0.rotate = -10 },
+    .init { $0.serif = 1; $0.accent = OmniColor(hex: "#ff5a36") },
+    .init { $0.variant = .solid; $0.serif = 0.4; $0.mono = 0.3; $0.stroke = 2; $0.detail = 0.7; $0.balance = -0.3 },
 ]
 
 /// The web engine, running in JavaScriptCore.
@@ -30,10 +32,11 @@ private final class WebEngine {
         js.evaluateScript("var lib = \(data);")
         js.evaluateScript("""
         var statics = (cfg) => lib.icons.map((i) => (i.states || [0]).map((_, s) => toSVG(i, s, cfg)));
-        var animated = (cfg) => lib.icons.map((i) => toAnimatedSVG(lib, i, cfg));
+        var animated = (cfg) => lib.icons.map((i) => (i.solo ? i.states : [0]).map((_, s) => toAnimatedSVG(lib, i, cfg, { state: s })));
         var show = (ops) => ops.map((o) => [o.part, o.mode, o.erase, o.paint, n3(o.alpha), n3(o.w || 0), n3(o.t0), n3(o.t1), o.d, o.clip ? o.clip.d : ""].join("|")).join("\\n");
         var moving = (cfg, f) => lib.icons.map((i) => { const n = (i.states || []).length;
-          return show(resolve(i, n ? transitionPose(lib, i, restPose(i, n - 1), 0, f * i.dur, true) : gesturePose(lib, i, f * i.dur, cfg.intensity), cfg)); });
+          const own = i.solo ? show(resolve(i, gesturePose(lib, i, f * i.solo, cfg.intensity, 1), cfg)) : "";
+          return own + show(resolve(i, n ? transitionPose(lib, i, restPose(i, n - 1), 0, f * i.dur, true) : gesturePose(lib, i, f * i.dur, cfg.intensity), cfg)); });
         """)
     }
 
@@ -41,7 +44,7 @@ private final class WebEngine {
 
     func options(_ c: OmniConfig) -> [String: Any] {
         var o: [String: Any] = ["variant": c.variant.rawValue, "stroke": c.stroke, "detail": c.detail, "roundness": c.roundness, "smoothing": c.smoothing,
-                                "balance": c.balance, "mono": c.mono, "cut": c.cut, "cap": c.cap.rawValue, "gap": c.gap, "fillOpacity": c.fillOpacity, "flip": c.flip.rawValue,
+                                "balance": c.balance, "mono": c.mono, "cut": c.cut, "serif": c.serif, "cap": c.cap.rawValue, "gap": c.gap, "fillOpacity": c.fillOpacity, "flip": c.flip.rawValue,
                                 "rotate": c.rotate, "speed": c.speed, "intensity": c.intensity]
         if let a = c.accent { o["accent"] = a.hex }
         if let f = c.fill { o["fill"] = f.hex }
@@ -88,19 +91,22 @@ private final class LockedFlag: @unchecked Sendable {
     }
 
     @Test(arguments: configs.indices) func animatedSVG(_ c: Int) throws {
-        let web = try WebEngine(), out = web.call("animated", web.options(configs[c])).toArray() as! [String]
+        let web = try WebEngine(), out = web.call("animated", web.options(configs[c])).toArray() as! [[String]]
         for (i, icon) in library.icons.enumerated() {
-            let native = try #require(OmniSVG.animated(.init(icon.id), config: configs[c]))
-            #expect(same(native, out[i]), "\(icon.id) config \(c)\n\(native)\n\(out[i])")
+            for (s, name) in (icon.solo == nil ? [icon.id] : icon.states!).enumerated() {
+                let native = try #require(OmniSVG.animated(.init(name), config: configs[c]))
+                #expect(same(native, out[i][s]), "\(name) config \(c)\n\(native)\n\(out[i][s])")
+            }
         }
     }
 
-    @Test(arguments: [0.13, 0.37, 0.61, 0.88], [3, 5]) func everyFrame(_ f: Double, _ c: Int) throws {
+    @Test(arguments: [0.13, 0.37, 0.61, 0.88], [3, 5, 6]) func everyFrame(_ f: Double, _ c: Int) throws {
         let web = try WebEngine(), cfg = configs[c], out = web.call("moving", web.options(cfg), f).toArray() as! [String]
         for (i, icon) in library.icons.enumerated() {
             let pose = icon.states.map { Engine.transition(icon, from: Engine.rest(icon, state: $0.count - 1), to: 0, at: f * icon.dur, backward: true) }
                 ?? Engine.gesture(icon, at: f * icon.dur, intensity: cfg.intensity)
-            let native = text(Engine.resolve(icon, pose, cfg))
+            let own = icon.solo.map { text(Engine.resolve(icon, Engine.gesture(icon, state: 1, at: f * $0, intensity: cfg.intensity), cfg)) } ?? ""
+            let native = own + text(Engine.resolve(icon, pose, cfg))
             #expect(same(native, out[i]), "\(icon.id) at \(f)\n\(native)\n--\n\(out[i])")
         }
     }
@@ -123,6 +129,43 @@ private final class LockedFlag: @unchecked Sendable {
             let most = stride(from: 0.1, through: 0.9, by: 0.1).map { f in zip(still, raster(icon, f * icon.dur)).filter { abs(Int($0) - Int($1)) > 60 }.count }.max()!
             #expect(most > 12, "\(icon.id): at most \(most) pixels change")
         }
+    }
+
+    /// A straight arrow moves the way it points: it never turns, never drifts sideways, and does go forward. Arrows that go round are exempt.
+    @Test func arrowsAreDirectional() {
+        let round: Set<String> = ["refresh", "rotate-left", "rotate-right"], sharp = OmniConfig { $0.roundness = 0 }
+        var seen = 0
+        for icon in library.icons where !round.contains(icon.id) && (icon.states == nil || icon.solo != nil) && (icon.cat == "arrows" || icon.id.hasSuffix("download") || icon.id.hasSuffix("upload")) {
+            for state in 0..<(icon.states?.count ?? 1) {
+                /// Tip and heading of every open three-point line that is shaped like an arrowhead.
+                func heads(_ ms: Double?) -> [String: (tip: CGPoint, way: CGVector)] {
+                    let pose = ms.map { Engine.gesture(icon, state: state, at: $0) } ?? Engine.rest(icon, state: state)
+                    var out: [String: (tip: CGPoint, way: CGVector)] = [:]
+                    for op in Engine.resolve(icon, pose, sharp) where op.mode == .stroke && op.alpha > 0.05 {
+                        var runs: [[CGPoint]] = []
+                        for s in op.path { switch s { case .move(let p): runs.append([p]); case .line(let p): runs[runs.count - 1].append(p); default: runs[runs.count - 1] += [.zero, .zero, .zero] } }
+                        for (i, r) in runs.enumerated() where r.count == 3 {
+                            let u = CGVector(dx: r[0].x - r[1].x, dy: r[0].y - r[1].y), v = CGVector(dx: r[2].x - r[1].x, dy: r[2].y - r[1].y)
+                            let a = hypot(u.dx, u.dy), b = hypot(v.dx, v.dy), c = (u.dx * v.dx + u.dy * v.dy) / (a * b), l = hypot(u.dx + v.dx, u.dy + v.dy)
+                            if ms == nil, abs(a - b) > 0.4 || a < 2 || c < -0.37 || c > 0.57 { continue }
+                            out["\(op.part)\(i)"] = (r[1], CGVector(dx: -(u.dx + v.dx) / l, dy: -(u.dy + v.dy) / l))
+                        }
+                    }
+                    return out
+                }
+                for (part, rest) in heads(nil) where part.dropLast() != "c" || icon.cat == "arrows" { // `c` is the folded corner of a page
+                    seen += 1
+                    var ahead = 0.0, aside = 0.0, turn = 0.0
+                    for f in 1..<40 {
+                        guard let now = heads(icon.playDuration * Double(f) / 40)[part] else { continue }
+                        let d = CGVector(dx: now.tip.x - rest.tip.x, dy: now.tip.y - rest.tip.y), w = rest.way
+                        ahead = max(ahead, d.dx * w.dx + d.dy * w.dy); aside = max(aside, abs(d.dx * w.dy - d.dy * w.dx)); turn = max(turn, abs(now.way.dx * w.dy - now.way.dy * w.dx))
+                    }
+                    #expect(turn < 0.03 && aside < 0.35 && ahead > 0.4, "\(icon.states?[state] ?? icon.id) \(part): ahead \(ahead), aside \(aside), turn \(turn)")
+                }
+            }
+        }
+        #expect(seen > 40)
     }
 
     @Test func morphsReturnExactly() {
@@ -188,17 +231,18 @@ private final class LockedFlag: @unchecked Sendable {
 
 /// Every icon is watched at 60 frames a second, in every style: nothing may blink, jump or leave its canvas, and nothing may barely move.
 @Suite struct Motion {
-    /// Moves that are sudden on purpose: a spinner that steps, a marker that hits a wall.
-    static let intended: Set<String> = ["spinner jump", "loop-section jump"]
+    /// Moves that are sudden on purpose: a spinner that steps, a marker that hits a wall, lines that trade places while they scroll.
+    static let intended: Set<String> = ["spinner jump", "loop-section jump", "context-window jump"]
     static let looks: [OmniConfig] = [.init(), .init { $0.roundness = 0; $0.stroke = 2.5 }, .init { $0.roundness = 2; $0.stroke = 1; $0.balance = 0.8 },
-                                        .init { $0.mono = 1 }, .init { $0.mono = 1; $0.cut = 1 }, .init { $0.mono = 0.5 }]
+                                        .init { $0.mono = 1 }, .init { $0.mono = 1; $0.cut = 1 }, .init { $0.mono = 0.5 },
+                                        .init { $0.serif = 1 }, .init { $0.serif = 0.5 }]
 
     @Test(arguments: [OmniConfig.Variant.outline, .duotone, .solid], looks.indices) func isSmooth(_ variant: OmniConfig.Variant, _ look: Int) async {
         var config = Self.looks[look]; config.variant = variant
         let flaws = await withTaskGroup(of: [String].self) { group in
-            for icon in library.icons { group.addTask { [config] in
-                let audit = MotionAudit(icon, config)
-                var out = audit.findings().filter { !Self.intended.contains("\($0.glyph) \($0.kind)") && !Self.intended.contains("\(icon.id) \($0.kind)") }.map { "\($0.glyph): \($0.kind), \($0.detail)" }
+            for (icon, state, changing) in library.icons.flatMap({ i in i.solo == nil ? [(i, 0, false)] : [(i, 0, false), (i, 1, false), (i, 0, true)] }) { group.addTask { [config] in
+                let audit = MotionAudit(icon, config, state: state, changing: changing)
+                var out = audit.findings().filter { !Self.intended.contains("\($0.glyph) \($0.kind)") && !Self.intended.contains("\(icon.id) \($0.kind)") }.map { "\($0.glyph): \($0.kind), \($0.detail), \(config.variant) serif \(config.serif) mono \(config.mono)" }
                 if audit.reach < 22 { out.append("\(icon.id): barely moves, \(Int(audit.reach)) px") }
                 return out
             } }
@@ -232,10 +276,16 @@ private final class LockedFlag: @unchecked Sendable {
         "treble-clef pinhole", "whale doubled",
     ]
 
-    @Test(arguments: library.categories.map(\.id), [OmniConfig { _ in }, .init { $0.variant = .solid }, .init { $0.mono = 1 }, .init { $0.mono = 1; $0.cut = 1 }]) func isClean(_ category: String, _ config: OmniConfig) {
+    /// The same for the serif axis: strokes too short for a serif become small wedges, and thick strokes leave slivers where lines cross.
+    static let intendedInSerif: Set<String> = [
+        "atom pinhole", "bitcoin doubled", "bluetooth-off speck", "chart-bar stub", "donut pinhole", "ferris-wheel pinhole", "file-csv stub", "file-pdf pinhole", "motion-path hairline", "panel-right-open speck",
+        "planet speck", "screwdriver hairline", "sidebar-open speck", "solar-panel speck", "taxi hairline", "tractor doubled", "turntable hairline", "wifi-off speck", "wind-turbine pinhole", "wristband pinhole",
+    ]
+
+    @Test(arguments: library.categories.map(\.id), [OmniConfig { _ in }, .init { $0.variant = .solid }, .init { $0.mono = 1 }, .init { $0.mono = 1; $0.cut = 1 }, .init { $0.serif = 1 }]) func isClean(_ category: String, _ config: OmniConfig) {
         for icon in library.icons where icon.cat == category { for state in 0..<(icon.states?.count ?? 1) {
             var audit = Audit(icon: icon, state: state, config: config)
-            for f in audit.run() where !Self.intended.contains("\(f.glyph) \(f.kind)") && !(config.mono > 0 && Self.intendedInMono.contains("\(f.glyph) \(f.kind)")) {
+            for f in audit.run() where !Self.intended.contains("\(f.glyph) \(f.kind)") && !(config.mono > 0 && Self.intendedInMono.contains("\(f.glyph) \(f.kind)")) && !(config.serif > 0 && Self.intendedInSerif.contains("\(f.glyph) \(f.kind)")) {
                 if f.kind == "hairline", let gap = f.detail.split(separator: " ").last.flatMap({ Double($0) }), gap >= 0.2 { continue }
                 Issue.record("\(f.glyph): \(f.kind), \(f.detail)")
             }

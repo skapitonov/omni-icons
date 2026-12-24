@@ -28,19 +28,26 @@ r line+accent M18.5 9.25 L21.25 12~0.6 L18.5 14.75
 > l,r sy@12,12 0:1 160:1.2:io 330:0.88:o 480:1.04:s 600:1:s
 
 @arrow Arrow | direction next back up down
-: One arrow, turned to point the way.
+: It draws back and darts the way it points, the head leading and the tail catching up.
 = arrow-right arrow-down arrow-left arrow-up
 shaft line M4 12 H20
 head line+accent M13.5 5.5 L20 12~0.8 L13.5 18.5
 > shaft,head rot@12,12 0|90|180|270 0-340:b
 > shaft,head s@12,12 0:1 130:0.84:io 300:1.07:o 430:0.98:s 520:1:s
+>> head x 0:0 130:-2.2:io 300:1.7:o 420:1.4:s 600:-0.4:io 740:0:s
+>> shaft x 0:0 130:-1.6:io 330:1.7:o 450:1.4:s 630:-0.4:io 770:0:s
+>> shaft sx@20,12 0:1 130:0.86:io 260:1.12:io 400:0.98:s 560:1:s
+>> head sy@20,12 0:1 130:1.12:io 260:0.84:s 420:1.05:s 580:1:s
 
 @chevron Chevron | direction disclosure expand
-: The chevron turns to point the way.
+: It draws back, sharpens, and jabs the way it points.
 = chevron-right chevron-down chevron-left chevron-up
 tip line+accent M9 5 L16 12~1 L9 19
 > tip rot@12,12 0|90|180|270 0-300:b
 > tip s@12,12 0:1 120:0.82:io 280:1.1:o 410:0.97:s 500:1:s
+>> tip x 0:0 120:-1.7:io 280:3:o 400:2.6:s 580:-0.6:io 720:0:s
+>> tip sy@12.5,12 0:1 120:1.08:io 260:0.84:s 420:0.95:s 580:1.03:s 720:1:s
+>> tip sx@12.5,12 0:1 120:0.84:io 260:1.2:s 420:1.04:s 580:0.97:s 720:1:s
 
 @sort-order Sort Ascending / Descending | order arrange list
 : The rows trade lengths and the order flips.
@@ -103,22 +110,22 @@ tip line+accent M20.25 3.25 V7.75~0.6 H15.75
 > arc,tip s@12,12 0:1 130:0.95:io 400:0.9:s 640:0.95:s 880:1:s
 
 @undo Undo | back revert history
-: The arrow yanks the line back the way it came.
+: The head is pulled back along the line and snaps to where it came from.
 curve line+accent M4 9 H14.5 C17.8 9 20.25 11.4 20.25 14.5 C20.25 17.6 17.8 20 14.5 20 H9
 tip line+accent M8.5 4.5 L4 9~0.8 L8.5 13.5
 > tip x 0:0 130:2.2:io 330:-1.2:o 460:0.4:s 580:0:s
 > tip sy@l 0:1 130:1.12:io 280:0.82:s 420:1.08:s 580:1:s
 > curve trim0 0:0 130:0.09:io 330:0:o
-* curve,tip swing -9 4 @12,14
+> curve x 0:0 130:0.5:io 330:-0.6:o 460:0.2:s 580:0:s
 
 @redo Redo | forward repeat history
-: The arrow throws the line forward once more.
+: The head is pulled back along the line and thrown forward once more.
 curve line+accent M20 9 H9.5 C6.2 9 3.75 11.4 3.75 14.5 C3.75 17.6 6.2 20 9.5 20 H15
 tip line+accent M15.5 4.5 L20 9~0.8 L15.5 13.5
 > tip x 0:0 130:-2.2:io 330:1.2:o 460:-0.4:s 580:0:s
 > tip sy@r 0:1 130:1.12:io 280:0.82:s 420:1.08:s 580:1:s
 > curve trim0 0:0 130:0.09:io 330:0:o
-* curve,tip swing 9 4 @12,14
+> curve x 0:0 130:-0.5:io 330:0.6:o 460:-0.2:s 580:0:s
 
 @external-link External Link | open new tab window
 : The arrow backs up, springs out of the open corner, and comes home.
@@ -200,30 +207,40 @@ t line+accent M15 4.25 L20.25 9.5~0.8 L15 14.75
 > c by@15,9.5 0:0 150:0.9:io 340:-1:o 480:0.4:s 620:0:s
 
 @navigation Navigation | gps direction arrow heading
-: The arrow casts about, then locks on to its heading.
+: It crouches, surges straight ahead, and settles on its course.
 a body+accent M12 2.75~1.1 L19.5 20~1.3 L12 16.25~0.8 L4.5 20~1.3 Z
-> a rot@12,12.5 0:0 110:8:io 330:-42:io 560:20:s 740:-9:s 900:3:s 1020:0:s
-* a pop .1 @12,12.5 +700
+> a y 0:0 140:1.6:io 330:-1.5:o 470:-1.1:s 660:0.4:io 800:0:s
+> a sy@b 0:1 140:0.86:io 290:1.1:s 460:0.98:s 660:1.02:s 800:1:s
+> a sx@c 0:1 140:1.12:io 290:0.84:s 460:1.03:s 660:0.99:s 800:1:s
 
 @arrow-diagonal Diagonal Arrow | direction northeast corner link
-: The arrow swings round to the next corner.
+: It draws back along its own line and darts into the corner.
 = arrow-up-right arrow-down-right arrow-down-left arrow-up-left
 s line M5.5 18.5 L18.5 5.5
 h line+accent M8.5 5.5 H18.5 V15.5
 > s,h rot@12,12 0|90|180|270 0-340:b
 > s,h s@12,12 0:1 130:0.84:io 300:1.07:o 430:0.98:s 520:1:s
+>> h x 0:0 130:-1.8:io 300:1.7:o 420:1.4:s 600:-0.4:io 740:0:s
+>> h y 0:0 130:1.8:io 300:-1.7:o 420:-1.4:s 600:0.4:io 740:0:s
+>> s x 0:0 130:-1.3:io 330:1.7:o 450:1.4:s 630:-0.4:io 770:0:s
+>> s y 0:0 130:1.3:io 330:-1.7:o 450:-1.4:s 630:0.4:io 770:0:s
+>> s s@18.5,5.5 0:1 130:0.88:io 260:1.1:io 400:0.98:s 560:1:s
 
 @chevrons Double Chevron | skip jump first last direction
-: The pair turns to point the way, the front one leading.
+: The back one runs into the front one and drives it on.
 = chevrons-right chevrons-down chevrons-left chevrons-up
 a line+accent M6 6 L12 12~1 L6 18
 b line M12.5 6 L18.5 12~1 L12.5 18
 > a rot@12,12 0|90|180|270 0-320:b
 > b rot@12,12 0|90|180|270 40-380:b
 > a,b s@12,12 0:1 130:0.86:io 330:1.07:o 460:0.98:s 560:1:s
+>> a x 0:0 120:-1.4:io 270:2.6:io 400:0.6:o 560:-0.3:s 700:0:s
+>> b x 0:0 210:0 270:0.4:i 390:3:o 520:2.4:s 700:-0.5:io 830:0:s
+>> a sx@12,12 0:1 120:0.88:io 240:1.12:s 330:0.86:c 500:1.04:s 640:1:s
+>> b sy@12,12 0:1 250:1 340:0.86:o 520:0.96:s 700:1.03:s 830:1:s
 
 @arrow-circle Circled Arrow | direction next go button
-: The arrow turns inside its ring.
+: The arrow shoots through the ring and comes in again from behind, and the ring is dragged along.
 = circle-arrow-right circle-arrow-down circle-arrow-left circle-arrow-up
 o body O 12 12 9.25
 s detail+accent M7.75 12 H16
@@ -231,22 +248,31 @@ h detail+accent M12.5 8.25 L16.25 12~0 L12.5 15.75
 > s,h rot@12,12 0|90|180|270 0-340:b
 > o s@12,12 0:1 130:0.95:io 300:1.05:o 430:0.99:s 520:1:s
 > s,h s@12,12 0:1 130:0.86:io 300:1.1:o 430:0.98:s 520:1:s
+** s,h fly 4.6 0
+>> o x 0:0 130:-0.35:io 330:0.9:io 470:0.4:s 620:-0.25:s 760:0:s
 
 @caret Caret | triangle dropdown disclosure select
-: The caret tips over to point the way.
+: It squeezes back and springs the way it points.
 = caret-right caret-down caret-left caret-up
 t fill+accent M9 5.5~1.4 L16 12~1.4 L9 18.5~1.4 Z
 > t rot@12,12 0|90|180|270 0-300:b
 > t s@12,12 0:1 120:0.8:io 280:1.12:o 410:0.97:s 500:1:s
+>> t x 0:0 120:-1.5:io 280:2.8:o 400:2.4:s 580:-0.5:io 720:0:s
+>> t sx@12,12 0:1 120:0.8:io 250:1.24:s 400:1:s 560:0.94:s 720:1:s
+>> t sy@12,12 0:1 120:1.12:io 250:0.84:s 400:1:s 560:1.04:s 720:1:s
 
 @arrow-line Arrow to Edge | jump end start last first align
-: The arrow turns to press against the next edge.
+: It takes a run-up, hits the edge, and the edge gives.
 = arrow-edge-right arrow-edge-down arrow-edge-left arrow-edge-up
 s line+accent M3.5 12 H16
 h line+accent M11 7 L16 12~0 L11 17
 b line M20.5 5 V19
 > s,h,b rot@12,12 0|90|180|270 0-360:b
 > s,h,b s@12,12 0:1 130:0.88:io 320:1.05:o 450:0.98:s 550:1:s
+>> s,h x 0:0 160:-3:io 300:2.1:i 380:1.2:o 520:-0.5:s 660:0:s
+>> h sx@16,12 0:1 160:1:io 270:1.12:s 330:0.72:c 460:1.1:s 600:1:s
+>> h sy@16,12 0:1 160:1:io 270:0.9:s 330:1.14:c 460:0.95:s 600:1:s
+>> b x 0:0 285:0 350:1.5:o 470:-0.5:s 580:0.2:s 680:0:s
 
 @maximize Maximize / Minimize | expand shrink window enlarge full
 : The arrows turn round to push the other way.
@@ -262,13 +288,12 @@ bh line M9.5 20.5 H3.5~0 V14.5 || M4 14 H10~0 V20
 > b,bh y 0:0 130:-0.9:io 320:0.7:o 450:-0.2:s 550:0:s
 
 @enter Enter | return key submit newline keyboard
-: The key is struck: the line drops and hooks back to the start.
+: The line runs down, turns the corner, and drives the head back to the start.
 l line M20 5 V11.5~3 V14.5~3 H4.5
 h line+accent M9 9.75 L4.25 14.5~0 L9 19.25
-> l,h y 0:0 90:-0.7:io 190:1.3:i 320:-0.4:s 440:0:s
-> h x 0:0 190:0 330:2.4:io 480:-0.9:io 580:0.25:s 680:0:s
-> l trim0 0:0 190:0 330:0.16:io 480:0:io
-> h sy@l 0:1 190:1 330:1.12:io 430:0.84:s 560:1.05:s 680:1:s
+* l draw 130 380
+> h x 0:0 140:1.9:io 420:-1.3:io 550:0.35:s 670:0:s
+> h sy@l 0:1 140:1.12:io 350:0.84:s 510:1.06:s 670:1:s
 
 @rotate-left Rotate Left | counterclockwise turn undo
 : It winds up, turns back a full circle and overshoots by a hair.
@@ -305,22 +330,20 @@ b line+accent M7.5 16 L12 20.5~0 L16.5 16
 > a,b sx@12,12 0:1 160:1.12:s 330:0.84:s 470:1.06:s 620:1:s
 
 @turn-right Turn Right | direction navigation maneuver road
-: The route runs up, leans into the corner and swings out of it.
+: The route runs up, takes the corner and drives the head out of it.
 l line M5 20.5 V13.5~4 V9~4 H19
 h line+accent M14.5 4 L19.5 9~0 L14.5 14
 * l draw 130 380
 > h x 0:0 140:-1.6:io 400:1.2:o 540:-0.4:s 660:0:s
 > h sy@19.5,9 0:1 140:1.12:io 340:0.82:s 500:1.08:s 660:1:s
-> l,h rot@5,20.5 0:0 200:-4:io 440:3:s 660:0:s
 
 @turn-left Turn Left | direction navigation maneuver road
-: The route runs up, leans into the corner and swings out of it.
+: The route runs up, takes the corner and drives the head out of it.
 l line M19 20.5 V13.5~4 V9~4 H5
 h line+accent M9.5 4 L4.5 9~0 L9.5 14
 * l draw 130 380
 > h x 0:0 140:1.6:io 400:-1.2:o 540:0.4:s 660:0:s
 > h sy@4.5,9 0:1 140:1.12:io 340:0.82:s 500:1.08:s 660:1:s
-> l,h rot@19,20.5 0:0 200:4:io 440:-3:s 660:0:s
 
 @u-turn U-Turn | direction navigation back road return
 : The route doubles back and the arrow drops into it.
@@ -329,10 +352,9 @@ h line+accent M2.75 11.75 L7 16~0 L11.25 11.75
 * l draw 130 420
 > h y 0:0 150:-2:io 440:1:o 580:-0.3:s 700:0:s
 > h sx@7,14 0:1 150:1.15:io 380:0.8:s 560:1.08:s 700:1:s
-> l,h rot@17.5,20.5 0:0 240:4:io 480:-3:s 700:0:s
 
 @split-arrows Split | fork diverge route branch
-: One path becomes two.
+: One path becomes two, and both heads shoot up.
 s line M12 21 V14.5
 a line+accent M12 14.5 L5 7.5~1 V4
 b line+accent M12 14.5 L19 7.5~1 V4
@@ -341,8 +363,7 @@ bh line+accent M16.5 6.5 L19 4~0 L21.5 6.5
 > s trim 0:0 180:1:l
 > a,b trim 0:0 170:0 460:1:o
 > ah,bh o 0:0 380:0 460:1:l
-> ah rot@bl 0:0 510:0 600:-8:o 720:0:s
-> bh rot@br 0:0 510:0 600:8:o 720:0:s
+> ah,bh y 0:0 379:0 380:2:h 520:-1:o 640:0.3:s 760:0:s
 
 @scroll Scroll | mouse wheel down page swipe
 : The wheel is pulled down and the page follows.

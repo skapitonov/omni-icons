@@ -74,6 +74,7 @@ Same names everywhere. On the web attribute form, `fill` is `fill-color` and `fi
 | `smoothing` | 0 to 1 | 0.6 | circular to continuous corners |
 | `balance` | -1 to 1 | 0 | corner symmetry; the ends make leaf shapes |
 | `mono` | 0 to 1 | 0 | an axis: 0 as drawn, 1 redrawn like a monospaced technical typeface. Every value between is a valid style |
+| `serif` | 0 to 1 | 0 | the other axis: written with a broad nib, with thick and thin strokes, flared ends and pointed corners. A fantasy, storybook look |
 | `cut` | 0 to 1 | 0 | round corners to corners cut off straight |
 | `cap` | auto, round, square, butt | auto | |
 | `gap` | 0 to 2.5 | 1.25 | clearance between overlapping parts |
@@ -86,7 +87,7 @@ Same names everywhere. On the web attribute form, `fill` is `fill-color` and `fi
 
 1. Set one style at the root. Do not restyle single icons.
 2. For icons with states, change the state. Never cross-fade two icons or toggle visibility.
-3. State shows what the app is doing, so stateful icons ignore hover. Drive them from your data.
+3. State shows what the app is doing, so stateful icons ignore hover. Drive them from your data. Arrows, chevrons and carets are the exception: they are sets too, but on hover or `play()` they move the way they point and turn only when you change the state.
 4. Motion plays once per event, about 0.9 s. Loop only for real progress. For icons people pass over all day, lower `intensity` to 0.5 or raise `speed` to 1.4.
 5. Do not wrap icons in your own animation. Reduced motion is already handled.
 6. Label icons that stand alone. Leave the label out beside visible text.

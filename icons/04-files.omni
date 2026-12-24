@@ -255,7 +255,7 @@ m glyph+accent M12 17.3 C9.97 15.95 8.89 14.73 8.89 13.47 C8.89 12.39 9.62 11.76
 b body M4.75 5.5~3 V2.75~3 H13.75~1 L19.25 8.25~1 V21.25~3 H4.75~3 Z
 c detail M13.75 2.75 V8.25~1.4 H19.25
 m detail+accent M12 11.9 V17.3 M9.84 15.14 L12 17.3~0 L14.16 15.14
-* b,c,m lean 5 @12,21.25
+* b,c lean 5 @12,21.25
 * m fly 0,3.2
 
 @document-upload Document Upload | file page paper send arrow up import
@@ -263,7 +263,7 @@ m detail+accent M12 11.9 V17.3 M9.84 15.14 L12 17.3~0 L14.16 15.14
 b body M4.75 5.5~3 V2.75~3 H13.75~1 L19.25 8.25~1 V21.25~3 H4.75~3 Z
 c detail M13.75 2.75 V8.25~1.4 H19.25
 m detail+accent M12 17.3 V11.9 M9.84 14.06 L12 11.9~0 L14.16 14.06
-* b,c,m lean 5 @12,21.25
+* b,c lean 5 @12,21.25
 * m fly 0,-3.2
 
 @folder-add Folder Add | directory files new plus create
@@ -344,16 +344,16 @@ m glyph+accent M12 16.1 C9.97 14.75 8.89 13.54 8.89 12.27 C8.89 11.19 9.62 10.56
 : The folder gives, and the arrow drops in from above.
 b body M2.75 12 V4.5~2.75 H9~1.2 L11.25 7~1.2 H21.25~2.75 V19.5~2.75 H2.75~2.75 Z
 m detail+accent M12 10.7 V16.1 M9.84 13.94 L12 16.1~0 L14.16 13.94
-* b,m thud .08 @12,19.5 +60
-> b,m kx@12,19.5 0:0 90:2:io 250:-3:o 400:2:s 540:0:s
+* b thud .08 @12,19.5 +60
+> b kx@12,19.5 0:0 90:2:io 250:-3:o 400:2:s 540:0:s
 * m fly 0,3.2
 
 @folder-upload Folder Upload | directory files send arrow up import
 : The folder gives, and the arrow shoots out of the top.
 b body M2.75 12 V4.5~2.75 H9~1.2 L11.25 7~1.2 H21.25~2.75 V19.5~2.75 H2.75~2.75 Z
 m detail+accent M12 16.1 V10.7 M9.84 12.86 L12 10.7~0 L14.16 12.86
-* b,m thud .08 @12,19.5 +60
-> b,m kx@12,19.5 0:0 90:2:io 250:-3:o 400:2:s 540:0:s
+* b thud .08 @12,19.5 +60
+> b kx@12,19.5 0:0 90:2:io 250:-3:o 400:2:s 540:0:s
 * m fly 0,-3.2
 
 @clipboard-add Clipboard Add | paste board notes new plus create

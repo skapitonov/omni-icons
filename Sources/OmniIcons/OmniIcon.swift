@@ -88,7 +88,7 @@ public struct OmniIconFrame: View {
 
     private var pose: Pose? {
         guard let (icon, state) = OmniLibrary.shared.find(name) else { return nil }
-        guard let n = icon.states?.count else { return Engine.gesture(icon, at: progress * icon.dur, intensity: config.intensity) }
+        guard let n = icon.states?.count, icon.solo == nil else { return Engine.gesture(icon, state: state, at: progress * icon.playDuration, intensity: config.intensity) }
         let next = (state + 1) % n
         return Engine.transition(icon, from: Engine.rest(icon, state: state), to: next, at: progress * icon.dur, backward: next < state, intensity: config.intensity)
     }
@@ -119,7 +119,7 @@ final class OmniPlayer {
     @ObservationIgnored private var rate = 1.0
     @ObservationIgnored private var stop: Task<Void, Never>?
 
-    var duration: Double { icon?.dur ?? 0 }
+    var duration: Double { from == nil ? icon?.playDuration ?? 0 : icon?.dur ?? 0 }
 
     func show(_ name: OmniIconName, config: OmniConfig, reduceMotion: Bool) {
         guard let (next, target) = OmniLibrary.shared.find(name) else { icon = nil; return }
@@ -127,11 +127,12 @@ final class OmniPlayer {
         stop?.cancel(); isPlaying = false; icon = next; state = target; from = nil
     }
 
-    /// Plays the gesture, or moves a stateful icon to its next state.
+    /// Plays the gesture, or moves a stateful icon without one to its next state.
     func advance(config: OmniConfig, reduceMotion: Bool) {
         guard let icon else { return }
-        if let n = icon.states?.count { move(to: (state + 1) % n, config: config, reduceMotion: reduceMotion); return }
+        if let n = icon.states?.count, icon.solo == nil { move(to: (state + 1) % n, config: config, reduceMotion: reduceMotion); return }
         guard !isPlaying, !reduceMotion else { return }
+        from = nil
         begin(config.speed)
     }
 
@@ -145,7 +146,7 @@ final class OmniPlayer {
 
     /// The pointer left: finish quickly rather than cutting the gesture off.
     func hurry(speed: Double) {
-        guard isPlaying, icon?.states == nil else { return }
+        guard isPlaying, from == nil else { return }
         elapsed = time(at: .now); start = .now; rate = speed * 2.2; scheduleStop()
     }
 
@@ -167,8 +168,8 @@ final class OmniPlayer {
         guard let icon else { return Pose(vals: [], geo: []) }
         guard isPlaying else { return Engine.rest(icon, state: state) }
         let ms = time(at: date)
-        if icon.states == nil { return Engine.gesture(icon, at: ms, intensity: config.intensity) }
-        guard let from, ms < icon.dur else { return Engine.rest(icon, state: state) }
+        guard let from else { return Engine.gesture(icon, state: state, at: ms, intensity: config.intensity) }
+        guard ms < icon.dur else { return Engine.rest(icon, state: state) }
         return Engine.transition(icon, from: from, to: state, at: ms, backward: backward, intensity: config.intensity)
     }
 }
@@ -245,6 +246,7 @@ private extension GraphicsContext {
         case .fill: ctx.fill(path, with: shade, style: FillStyle(eoFill: true))
         case .stroke:
             if op.isDashed { path = Path(path.cgPath.trimmed(op.t0, op.t1)) }
+            if op.nib { ctx.concatenate(Engine.nib(c.serif)) } // the path is in the space of the pen
             ctx.stroke(path, with: shade, style: StrokeStyle(lineWidth: op.width, lineCap: c.lineCap, lineJoin: c.lineJoin, miterLimit: 4))
         }
     }
@@ -261,7 +263,7 @@ private struct HoverPlay: ViewModifier {
         #else
         content.onHover { inside in
             // A stateful icon shows app state, so a pointer passing over must not flip it.
-            guard isEnabled, player.icon?.states == nil else { return }
+            guard isEnabled, player.icon?.states == nil || player.icon?.solo != nil else { return }
             if inside { var c = config; c.speed = speed; player.advance(config: c, reduceMotion: reduceMotion) } else { player.hurry(speed: speed) }
         }
         #endif

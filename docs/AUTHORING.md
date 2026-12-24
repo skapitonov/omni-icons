@@ -5,7 +5,7 @@ Icons live in `icons/*.omni`, one file per category. The first line is `# id | T
 ```bash
 python3 tools/build.py          # validates, then writes the JSON, JS and Swift names
 swift build && .build/debug/omni strip --out strip.png my-icon   # look at every frame
-swift build && .build/debug/omni sheet --out sheet.png my-icon   # outline, duotone, solid; add --mono 1 --cut 1
+swift build && .build/debug/omni sheet --out sheet.png my-icon   # outline, duotone, solid; add --mono 1 --cut 1 or --serif 1
 swift test                      # engines agree, gestures land on rest, drawings have no stray marks
 .build/debug/omni svg --out svg # refresh the static files
 ```
@@ -128,6 +128,10 @@ Every icon has a second drawing, which `mono` blends towards. `tools/mono.py` ma
 
 A shape that spins by less than a quarter turn will not land on itself once it is boxed. Give such a gesture a turn of 90, 180 or 360 degrees.
 
+## The serif axis
+
+`serif` needs no second drawing: the engines write the same lines with a slanted nib. The build only works out how large a serif each line end has room for, and which shapes must keep straight sides because something runs along them. Check `omni sheet --serif 1` for ends that crowd each other.
+
 ## Morph sets
 
 Give one path per state, separated by `||`, with the same number of points in the same order. Values per state are separated by `|`, followed by the time window:
@@ -144,5 +148,15 @@ bot line+accent M3.75 17.75 H20.25 || M6 18 L18 6
 ```
 
 A verb or keyframes on a morph set add a flourish that plays on every change, such as `* top,bot pop .1 @12,12`.
+
+Sets that differ only by quarter turns, such as arrows, can also have a gesture of their own. Write it with `>>` and `**`, for the first state. It is turned to fit the others, plays on hover and `play()`, and leaves the state alone:
+
+```
+= arrow-right arrow-down arrow-left arrow-up
+> shaft,head rot@12,12 0|90|180|270 0-340:b
+>> head x 0:0 130:-2.2:io 300:1.7:o 600:-0.4:io 740:0:s
+```
+
+An arrow moves the way it points. It never tilts or drifts sideways, and a test checks that; only arrows that go in circles turn.
 
 `d` sets when the geometry changes. Going back plays the windows in reverse, and a change can start from any frame.

@@ -35,10 +35,49 @@ public final class OmniIconData: Decodable, Identifiable, Hashable, Sendable {
     public let states: [String]?
     /// Length of the gesture or the state change, in milliseconds.
     public let dur: Double
+    /// Length of the gesture an icon with states performs without leaving its state, if it has one: an arrow moves the way it points.
+    public let solo: Double?
     let parts: [Part]
     let tracks: [Track]
     /// How far the drawing is scaled to fill the cell all icons share when `mono` is 1.
     let cell: [Double]?
+
+    /// Length of what `play` performs.
+    public var playDuration: Double { solo ?? dur }
+
+    /// One state of a set with its own gesture, as an icon by itself: the quarter turn goes into the drawing and into the motion.
+    func turned(_ state: Int) -> OmniIconData { OmniIconData(self, state: state) }
+
+    private init(_ icon: OmniIconData, state: Int) {
+        func turn(_ id: String) -> (q: Int, at: [Double]) {
+            guard let t = icon.tracks.first(where: { $0.v != nil && $0.k == .rot && $0.p.contains(id) }) else { return (0, [12, 12]) }
+            return ((Int(t.v![state] / 90) % 4 + 4) % 4, t.at ?? [12, 12])
+        }
+        func spin(_ t: (q: Int, at: [Double]), _ x: Double, _ y: Double) -> [Double] {
+            var a = x - t.at[0], b = y - t.at[1]
+            for _ in 0..<t.q { (a, b) = (-b, a) }
+            return [t.at[0] + a, t.at[1] + b]
+        }
+        id = icon.states?[state] ?? icon.id; title = icon.title; cat = icon.cat; tags = icon.tags; about = icon.about
+        states = nil; solo = nil; dur = icon.playDuration; cell = icon.cell
+        parts = icon.parts.map { p in
+            let t = turn(p.id)
+            func row(_ v: [Double]) -> [Double] { spin(t, v[0], v[1]) + [v[2]] }
+            let g = p.g?.map { s in
+                var s = s
+                s.dot = s.dot.map(row)
+                s.v = s.v?.map { v in v.count == 3 ? row(v) : spin(t, v[0], v[1]) + spin(t, v[2], v[3]) + spin(t, v[4], v[5]) }
+                s.m = s.m?.map { m in m.count == 3 ? row(m) : stride(from: 0, to: m.count, by: 6).flatMap { [m[$0]] + spin(t, m[$0 + 1], m[$0 + 2]) + [m[$0 + 3]] + spin(t, m[$0 + 4], m[$0 + 5]) } }
+                return s
+            }
+            return Part(id: p.id, role: p.role, accent: p.accent, halo: p.halo, hidden: p.hidden, thin: p.thin, clip: p.clip, inside: p.inside, g: g, gs: nil)
+        }
+        tracks = icon.tracks.filter { $0.g != nil }.map { t in
+            let a = turn(t.p[0]), flip = t.k == .x && a.q > 1 || t.k == .y && (a.q == 1 || a.q == 2)
+            let swap: [Property: Property] = [.x: .y, .y: .x, .sx: .sy, .sy: .sx], k = a.q % 2 == 0 ? t.k : swap[t.k] ?? t.k
+            return Track(p: t.p, k: k, at: t.at.map { spin(a, $0[0], $0[1]) }, fix: t.fix, g: nil, t: flip ? t.t?.map { Key(ms: $0.ms, value: $0.value == 0 ? 0 : -$0.value, ease: $0.ease) } : t.t, v: nil, w: nil)
+        }
+    }
 
     public static func == (a: OmniIconData, b: OmniIconData) -> Bool { a === b }
     public func hash(into hasher: inout Hasher) { hasher.combine(id) }
@@ -72,6 +111,10 @@ public final class OmniIconData: Decodable, Identifiable, Hashable, Sendable {
         var m: [[Double]]?
         /// By how many caps each open end is pulled back, because it stops on another stroke.
         var t: [Double]?
+        /// How large a serif each open end has room for.
+        var e: [Double]?
+        /// Its sides stay straight on the serif axis, because something runs along one of them.
+        var q: Int?
         var dot: [Double]?
     }
 
@@ -81,6 +124,7 @@ public final class OmniIconData: Decodable, Identifiable, Hashable, Sendable {
             var c = try decoder.unkeyedContainer()
             ms = try c.decode(Double.self); value = try c.decode(Double.self); ease = try c.decode(String.self)
         }
+        init(ms: Double, value: Double, ease: String) { self.ms = ms; self.value = value; self.ease = ease }
     }
 
     struct Window: Decodable, Sendable {
@@ -103,6 +147,8 @@ public final class OmniIconData: Decodable, Identifiable, Hashable, Sendable {
         let p: [String], k: Property
         let at: [Double]?
         let fix: Int?
+        /// Part of the gesture that leaves the state alone.
+        let g: Int?
         let t: [Key]?      // gesture keyframes
         let v: [Double]?   // one value per state
         let w: Window?     // when the state change happens

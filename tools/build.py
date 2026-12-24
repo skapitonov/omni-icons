@@ -14,7 +14,7 @@ import motion
 from motion import REST, SHAPES, NEEDS_ORIGIN
 
 ROOT = Path(__file__).resolve().parent.parent
-VERSION = "1.4.0"
+VERSION = "1.5.0"
 K = 0.5522847498
 
 # Arrival curves: the ease on a keyframe shapes the segment that ends there.
@@ -245,7 +245,14 @@ def parse_file(path):
             ic["_w"] = where; icons.append(ic); continue
         if s[0] == ":": ic["about"] = s[1:].strip(); continue
         if s[0] == "=": ic["states"] = s[1:].split(); continue
-        if s[0] == "*": ic["_verbs"] = 1; motion.expand(ic, s[1:].strip(), f"{where} {ic['id']}", errors); continue
+        own = s[:2] in ("**", ">>"); first = len(ic["tracks"]) if own else 0   # a gesture of a morph set that leaves its state alone
+        if own: s = s[1:]
+        if s[0] == "*": ic["_verbs"] = 1; motion.expand(ic, s[1:].strip(), f"{where} {ic['id']}", errors)
+        if s[0] == ">": parse_track(ic, s[1:].strip(), f"{where} {ic['id']}")
+        if own:
+            if "states" not in ic: errors.append(f"{where}: {s[0] * 2} is for icons with states")
+            for t in ic["tracks"][first:]: t["g"] = 1
+        if s[0] in "*>": continue
         if s[0] == "~":
             pid, _, rows = s[1:].strip().partition(" ")
             if pid == "cell": ic["_cell"] = [float(n) for n in rows.split()]; continue
@@ -256,7 +263,6 @@ def parse_file(path):
             if not g or len(g) != 1 or [len(r) == 3 for r in hand] != [len(v) == 3 for v in g[0]["v"]]: errors.append(f"{where} {ic['id']}: ~ {pid} needs one entry for each vertex and curve of a single subpath")
             else: g[0]["_m"] = hand
             continue
-        if s[0] == ">": parse_track(ic, s[1:].strip(), f"{where} {ic['id']}"); continue
         m = re.match(r"(\S+)\s+(\S+)\s+(.*)$", s)
         if not m: errors.append(f"{where}: cannot read {s!r}"); continue
         pid, spec, d = m.groups(); role, *flags = spec.split("+")
@@ -368,7 +374,11 @@ def validate(ic):
                     # A part that starts hidden may enter from anywhere, but every part must land on rest.
                     if not ok and end is t["t"][-1] and not parts[p].get("hidden"): errors.append(f"{w}: {p}.{t['k']} ends at {v}, rest is {rest}")
                     if not ok and end is t["t"][0] and not parts[p].get("hidden") and p not in enters: errors.append(f"{w}: {p}.{t['k']} starts at {v}, rest is {rest}")
-    ic["dur"] = max(t["w"][1] if "w" in t else t["t"][-1][0] for t in ic["tracks"])
+    ic["dur"] = max(t["w"][1] if "w" in t else t["t"][-1][0] for t in ic["tracks"] if "g" not in t)
+    if own := [t for t in ic["tracks"] if "g" in t]:
+        ic["solo"] = max(t["t"][-1][0] for t in own)
+        if any("gs" in p for p in parts.values()) or any("v" in t and (t["k"] != "rot" or any(v % 90 for v in t["v"])) for t in ic["tracks"]) or any(t["k"] in ("kx", "ky", "bx", "by") for t in own):
+            errors.append(f"{w}: >> and ** need states that differ by quarter turns, and no skews or bends")
     once = collections.Counter((p, t["k"]) for t in ic["tracks"] for p in t["p"] if t["k"] not in SHAPES)
     errors.extend(f"{w}: {p} has {n} {k} tracks, and only the last would show" for (p, k), n in once.items() if n > 1)
     if "states" in ic and any(t["k"] in ("bx", "by") and "w" in t for t in ic["tracks"]): errors.append(f"{w}: a bend cannot differ between states")

@@ -103,7 +103,7 @@ public enum OmniSVG {
 
     private static func uid(_ icon: OmniIconData, _ c: OmniConfig, _ extra: String) -> String {
         var h: UInt32 = 5381
-        let key = [icon.id, extra, c.variant.rawValue, n(c.stroke), n(c.roundness), n(c.balance), n(c.gap)] + (c.mono != 0 || c.cut != 0 ? [n(c.mono), n(c.cut)] : [])
+        let key = [icon.id, extra, c.variant.rawValue, n(c.stroke), n(c.roundness), n(c.balance), n(c.gap)] + (c.mono != 0 || c.cut != 0 ? [n(c.mono), n(c.cut)] : []) + (c.serif != 0 ? ["s\(n(c.serif))"] : [])
         for u in key.joined(separator: "|").utf16 { h = (h &* 33) ^ UInt32(u) }
         return "o" + String(h, radix: 36)
     }
@@ -124,7 +124,7 @@ public enum OmniSVG {
 
     private static func leaf(_ op: PaintOp, _ c: OmniConfig) -> Node {
         let paint = op.erase ? "#000" : color(op.paint, c)
-        var a: [(String, String?)] = [("d", data(op.path))]
+        var a: [(String, String?)] = [("d", data(op.path)), ("transform", op.nib ? matrix(Engine.nib(c.serif)) : nil)]
         if op.mode == .fill { a += [("fill", paint), ("fill-rule", "evenodd")] } else {
             a += [("stroke", paint), ("stroke-width", n(op.width)), ("pathLength", op.isDashed ? "1" : nil),
                   ("stroke-dasharray", !op.isDashed ? nil : op.t1 < op.t0 ? "\(n(op.t1)) \(n(op.t0 - op.t1)) \(n(1 - op.t0)) 2" : "\(n(op.t1 - op.t0)) 2"),
@@ -171,7 +171,8 @@ public enum OmniSVG {
 
     /// A self-contained SVG that performs its motion with CSS (and SMIL for morphs). No script.
     public static func animated(_ name: OmniIconName, config c: OmniConfig = .init(), size: Double = 24, trigger: Trigger = .loop, rest: Double = 1100, label: String? = nil) -> String? {
-        guard let icon = OmniLibrary.shared.find(name)?.icon else { return nil }
+        guard let (found, state) = OmniLibrary.shared.find(name) else { return nil }
+        let icon = found.solo == nil ? found : found.turned(state)
         let id = uid(icon, c, "a" + trigger.rawValue), span = icon.dur / c.speed, count = icon.states?.count ?? 0
         let total = count > 0 ? Double(count) * (rest + span) : span + (trigger == .loop ? rest : 0)
 
@@ -262,21 +263,28 @@ public enum OmniSVG {
                     keys = sampled([b, a])
                 } else if let a { keys = a.map { ($0.ms, [0, $0.value], $0.ease) } } else { keys = b!.map { ($0.ms, [$0.value, 1], $0.ease) } }
                 frames("\(id)d\(i)", keys, dash); rule("\(id)d\(i)")
+                if c.serif > 0 { // the wedges stay away until the line has reached them
+                    frames("\(id)e\(i)", sampled([b ?? [(0, 0, "l")], a ?? [(0, 1, "l")]])) { v in let s = Engine.wedges(v[0], v[1]); return "opacity:\(n(min(s.0, s.1)))" }
+                    rule("\(id)e\(i)")
+                }
             }
             if let f = mine(.fill) { frames("\(id)f\(i)", f) { "fill-opacity:\(n(max($0, c.variant == .duotone ? c.fillOpacity : 0)))" }; rule("\(id)f\(i)") }
             if let w = mine(.w) { frames("\(id)w\(i)", w) { "stroke-width:\(n($0 * c.stroke * (p.thin != nil ? c.detail : 1)))" }; rule("\(id)w\(i)") }
         }
         func bends(_ p: OmniIconData.Part) -> [OmniIconData.Track] { icon.tracks.filter { $0.k.isBend && $0.p.contains(p.id) } }
-        func smil(_ p: OmniIconData.Part) -> Node? {
-            let bent = bends(p)
+        func smil(_ p: OmniIconData.Part, _ op: PaintOp) -> Node? {
+            let bent = bends(p), pen = Engine.nib(c.serif, inverse: true), w = c.stroke * (p.thin != nil ? c.detail : 1)
+            func draw(_ subs: [OmniIconData.Sub], _ bends: [(k: OmniIconData.Property, v: Double, at: [Double])]) -> String {
+                let path = Engine.bend(Engine.segments(subs, c, keep: true, cell: cell), bends).map { $0.applying(root) }
+                return data(op.ends ? Engine.serifs(path, subs, width: w, serif: c.serif) : op.nib ? path.map { $0.applying(pen) } : path)
+            }
             if !bent.isEmpty {
                 var keys = sampled(bent.map(timeline))
                 if let last = keys.last, last.ms < total - 0.5 { keys.append((total, bent.map { _ in 0 }, "l")) }
-                let base = Engine.segments(p.g ?? p.gs?[0] ?? [], c, keep: true, cell: cell)
                 var attrs: [(String, String?)] = [
                     ("attributeName", "d"), ("dur", "\(n(total / 1000))s"), ("repeatCount", trigger == .loop || count > 0 ? "indefinite" : "1"),
                     ("keyTimes", keys.map { n(min(1, $0.ms / total)) }.joined(separator: ";")),
-                    ("values", keys.map { k in data(Engine.bend(base, bent.enumerated().map { ($1.k, k.value[$0], $1.at ?? [0, 0]) }).map { $0.applying(root) }) }.joined(separator: ";")),
+                    ("values", keys.map { k in draw(p.g ?? p.gs?[0] ?? [], bent.enumerated().map { ($1.k, k.value[$0], $1.at ?? [0, 0]) }) }.joined(separator: ";")),
                 ]
                 if trigger == .hover, count == 0 { attrs.append(("begin", "\(id).mouseenter")) }
                 return Node(tag: "animate", attrs: attrs)
@@ -292,7 +300,7 @@ public enum OmniSVG {
                 ("attributeName", "d"), ("dur", "\(n(total / 1000))s"), ("repeatCount", "indefinite"), ("calcMode", "spline"),
                 ("keyTimes", keys.map { n(min(1, $0.ms / total)) }.joined(separator: ";")),
                 ("keySplines", keys.dropFirst().map { Engine.ease($0.ease).map { plain(max(0, min(1, $0))) }.joined(separator: " ") }.joined(separator: ";")),
-                ("values", keys.map { data(Engine.segments(gs[Int($0.value)], c, keep: true, cell: cell).map { $0.applying(root) }) }.joined(separator: ";")),
+                ("values", keys.map { draw(gs[Int($0.value)], []) }.joined(separator: ";")),
             ])
         }
         func has(_ k: OmniIconData.Property, _ part: String) -> Bool { icon.tracks.contains { $0.k == k && $0.p.contains(part) } }
@@ -308,8 +316,9 @@ public enum OmniSVG {
             if op.mode == .stroke, has(.trim, part) || has(.trim0, part) { classes.append("\(id)d\(i)"); node.attrs.append(("pathLength", "1")) }
             if op.tracked { classes.append("\(id)f\(i)") }
             if op.mode == .stroke, !op.erase, has(.w, part) { classes.append("\(id)w\(i)") }
+            if op.ends, has(.trim, part) || has(.trim0, part) { classes.append("\(id)e\(i)") }
             if let first = classes.first { node.attrs.append(("class", first)) }
-            if let a = smil(icon.parts[i]) { node.children = [a] }
+            if let a = smil(icon.parts[i], op) { node.children = [a] }
             for c in classes.dropFirst() { node = Node(tag: "g", attrs: [("class", c)], children: [node]) }
             for (k, t) in icon.tracks.enumerated().reversed() where (t.k.isTransform || t.k == .o) && t.p.contains(part) {
                 node = Node(tag: "g", attrs: [("class", "\(id)t\(k)")], children: [node])
@@ -348,6 +357,11 @@ extension PaintOp {
     /// The painted region, stroke expanded, on the 24 grid.
     func outline(_ c: OmniConfig) -> CGPath {
         let raw = CGPath.make(path)
+        if nib {
+            var pen = Engine.nib(c.serif)
+            let wide = raw.copy(strokingWithWidth: width, lineCap: c.lineCap, lineJoin: c.lineJoin, miterLimit: 4)
+            return (wide.copy(using: &pen) ?? wide).normalized(using: .winding)
+        }
         return mode == .fill ? raw.normalized(using: .evenOdd)
             : raw.copy(strokingWithWidth: width, lineCap: c.lineCap, lineJoin: c.lineJoin, miterLimit: 4).normalized(using: .winding)
     }
@@ -355,11 +369,12 @@ extension PaintOp {
 
 public extension OmniIconData {
     /// Draws the icon at rest, or `ms` into its motion, filling `rect`.
-    func draw(in ctx: CGContext, rect: CGRect, state: Int = 0, at ms: Double? = nil, config: OmniConfig = .init(), foreground: CGColor) {
+    /// An icon with states moves on to the next one, unless it has a gesture of its own; `changing` asks for the change even then.
+    func draw(in ctx: CGContext, rect: CGRect, state: Int = 0, at ms: Double? = nil, changing: Bool = false, config: OmniConfig = .init(), foreground: CGColor) {
         let pose: Pose
-        if let ms, let n = states?.count {
+        if let ms, let n = states?.count, solo == nil || changing {
             pose = Engine.transition(self, from: Engine.rest(self, state: state), to: (state + 1) % n, at: ms, backward: (state + 1) % n < state, intensity: config.intensity)
-        } else { pose = ms.map { Engine.gesture(self, at: $0, intensity: config.intensity) } ?? Engine.rest(self, state: state) }
+        } else { pose = ms.map { Engine.gesture(self, state: state, at: $0, intensity: config.intensity) } ?? Engine.rest(self, state: state) }
         ctx.saveGState(); defer { ctx.restoreGState() }
         ctx.translateBy(x: rect.minX, y: rect.minY); ctx.scaleBy(x: rect.width / Engine.grid, y: rect.height / Engine.grid)
         ctx.beginTransparencyLayer(auxiliaryInfo: nil); defer { ctx.endTransparencyLayer() }
@@ -374,6 +389,9 @@ public extension OmniIconData {
             ctx.setAlpha(op.alpha)
             var path = CGPath.make(op.path)
             if op.isDashed { path = path.trimmed(op.t0, op.t1) }
+            if op.nib { // the path is in the space of the pen
+                ctx.concatenate(Engine.nib(config.serif)); ctx.addPath(path); ctx.setStrokeColor(color); ctx.setLineWidth(op.width); ctx.strokePath(); continue
+            }
             ctx.addPath(path)
             if op.mode == .fill { ctx.setFillColor(color); ctx.fillPath(using: .evenOdd) } else { ctx.setStrokeColor(color); ctx.setLineWidth(op.width); ctx.strokePath() }
         }

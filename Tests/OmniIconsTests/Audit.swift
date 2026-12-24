@@ -29,7 +29,7 @@ struct Audit {
         covers = Set(icon.parts.filter { $0.halo != nil && $0.role != .line && $0.role != .detail }.map(\.id))
         return Engine.resolve(icon, Engine.rest(icon, state: state), config)
             .filter { $0.mode == .stroke && $0.alpha > 0.05 && !($0.erase && $0.width > config.stroke * 1.2) } // halos are clearance, not ink
-            .flatMap { op in Self.flatten(op.isDashed ? CGPath.make(op.path).trimmed(op.t0, op.t1) : CGPath.make(op.path)).map { Line(part: op.part, points: $0.0, closed: $0.1, width: op.width, role: roles[op.part]!, box: $0.0.reduce(CGRect.null) { $0.union(CGRect(origin: $1, size: .zero)) }) } }
+            .flatMap { op in Self.flatten(CGPath.make((op.nib ? op.path.map { $0.applying(Engine.nib(config.serif)) } : op.path)).trimmed(min(op.t0, op.t1), op.t1)).map { Line(part: op.part, points: $0.0, closed: $0.1, width: op.nib ? config.stroke : op.width, role: roles[op.part]!, box: $0.0.reduce(CGRect.null) { $0.union(CGRect(origin: $1, size: .zero)) }) } }
     }
 
     static func flatten(_ path: CGPath) -> [([CGPoint], Bool)] {
